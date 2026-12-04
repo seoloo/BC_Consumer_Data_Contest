@@ -10,7 +10,8 @@
     3. 새 원본             원본 폴더의 최신 배치가 저장소에 올라갔나 (안 올라갔으면 아직 처리 전)
     4. raw 적재            raw 표마다 마지막 적재 기록 (상태 · 행 수 · 시각)
     5. gold 표             dbt gold 표가 모두 있고 비어 있지 않나 (대시보드가 읽는 곳)
-    6. Airflow             마지막 실행이 성공했나, 지금 떠 있나 (안 띄웠으면 '경고': 매달 자동 실행이 안 됨)
+    6. mart 표             dbt mart 표가 모두 있고 비어 있지 않나 (Power BI가 읽는 곳)
+    7. Airflow             마지막 실행이 성공했나, 지금 떠 있나 (안 띄웠으면 '경고': 매달 자동 실행이 안 됨)
 
 결과는 정상 · 경고 · 실패와 '할 일'로 보여 주고, 실패가 하나라도 있으면 종료 코드 1로 끝납니다.
 그래서 운영 매뉴얼(docs/operations.md)의 '문제가 생기면 먼저 이것부터'로 쓰고, 다른 스크립트에서 이어 쓸 수도 있습니다.
@@ -35,14 +36,17 @@ from ..storage.object_store import DEFAULT_BUCKET, SYNTHETIC_BUCKET, ObjectStore
 from ..storage.warehouse import CARD_TABLE, FUTURE_TABLE, RAW_SCHEMA, SYNTHETIC_RAW_SCHEMA, Warehouse
 
 DATASETS = {
-    "원본": {"bucket": DEFAULT_BUCKET, "raw": RAW_SCHEMA, "gold": "gold", "raw_dir": config.RAW_DATA_DIR},
-    "합성": {"bucket": SYNTHETIC_BUCKET, "raw": SYNTHETIC_RAW_SCHEMA, "gold": "synthetic_gold",
+    "원본": {"bucket": DEFAULT_BUCKET, "raw": RAW_SCHEMA, "gold": "gold", "mart": "mart",
+           "raw_dir": config.RAW_DATA_DIR},
+    "합성": {"bucket": SYNTHETIC_BUCKET, "raw": SYNTHETIC_RAW_SCHEMA, "gold": "synthetic_gold", "mart": "synthetic_mart",
            "raw_dir": config.SYNTHETIC_RAW_DIR},
 }
 REQUIRED_ENV = ["S3_ACCESS_KEY", "S3_SECRET_KEY", "POSTGRES_PASSWORD"]
 RAW_TABLES = [CARD_TABLE.name, FUTURE_TABLE.name]
 # dbt gold 모델 = dbt/models/gold/gold_*.sql (int_로 시작하는 것은 표가 생기지 않는 중간 단계)
 GOLD_TABLES = sorted(path.stem for path in (config.PROJECT_ROOT / "dbt" / "models" / "gold").glob("gold_*.sql"))
+# dbt mart 모델 = dbt/models/mart/*.sql 전부 (중간 단계 없음)
+MART_TABLES = sorted(path.stem for path in (config.PROJECT_ROOT / "dbt" / "models" / "mart").glob("*.sql"))
 DAG_ID = "future_stress_monthly"
 AIRFLOW_HEALTH_URL = "http://127.0.0.1:38280/api/v2/monitor/health"
 BATCH_PREFIX = re.compile(r"^batch_month=(\d{6})/")
@@ -123,15 +127,23 @@ def judge_raw(log_rows, schema):
     return Check("raw 적재", OK, f"{detail} (마지막 {korea_time(when)})")
 
 
-def judge_gold(row_counts, schema):
-    """row_counts: {표 이름: 행 수}. 없는 표는 빠져 있음."""
-    missing = [table for table in GOLD_TABLES if table not in row_counts]
-    empty = [table for table in GOLD_TABLES if row_counts.get(table) == 0]
+def judge_dbt_tables(name, expected, row_counts, schema):
+    """dbt가 만드는 한 층(gold · mart)의 표가 모두 있고 비어 있지 않나. row_counts: {표 이름: 행 수}, 없는 표는 빠져 있음."""
+    missing = [table for table in expected if table not in row_counts]
+    empty = [table for table in expected if row_counts.get(table) == 0]
     if missing or empty:
         problems = ([f"없음 {', '.join(missing)}"] if missing else []) + ([f"비어 있음 {', '.join(empty)}"] if empty else [])
         target = " --target synthetic --vars \"{raw_schema: raw_synthetic}\"" if schema.startswith("synthetic") else ""
-        return Check("gold 표", FAIL, " · ".join(problems), f"docker compose run --rm dbt build{target}")
-    return Check("gold 표", OK, f"{schema} {len(GOLD_TABLES)}개 표 · {sum(row_counts[t] for t in GOLD_TABLES):,}행")
+        return Check(name, FAIL, " · ".join(problems), f"docker compose run --rm dbt build{target}")
+    return Check(name, OK, f"{schema} {len(expected)}개 표 · {sum(row_counts[t] for t in expected):,}행")
+
+
+def judge_gold(row_counts, schema):
+    return judge_dbt_tables("gold 표", GOLD_TABLES, row_counts, schema)
+
+
+def judge_mart(row_counts, schema):
+    return judge_dbt_tables("mart 표", MART_TABLES, row_counts, schema)
 
 
 def judge_airflow(last_run, failed_tasks, web_up):
@@ -197,11 +209,12 @@ def run_checks(dataset="원본"):
                 log_rows = [dict(zip([c.name for c in cursor.description], row)) for row in cursor.fetchall()]
             checks.append(judge_raw(log_rows, names["raw"]))
 
-            existing = {row[0] for row in connection.execute(
-                "SELECT table_name FROM information_schema.tables WHERE table_schema = %s", (names["gold"],))}
-            counts = {table: connection.execute(f"SELECT count(*) FROM {names['gold']}.{table}").fetchone()[0]
-                      for table in GOLD_TABLES if table in existing}
-            checks.append(judge_gold(counts, names["gold"]))
+            for layer, expected, judge in (("gold", GOLD_TABLES, judge_gold), ("mart", MART_TABLES, judge_mart)):
+                existing = {row[0] for row in connection.execute(
+                    "SELECT table_name FROM information_schema.tables WHERE table_schema = %s", (names[layer],))}
+                counts = {table: connection.execute(f"SELECT count(*) FROM {names[layer]}.{table}").fetchone()[0]
+                          for table in expected if table in existing}
+                checks.append(judge(counts, names[layer]))
     except Exception as error:  # noqa: BLE001
         checks.append(Check("PostgreSQL", FAIL, f"연결할 수 없음 ({type(error).__name__})",
                             "docker compose up -d 후 docker compose ps 에서 healthy 확인"))

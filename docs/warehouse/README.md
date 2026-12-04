@@ -1,6 +1,6 @@
 # 데이터 웨어하우스 데이터 사전
 
-> **자동 생성 문서입니다. 손으로 고치지 마세요.** 만든 시각 2026-10-23 22:42 · `python -m future_stress.storage.warehouse_docs` (설명은 `dbt/models/*.yml` · `dbt/models/docs.md`에서 고칩니다)
+> **자동 생성 문서입니다. 손으로 고치지 마세요.** 만든 시각 2026-12-04 19:40 · `python -m future_stress.storage.warehouse_docs` (설명은 `dbt/models/*.yml` · `dbt/models/docs.md`에서 고칩니다)
 
 PostgreSQL `future_stress` 데이터베이스의 스키마 · 표 · 열을 정리한 문서입니다. 원본이 어디서 왔는지는 [데이터 출처](../data_sources.md), 왜 이렇게 만들었는지는 [15 PostgreSQL](../notes/15_postgresql.md) · [16 dbt](../notes/16_dbt.md)에 있습니다.
 
@@ -27,8 +27,16 @@ PostgreSQL `future_stress` 데이터베이스의 스키마 · 표 · 열을 정�
 | `gold` | [`gold_market_type_counts`](#goldgold_market_type_counts) | dbt 모델 | 4 | 2 | 지역별 4유형 건수 (한 건도 없는 유형도 0으로) |
 | `gold` | [`gold_region_industry_profile`](#goldgold_region_industry_profile) | dbt 모델 | 2,379 | 3 | 전국 지역 × 업종 한 건에 한 줄 · 핵심 연령대, 연령 집중도, 현재 성장 지표 (파이썬 Gold region_industry_profile) |
 | `gold` | [`gold_seoul_analysis_targets`](#goldgold_seoul_analysis_targets) | dbt 모델 | 114 | 1 | 중간 분석 기준(서울, 전국 상위 25%) 서울 분석 대상과 성장 판정. 통계 검정은 파이썬이 이 대상으로 계산 |
+| `mart` | [`dim_age_group`](#martdim_age_group) | dbt 모델 | 6 | 2 | 연령대 기준 표. ref.age_groups에 미래 고객 표시를 더한 것 |
+| `mart` | [`dim_analysis_area`](#martdim_analysis_area) | dbt 모델 | 239 | 2 | 분석 지역 기준 표. 결제 쪽 지역(dim_region)과 진단 쪽 지역(fct_market_diagnosis)을 이어 줌 |
+| `mart` | [`dim_industry`](#martdim_industry) | dbt 모델 | 11 | 4 | 업종 기준 표. 업종 코드마다 한 줄 (코드 하나에 이름 하나) |
+| `mart` | [`dim_month`](#martdim_month) | dbt 모델 | 6 | 2 | 달 기준 표. 결제가 있는 달마다 한 줄, 화면 정렬 순서와 분석 기간 포함 여부 |
+| `mart` | [`dim_region`](#martdim_region) | dbt 모델 | 255 | 4 | 지역 기준 표. 결제가 있는 시도 × 시군구마다 한 줄 |
+| `mart` | [`fct_card_spending_monthly`](#martfct_card_spending_monthly) | dbt 모델 | 159,235 | 7 | 결제 사실 표. 월 × 지역 × 업종 × 연령대 × 성별 이용금액 · 건수 (개인 결제만, Silver의 모든 달) |
+| `mart` | [`fct_market_diagnosis`](#martfct_market_diagnosis) | dbt 모델 | 698 | 5 | 상권 진단 사실 표. Future Stress를 계산한 상권(분석 지역 × 업종)마다 한 줄, 분석 대상이면 4유형까지 |
+| `mart` | [`mart_kpi_monthly`](#martmart_kpi_monthly) | dbt 모델 | 102 | 2 | 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Power BI 측정값이 같은 범위에서 이 숫자와 같아야 함 |
 
-표 19개 · 테스트 52개 (dbt build가 매번 모두 실행). 이 중 2개는 여러 표를 함께 보는 직접 만든 SQL 테스트(대사 등, `dbt/tests/`)입니다.
+표 27개 · 테스트 81개 (dbt build가 매번 모두 실행). 이 중 3개는 여러 표를 함께 보는 직접 만든 SQL 테스트(대사 등, `dbt/tests/`)입니다.
 
 ## 2. 계보 (lineage)
 
@@ -52,40 +60,62 @@ flowchart LR
     silver_future_population["silver_future_population<br/>432행"]
   end
   subgraph gold["gold · 소비구조 · 프로필 · Future Stress · 4유형 (dbt 모델)"]
-    gold_analysis_window["gold_analysis_window<br/>1행"]
-    gold_seoul_analysis_targets["gold_seoul_analysis_targets<br/>114행"]
-    gold_market_type_counts["gold_market_type_counts<br/>4행"]
-    gold_market_type["gold_market_type<br/>176행"]
-    gold_future_stress["gold_future_stress<br/>698행"]
-    gold_age_stress["gold_age_stress<br/>4,053행"]
-    gold_region_industry_profile["gold_region_industry_profile<br/>2,379행"]
     gold_age_spending_structure["gold_age_spending_structure<br/>13,676행"]
-    gold_gyeonggi_city_region_industry_profile["gold_gyeonggi_city_region_industry_profile<br/>293행"]
+    gold_age_stress["gold_age_stress<br/>4,053행"]
+    gold_analysis_window["gold_analysis_window<br/>1행"]
+    gold_future_stress["gold_future_stress<br/>698행"]
     gold_gyeonggi_city_age_spending_structure["gold_gyeonggi_city_age_spending_structure<br/>1,710행"]
+    gold_gyeonggi_city_region_industry_profile["gold_gyeonggi_city_region_industry_profile<br/>293행"]
+    gold_market_type["gold_market_type<br/>176행"]
+    gold_market_type_counts["gold_market_type_counts<br/>4행"]
+    gold_region_industry_profile["gold_region_industry_profile<br/>2,379행"]
+    gold_seoul_analysis_targets["gold_seoul_analysis_targets<br/>114행"]
   end
+  subgraph mart["mart · Power BI가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)"]
+    mart_dim_age_group["dim_age_group<br/>6행"]
+    mart_dim_analysis_area["dim_analysis_area<br/>239행"]
+    mart_dim_industry["dim_industry<br/>11행"]
+    mart_dim_month["dim_month<br/>6행"]
+    mart_dim_region["dim_region<br/>255행"]
+    mart_fct_card_spending_monthly["fct_card_spending_monthly<br/>159,235행"]
+    mart_fct_market_diagnosis["fct_market_diagnosis<br/>698행"]
+    mart_kpi_monthly["mart_kpi_monthly<br/>102행"]
+  end
+  silver_card_spending --> gold_age_spending_structure
+  gold_age_spending_structure --> gold_age_stress
+  gold_gyeonggi_city_age_spending_structure --> gold_age_stress
+  silver_future_population --> gold_age_stress
   silver_card_spending --> gold_analysis_window
+  gold_region_industry_profile --> gold_future_stress
+  gold_gyeonggi_city_region_industry_profile --> gold_future_stress
+  gold_age_stress --> gold_future_stress
+  silver_card_spending --> gold_gyeonggi_city_age_spending_structure
+  silver_card_spending --> gold_gyeonggi_city_region_industry_profile
+  gold_gyeonggi_city_age_spending_structure --> gold_gyeonggi_city_region_industry_profile
+  gold_future_stress --> gold_market_type
+  ref_market_types --> gold_market_type_counts
+  gold_market_type --> gold_market_type_counts
+  silver_card_spending --> gold_region_industry_profile
+  gold_age_spending_structure --> gold_region_industry_profile
+  gold_region_industry_profile --> gold_seoul_analysis_targets
+  gold_future_stress --> gold_seoul_analysis_targets
+  ref_age_groups --> mart_dim_age_group
+  mart_dim_region --> mart_dim_analysis_area
+  silver_card_spending --> mart_dim_industry
+  silver_card_spending --> mart_dim_month
+  silver_card_spending --> mart_dim_region
+  silver_card_spending --> mart_fct_card_spending_monthly
+  gold_future_stress --> mart_fct_market_diagnosis
+  gold_market_type --> mart_fct_market_diagnosis
+  ref_market_types --> mart_fct_market_diagnosis
+  mart_fct_card_spending_monthly --> mart_kpi_monthly
+  mart_dim_region --> mart_kpi_monthly
+  mart_dim_age_group --> mart_kpi_monthly
   raw_card_spending --> silver_card_spending
   ref_bc_gender_codes --> silver_card_spending
   ref_bc_age_codes --> silver_card_spending
   raw_future_population --> silver_future_population
   ref_seoul_five_year_age_labels --> silver_future_population
-  gold_region_industry_profile --> gold_seoul_analysis_targets
-  gold_future_stress --> gold_seoul_analysis_targets
-  ref_market_types --> gold_market_type_counts
-  gold_market_type --> gold_market_type_counts
-  gold_future_stress --> gold_market_type
-  gold_region_industry_profile --> gold_future_stress
-  gold_gyeonggi_city_region_industry_profile --> gold_future_stress
-  gold_age_stress --> gold_future_stress
-  gold_age_spending_structure --> gold_age_stress
-  gold_gyeonggi_city_age_spending_structure --> gold_age_stress
-  silver_future_population --> gold_age_stress
-  silver_card_spending --> gold_region_industry_profile
-  gold_age_spending_structure --> gold_region_industry_profile
-  silver_card_spending --> gold_age_spending_structure
-  silver_card_spending --> gold_gyeonggi_city_region_industry_profile
-  gold_gyeonggi_city_age_spending_structure --> gold_gyeonggi_city_region_industry_profile
-  silver_card_spending --> gold_gyeonggi_city_age_spending_structure
 ```
 
 ## 3. ERD (표 사이 연결)
@@ -94,6 +124,87 @@ flowchart LR
 
 ```mermaid
 erDiagram
+  gold_age_spending_structure {
+    text province PK
+    text district PK
+    int industry_code PK
+    text industry_name PK
+    text age_group PK, FK
+  }
+  gold_age_stress {
+    text province FK
+    text district FK
+    int industry_code FK
+    text industry_name FK
+  }
+  gold_future_stress {
+    text province PK
+    text district PK
+    int industry_code PK
+    text industry_name PK
+  }
+  gold_gyeonggi_city_age_spending_structure {
+    text province PK
+    text district PK
+    int industry_code PK
+    text industry_name PK
+    text age_group PK, FK
+  }
+  gold_gyeonggi_city_region_industry_profile {
+    text province PK, FK
+    text district PK, FK
+    int industry_code PK, FK
+    text industry_name PK, FK
+    text main_age_group FK
+  }
+  gold_market_type {
+    text province FK
+    text district FK
+    int industry_code FK
+    text industry_name FK
+    text market_type FK
+  }
+  gold_region_industry_profile {
+    text province PK, FK
+    text district PK, FK
+    int industry_code PK, FK
+    text industry_name PK, FK
+    text main_age_group FK
+  }
+  gold_seoul_analysis_targets {
+    text province FK
+    text district FK
+    int industry_code FK
+    text industry_name FK
+  }
+  mart_dim_age_group {
+    text age_group PK
+  }
+  mart_dim_analysis_area {
+    text analysis_area_key PK
+  }
+  mart_dim_industry {
+    int industry_code PK
+  }
+  mart_dim_month {
+    int base_month PK
+  }
+  mart_dim_region {
+    text region_key PK
+    text analysis_area_key FK
+  }
+  mart_fct_card_spending_monthly {
+    int base_month PK, FK
+    text region_key PK, FK
+    int industry_code PK, FK
+    text age_group PK, FK
+    text sex PK
+  }
+  mart_fct_market_diagnosis {
+    text analysis_area_key PK, FK
+    int industry_code PK, FK
+    text market_type FK
+  }
   silver_card_spending {
     text age_group FK
   }
@@ -112,72 +223,27 @@ erDiagram
   ref_market_types {
     text market_type PK
   }
-  gold_seoul_analysis_targets {
-    text province FK
-    text district FK
-    int industry_code FK
-    text industry_name FK
-  }
-  gold_market_type {
-    text province FK
-    text district FK
-    int industry_code FK
-    text industry_name FK
-    text market_type FK
-  }
-  gold_future_stress {
-    text province PK
-    text district PK
-    int industry_code PK
-    text industry_name PK
-  }
-  gold_age_stress {
-    text province FK
-    text district FK
-    int industry_code FK
-    text industry_name FK
-  }
-  gold_region_industry_profile {
-    text province PK, FK
-    text district PK, FK
-    int industry_code PK, FK
-    text industry_name PK, FK
-    text main_age_group FK
-  }
-  gold_age_spending_structure {
-    text province PK
-    text district PK
-    int industry_code PK
-    text industry_name PK
-    text age_group PK, FK
-  }
-  gold_gyeonggi_city_region_industry_profile {
-    text province PK, FK
-    text district PK, FK
-    int industry_code PK, FK
-    text industry_name PK, FK
-    text main_age_group FK
-  }
-  gold_gyeonggi_city_age_spending_structure {
-    text province PK
-    text district PK
-    int industry_code PK
-    text industry_name PK
-    text age_group PK, FK
-  }
-  ref_age_groups ||--o{ silver_card_spending : "age_group"
-  ref_age_groups ||--o{ silver_future_population : "age_group"
   ref_age_groups ||--o{ ref_bc_age_codes : "age_group"
-  gold_future_stress ||--o{ gold_seoul_analysis_targets : "province · district · industry_code · industry_name"
   ref_age_groups ||--o{ gold_age_spending_structure : "age_group"
+  ref_age_groups ||--o{ gold_gyeonggi_city_age_spending_structure : "age_group"
+  ref_age_groups ||--o{ gold_region_industry_profile : "main_age_group"
+  gold_age_spending_structure }|--o{ gold_region_industry_profile : "province · district · industry_code · industry_name"
+  ref_age_groups ||--o{ gold_gyeonggi_city_region_industry_profile : "main_age_group"
+  gold_gyeonggi_city_age_spending_structure }|--o{ gold_gyeonggi_city_region_industry_profile : "province · district · industry_code · industry_name"
   gold_future_stress ||--o{ gold_age_stress : "province · district · industry_code · industry_name"
   ref_market_types ||--o{ gold_market_type : "market_type"
   gold_future_stress ||--o{ gold_market_type : "province · district · industry_code · industry_name"
-  ref_age_groups ||--o{ gold_region_industry_profile : "main_age_group"
-  gold_age_spending_structure }|--o{ gold_region_industry_profile : "province · district · industry_code · industry_name"
-  ref_age_groups ||--o{ gold_gyeonggi_city_age_spending_structure : "age_group"
-  ref_age_groups ||--o{ gold_gyeonggi_city_region_industry_profile : "main_age_group"
-  gold_gyeonggi_city_age_spending_structure }|--o{ gold_gyeonggi_city_region_industry_profile : "province · district · industry_code · industry_name"
+  gold_future_stress ||--o{ gold_seoul_analysis_targets : "province · district · industry_code · industry_name"
+  mart_dim_analysis_area ||--o{ mart_dim_region : "analysis_area_key"
+  mart_dim_month ||--o{ mart_fct_card_spending_monthly : "base_month"
+  mart_dim_region ||--o{ mart_fct_card_spending_monthly : "region_key"
+  mart_dim_industry ||--o{ mart_fct_card_spending_monthly : "industry_code"
+  mart_dim_age_group ||--o{ mart_fct_card_spending_monthly : "age_group"
+  mart_dim_analysis_area ||--o{ mart_fct_market_diagnosis : "analysis_area_key"
+  mart_dim_industry ||--o{ mart_fct_market_diagnosis : "industry_code"
+  ref_market_types ||--o{ mart_fct_market_diagnosis : "market_type"
+  ref_age_groups ||--o{ silver_card_spending : "age_group"
+  ref_age_groups ||--o{ silver_future_population : "age_group"
 ```
 
 ## 4. 표마다 열
@@ -516,3 +582,128 @@ BC카드 GENDER_CD → 성별. 이 표에 없는 코드(3 · x)는 개인이 아
 | `stress_2040` | double precision |  |
 | `size_cutoff` | double precision | 분석 대상 규모 기준 = 업종총이용금액의 75분위수 (상위 25%) · 전국 기준 |
 | `is_growing` | boolean | 현재 성장 = 1→6월 증감률 > 0, 월평균 증감률 > 0, 오른 달 ≥ 3 을 모두 만족 |
+
+### mart.dim_age_group
+
+연령대 기준 표. ref.age_groups에 미래 고객 표시를 더한 것
+
+행 6 · 열쇠 `age_group` · 테스트: not_null 1, unique 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `age_group` | text | 6개 연령대 중 하나 (20대이하 · 20대 · 30대 · 40대 · 50대 · 60대이상, 기준표 ref.age_groups) |
+| `sort_order` | integer | 화면 정렬 순서 (어린 연령대부터) |
+| `is_future_customer` | boolean | 미래 고객 연령대(60대이상)인지. 3개 시도 모두 2040년까지 인구가 늘어나는 유일한 연령대 |
+
+### mart.dim_analysis_area
+
+분석 지역 기준 표. 결제 쪽 지역(dim_region)과 진단 쪽 지역(fct_market_diagnosis)을 이어 줌
+
+행 239 · 열쇠 `analysis_area_key` · 테스트: not_null 1, unique 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `analysis_area_key` | text | 시도 + 분석 지역 (예 '경기도 수원시') |
+| `province` | text | 시도 이름 (서울특별시 · 부산광역시 · 경기도 …) |
+| `analysis_area` | text | 분석 지역 이름 |
+| `has_future_stress` | boolean | Future Stress를 계산하는 시도인지 |
+
+### mart.dim_industry
+
+업종 기준 표. 업종 코드마다 한 줄 (코드 하나에 이름 하나)
+
+행 11 · 열쇠 `industry_code` · 테스트: not_null 2, unique 2
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `industry_code` | integer | BC카드 업종 코드 (예: 8001) |
+| `industry_name` | text | 업종 이름. 원본의 공백을 지운 값 (예: '편 의 점' → '편의점') |
+
+### mart.dim_month
+
+달 기준 표. 결제가 있는 달마다 한 줄, 화면 정렬 순서와 분석 기간 포함 여부
+
+행 6 · 열쇠 `base_month` · 테스트: not_null 1, unique 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `base_month` | integer | 기준년월 (예: 202601) |
+| `year` | integer | 연도 |
+| `month` | integer | 월 (1 ~ 12) |
+| `month_label` | text | 화면에 보이는 이름 (예 2026-01) |
+| `month_start_date` | date | 그 달 1일 (날짜 형식. Power BI 시간 축에 씀) |
+| `month_order` | bigint | 시간 순서 (1부터). 화면에서 month_label을 이 순서로 정렬 |
+| `is_in_analysis_window` | boolean | 분석 기간(마지막 달에서 6개월)에 드는 달인지 |
+
+### mart.dim_region
+
+지역 기준 표. 결제가 있는 시도 × 시군구마다 한 줄
+
+행 255 · 열쇠 `region_key` · 테스트: not_null 2, relationships 1, unique 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `region_key` | text | 시도 + 시군구 (예 '서울특별시 성동구'). 결제 사실 표와 잇는 열쇠 |
+| `province` | text | 시도 이름 (서울특별시 · 부산광역시 · 경기도 …) |
+| `district` | text | 시군구 이름 (경기는 일반구 단위 |
+| `analysis_area` | text | 분석 지역. 경기는 일반구를 합친 시 |
+| `analysis_area_key` | text | 시도 + 분석 지역. dim_analysis_area와 잇는 열쇠 |
+| `has_future_stress` | boolean | 장래인구를 붙여 Future Stress를 계산하는 시도(서울 · 부산 · 경기)인지 |
+
+### mart.fct_card_spending_monthly
+
+결제 사실 표. 월 × 지역 × 업종 × 연령대 × 성별 이용금액 · 건수 (개인 결제만, Silver의 모든 달)
+
+행 159,235 · 열쇠 `base_month`, `region_key`, `industry_code`, `age_group`, `sex` · 테스트: not_null 2, relationships 4, unique_combination 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `base_month` | integer | 기준년월 (예: 202601) |
+| `region_key` | text | 시도 + 시군구 (dim_region 열쇠) |
+| `industry_code` | integer | BC카드 업종 코드 (예: 8001) |
+| `age_group` | text | 6개 연령대 중 하나 (20대이하 · 20대 · 30대 · 40대 · 50대 · 60대이상, 기준표 ref.age_groups) |
+| `sex` | text | 성별 (남성 · 여성). 원본 성별 코드 1 · 2를 바꾼 값 |
+| `amount` | numeric | 이용금액 (원) |
+| `payment_count` | numeric | 이용건수 |
+
+### mart.fct_market_diagnosis
+
+상권 진단 사실 표. Future Stress를 계산한 상권(분석 지역 × 업종)마다 한 줄, 분석 대상이면 4유형까지
+
+행 698 · 열쇠 `analysis_area_key`, `industry_code` · 테스트: not_null 1, relationships 3, unique_combination 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `analysis_area_key` | text | 시도 + 분석 지역 (dim_analysis_area 열쇠) |
+| `industry_code` | integer | BC카드 업종 코드 (예: 8001) |
+| `main_age_group` | text | 핵심 고객 연령대 = 이용금액 비중이 가장 큰 연령대 |
+| `main_age_share` | double precision | 핵심 고객 연령대의 이용금액 비중 (%) |
+| `industry_total_amount` | numeric | 같은 시도 · 시군구 · 업종의 6개월 전체 연령 이용금액 합계 (원). '상위 25%' 규모 기준에 씀. 묶음 Stress의 가중치 |
+| `age_concentration` | double precision | 연령 집중도 HHI = Σ(비중)². 한 연령대에 몰릴수록 1에 가깝고, 6개에 고르게 퍼지면 1/6에 가까움 |
+| `is_complete_6_months` | boolean | 6개월 모두 결제가 있었는지. 아니면 성장 지표를 비워 판정에서 뺌 |
+| `avg_monthly_change` | double precision | 월평균 증감률 (%) = 전월 대비 증감률 5개의 평균, 소수 첫째 자리. 6개월 완전일 때만 |
+| `change_first_to_last_month` | double precision | 1월 대비 6월 증감률 (%), 소수 첫째 자리. 6개월 완전일 때만 |
+| `rising_months` | double precision | 전월보다 이용금액이 늘어난 달 수 (0 ~ 5). 6개월 완전일 때만 |
+| `stress_2035` | double precision | Future Stress = Σ(연령별 이용금액 비중 × 그 연령대의 인구 증감률). 음수면 현재 고객 구성이 인구 감소에 노출(취약), 0 이상이면 안정 · 2035년 |
+| `stress_2040` | double precision | Future Stress = Σ(연령별 이용금액 비중 × 그 연령대의 인구 증감률). 음수면 현재 고객 구성이 인구 감소에 노출(취약), 0 이상이면 안정 · 2040년 (4유형 기준) |
+| `is_analysis_target` | boolean | 지역 안 이용금액 상위 25%이면서 6개월이 다 있는 분석 대상인지 |
+| `is_growing` | boolean | 현재 성장 = 1→6월 증감률 > 0, 월평균 증감률 > 0, 오른 달 ≥ 3 을 모두 만족. 분석 대상이 아니면 비어 있음 |
+| `market_type` | text | 4유형: 착시성장형(성장 · 취약) · 지속성장형(성장 · 안정) · 구조취약형(비성장 · 취약) · 회복기회형(비성장 · 안정). Stress 2040 기준. 분석 대상이 아니면 비어 있음 |
+| `strategy` | text | 4유형의 전략 방향 (방어 · 확장 · 재편 · 선점) |
+
+### mart.mart_kpi_monthly
+
+월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Power BI 측정값이 같은 범위에서 이 숫자와 같아야 함
+
+행 102 · 열쇠 `base_month`, `province` · 테스트: not_null 1, unique_combination 1
+
+| 열 | 타입 | 설명 |
+|---|---|---|
+| `base_month` | integer | 기준년월 (예: 202601) |
+| `province` | text | 시도 이름 (서울특별시 · 부산광역시 · 경기도 …) |
+| `amount` | numeric | 이용금액 (원) |
+| `payment_count` | numeric | 이용건수 |
+| `amount_per_payment` | double precision | 건당 이용금액 (원) = Σ 이용금액 ÷ Σ 이용건수 |
+| `prev_month_amount` | numeric | 달력상 바로 전 달의 이용금액. 그 달이 없으면 비어 있음 |
+| `amount_change_vs_prev_month` | double precision | 전월 대비 이용금액 증감률 (%) |
+| `age_60_plus_amount_share` | double precision | 60대 이상 이용금액 비중 (%) |

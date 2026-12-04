@@ -147,10 +147,11 @@ Docker 서비스 · dbt · Airflow · 대시보드까지 돌리는 방법은 [�
 | 문서 | 내용 |
 |---|---|
 | [분석 내용](docs/analysis.md) | 분석 질문 · 공식 · 4유형 · 결과 · 검증 |
-| [설계 기록](docs/notes/README.md) | 기술마다 왜 썼고 써 보니 무엇이 좋아졌는지, 부딪힌 문제 (21편) |
+| [설계 기록](docs/notes/README.md) | 기술마다 왜 썼고 써 보니 무엇이 좋아졌는지, 부딪힌 문제 (22편) |
 | [시작하기](docs/getting_started.md) | 설치 · 실행 · 저장소 구성 |
 | [운영 매뉴얼](docs/operations.md) | 매달 할 일 · 지난달 다시 돌리기 · 실패했을 때 |
 | [데이터 사전 · ERD](docs/warehouse/README.md) | DB의 표 · 열 · 계보 (자동 생성) |
+| [KPI 정의서](docs/metrics.md) | 지표 이름 · 계산식 · 분모, 이 데이터로 잴 수 없는 것 |
 | [데이터 출처](docs/data_sources.md) | 원본마다 제공처 · 기간 · 형식 |
 | [흐름도](docs/diagrams/README.md) | 주제별 그림 11장(전체 한 장 · 나눠 보기)과 진행 단계 |
 | [리팩토링 노트](docs/refactoring_notes.md) | 노트북을 옮기며 찾은 문제 11가지 |
