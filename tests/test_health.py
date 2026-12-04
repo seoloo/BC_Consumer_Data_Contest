@@ -59,6 +59,15 @@ def test_gold_needs_every_dbt_model_with_rows():
     assert "없음" in synthetic.detail and "--target synthetic" in synthetic.action
 
 
+def test_mart_needs_every_dbt_model_with_rows():
+    assert len(health.MART_TABLES) == 8                                 # dbt/models/mart/*.sql (기준 표 5 · 사실 표 2 · KPI 정답지 1)
+    counts = {table: 5 for table in health.MART_TABLES}
+    assert health.judge_mart(counts, "mart").status == OK
+    del counts["mart_kpi_monthly"]
+    missing = health.judge_mart(counts, "synthetic_mart")
+    assert missing.status == FAIL and missing.name == "mart 표" and "mart_kpi_monthly" in missing.detail
+
+
 def test_airflow_failed_run_names_the_step():
     run = {"run_id": "manual__x", "state": "failed", "logical_date": None}
     failed = health.judge_airflow(run, ["upload"], web_up=True)
@@ -83,6 +92,6 @@ def test_synthetic_services_are_healthy():
     checks = health.run_checks("합성")
     if any(check.name in ("객체 저장소", "PostgreSQL") and "연결할 수 없음" in check.detail for check in checks):
         pytest.skip("docker compose 서비스가 떠 있지 않음")
-    if any(check.name == "gold 표" and check.status == FAIL for check in checks):
+    if any(check.name in ("gold 표", "mart 표") and check.status == FAIL for check in checks):
         pytest.skip("합성 dbt build 전")
     assert [check.status for check in checks if check.status == FAIL] == []

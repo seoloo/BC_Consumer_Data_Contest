@@ -14,14 +14,14 @@
 | 서비스 | 하는 일 | 주소 (이 PC 안에서만) | 띄우는 방법 | 데이터가 남는 곳 |
 |---|---|---|---|---|
 | object-store (SeaweedFS) | Bronze 원본 보관 (`bronze` · `bronze-synthetic` 버킷, `batch_month=YYYYMM/`) | 127.0.0.1:39100 | `docker compose up -d` | 볼륨 `object-store-data` |
-| warehouse (PostgreSQL 16) | raw · silver · gold 스키마, Airflow 기록 DB(`airflow`) | 127.0.0.1:35532 | `docker compose up -d` | 볼륨 `warehouse-data` |
-| dbt | raw → silver → gold + 테스트 49개 | - | `docker compose run --rm dbt build` (돌고 끝남) | DB |
+| warehouse (PostgreSQL 16) | raw · silver · gold · mart 스키마, Airflow 기록 DB(`airflow`) | 127.0.0.1:35532 | `docker compose up -d` | 볼륨 `warehouse-data` |
+| dbt | raw → silver → gold → mart + 테스트 81개 | - | `docker compose run --rm dbt build` (돌고 끝남) | DB |
 | airflow | 매달 1일 0시(한국 시간)에 지난달 배치 처리 | http://127.0.0.1:38280 | `docker compose --profile airflow up -d` | 볼륨 `airflow-logs` + DB `airflow` |
 | 대시보드 (Streamlit) | gold를 읽기 전용으로 보여 줌 | http://127.0.0.1:38501 | `.venv\Scripts\streamlit run dashboard/app.py` | 없음 (읽기만) |
 
 - **계정**은 `.env`에만 있습니다 (git 제외). 처음에 `local_env`가 무작위로 만들고, 화면에 출력하지 않습니다.
 - **원본**은 `data/raw/`에 둡니다 (git 제외, 넣는 방법은 [data/README.md](../data/README.md)). 원본 원래 위치(저장소 밖)에도 그대로 있어야 합니다. 아래 '다시 만들기'의 출발점입니다.
-- **무엇이 무엇에 기대는지**: 원본 → Bronze(로컬 · 저장소) → raw → dbt silver · gold → 대시보드. 앞이 있으면 뒤는 언제든 다시 만들 수 있습니다.
+- **무엇이 무엇에 기대는지**: 원본 → Bronze(로컬 · 저장소) → raw → dbt silver · gold · mart → 대시보드 · Power BI. 앞이 있으면 뒤는 언제든 다시 만들 수 있습니다.
 
 ## 2. 처음 설치
 
@@ -140,7 +140,7 @@ DB와 저장소의 데이터는 모두 원본에서 다시 만들 수 있습니�
 
 | 잃은 것 | 다시 만드는 순서 |
 |---|---|
-| warehouse 볼륨 (raw · silver · gold · Airflow 기록) | `docker compose up -d` → `pipeline --object-store --warehouse` → `dbt build` → `compare-gold`. Airflow 실행 기록은 되살릴 수 없음 |
+| warehouse 볼륨 (raw · silver · gold · mart · Airflow 기록) | `docker compose up -d` → `pipeline --object-store --warehouse` → `dbt build` → `compare-gold`. Airflow 실행 기록은 되살릴 수 없음 |
 | object-store 볼륨 | `docker compose up -d` → `pipeline --object-store` (로컬 Bronze에서 다시 올림, 지문 확인) |
 | `data/bronze` · `silver` · `gold` 폴더 | `pipeline --object-store --warehouse` (원본에서 다시) |
 | `.env` | `local_env`로 새로 만들면 비밀번호가 바뀌어 **기존 DB에 접속할 수 없음**. 볼륨까지 지우고(`docker compose --profile airflow down -v`) 처음 설치부터 다시 |

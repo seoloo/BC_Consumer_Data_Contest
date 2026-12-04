@@ -33,12 +33,13 @@ from .warehouse import Warehouse
 
 MANIFEST_PATH = config.PROJECT_ROOT / "dbt" / "target" / "manifest.json"
 OUTPUT_PATH = config.PROJECT_ROOT / "docs" / "warehouse" / "README.md"
-SCHEMA_ORDER = ["raw", "ref", "silver", "gold"]
+SCHEMA_ORDER = ["raw", "ref", "silver", "gold", "mart"]
 SCHEMA_ROLES = {
     "raw": "원본 표기 그대로 (파이썬 warehouse.py가 넣음)",
     "ref": "코드 · 이름 기준표 (dbt seed)",
     "silver": "거르기 · 코드 → 이름 · 표준화 (dbt 모델)",
     "gold": "소비구조 · 프로필 · Future Stress · 4유형 (dbt 모델)",
+    "mart": "Power BI가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)",
 }
 KEY_TESTS = {"unique", "unique_combination"}
 LINK_TESTS = {"relationships", "composite_relationships"}

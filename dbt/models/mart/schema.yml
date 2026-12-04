@@ -1,0 +1,142 @@
+version: 2
+
+# Mart 모델 설명과 테스트. Power BI가 읽는 층입니다 (지표 정의: docs/metrics.md).
+# 사실 표(fct_)는 기준 표(dim_)와 열 하나로 이어지고, 그 열이 기준 표에 반드시 있는지(relationships) 확인합니다.
+# 이어지지 않는 행이 있으면 화면에서 '(비어 있음)'으로 묶여 합계가 틀어지기 때문입니다.
+
+models:
+  - name: dim_month
+    description: 달 기준 표. 결제가 있는 달마다 한 줄, 화면 정렬 순서와 분석 기간 포함 여부
+    columns:
+      - name: base_month
+        description: "{{ doc('col_base_month') }}"
+        data_tests: [unique, not_null]
+      - {name: year, description: 연도}
+      - {name: month, description: 월 (1 ~ 12)}
+      - {name: month_label, description: 화면에 보이는 이름 (예 2026-01)}
+      - {name: month_start_date, description: 그 달 1일 (날짜 형식. Power BI 시간 축에 씀)}
+      - {name: month_order, description: 시간 순서 (1부터). 화면에서 month_label을 이 순서로 정렬}
+      - {name: is_in_analysis_window, description: 분석 기간(마지막 달에서 6개월)에 드는 달인지}
+
+  - name: dim_region
+    description: 지역 기준 표. 결제가 있는 시도 × 시군구마다 한 줄
+    columns:
+      - name: region_key
+        description: 시도 + 시군구 (예 '서울특별시 성동구'). 결제 사실 표와 잇는 열쇠
+        data_tests: [unique, not_null]
+      - {name: province, description: "{{ doc('col_province') }}"}
+      - {name: district, description: 시군구 이름 (경기는 일반구 단위, 예 '수원시 장안구')}
+      - {name: analysis_area, description: 분석 지역. 경기는 일반구를 합친 시, 나머지는 시군구 그대로}
+      - name: analysis_area_key
+        description: 시도 + 분석 지역. dim_analysis_area와 잇는 열쇠
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_analysis_area'), field: analysis_area_key}
+      - {name: has_future_stress, description: 장래인구를 붙여 Future Stress를 계산하는 시도(서울 · 부산 · 경기)인지}
+
+  - name: dim_analysis_area
+    description: 분석 지역 기준 표. 결제 쪽 지역(dim_region)과 진단 쪽 지역(fct_market_diagnosis)을 이어 줌
+    columns:
+      - name: analysis_area_key
+        description: 시도 + 분석 지역 (예 '경기도 수원시')
+        data_tests: [unique, not_null]
+      - {name: province, description: "{{ doc('col_province') }}"}
+      - {name: analysis_area, description: 분석 지역 이름}
+      - {name: has_future_stress, description: Future Stress를 계산하는 시도인지}
+
+  - name: dim_industry
+    description: 업종 기준 표. 업종 코드마다 한 줄 (코드 하나에 이름 하나)
+    columns:
+      - name: industry_code
+        description: "{{ doc('col_industry_code') }}"
+        data_tests: [unique, not_null]
+      - name: industry_name
+        description: "{{ doc('col_industry_name') }}"
+        data_tests: [unique, not_null]
+
+  - name: dim_age_group
+    description: 연령대 기준 표. ref.age_groups에 미래 고객 표시를 더한 것
+    columns:
+      - name: age_group
+        description: "{{ doc('col_age_group') }}"
+        data_tests: [unique, not_null]
+      - {name: sort_order, description: 화면 정렬 순서 (어린 연령대부터)}
+      - {name: is_future_customer, description: 미래 고객 연령대(60대이상)인지. 3개 시도 모두 2040년까지 인구가 늘어나는 유일한 연령대}
+
+  - name: fct_card_spending_monthly
+    description: 결제 사실 표. 월 × 지역 × 업종 × 연령대 × 성별 이용금액 · 건수 (개인 결제만, Silver의 모든 달)
+    data_tests:
+      - unique_combination: {columns: [base_month, region_key, industry_code, age_group, sex]}
+    columns:
+      - name: base_month
+        description: "{{ doc('col_base_month') }}"
+        data_tests:
+          - relationships: {to: ref('dim_month'), field: base_month}
+      - name: region_key
+        description: 시도 + 시군구 (dim_region 열쇠)
+        data_tests:
+          - relationships: {to: ref('dim_region'), field: region_key}
+      - name: industry_code
+        description: "{{ doc('col_industry_code') }}"
+        data_tests:
+          - relationships: {to: ref('dim_industry'), field: industry_code}
+      - name: age_group
+        description: "{{ doc('col_age_group') }}"
+        data_tests:
+          - relationships: {to: ref('dim_age_group'), field: age_group}
+      - {name: sex, description: "{{ doc('col_sex') }}"}
+      - name: amount
+        description: "{{ doc('col_amount') }}"
+        data_tests: [not_null]
+      - name: payment_count
+        description: "{{ doc('col_payment_count') }}"
+        data_tests: [not_null]
+
+  - name: fct_market_diagnosis
+    description: 상권 진단 사실 표. Future Stress를 계산한 상권(분석 지역 × 업종)마다 한 줄, 분석 대상이면 4유형까지
+    data_tests:
+      - unique_combination: {columns: [analysis_area_key, industry_code]}
+    columns:
+      - name: analysis_area_key
+        description: 시도 + 분석 지역 (dim_analysis_area 열쇠)
+        data_tests:
+          - relationships: {to: ref('dim_analysis_area'), field: analysis_area_key}
+      - name: industry_code
+        description: "{{ doc('col_industry_code') }}"
+        data_tests:
+          - relationships: {to: ref('dim_industry'), field: industry_code}
+      - {name: main_age_group, description: "{{ doc('col_main_age_group') }}"}
+      - {name: main_age_share, description: "{{ doc('col_main_age_share') }}"}
+      - {name: industry_total_amount, description: "{{ doc('col_industry_total_amount') }}. 묶음 Stress의 가중치"}
+      - {name: age_concentration, description: "{{ doc('col_age_concentration') }}"}
+      - {name: is_complete_6_months, description: "{{ doc('col_is_complete_6_months') }}"}
+      - {name: avg_monthly_change, description: "{{ doc('col_avg_monthly_change') }}"}
+      - {name: change_first_to_last_month, description: "{{ doc('col_change_first_to_last_month') }}"}
+      - {name: rising_months, description: "{{ doc('col_rising_months') }}"}
+      - {name: stress_2035, description: "{{ doc('col_stress') }} · 2035년"}
+      - {name: stress_2040, description: "{{ doc('col_stress') }} · 2040년 (4유형 기준)"}
+      - name: is_analysis_target
+        description: 지역 안 이용금액 상위 25%이면서 6개월이 다 있는 분석 대상인지
+        data_tests: [not_null]
+      - {name: is_growing, description: "{{ doc('col_is_growing') }}. 분석 대상이 아니면 비어 있음"}
+      - name: market_type
+        description: "{{ doc('col_market_type') }}. 분석 대상이 아니면 비어 있음"
+        data_tests:
+          - relationships: {to: ref('market_types'), field: market_type}
+      - {name: strategy, description: 4유형의 전략 방향 (방어 · 확장 · 재편 · 선점)}
+
+  - name: mart_kpi_monthly
+    description: 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Power BI 측정값이 같은 범위에서 이 숫자와 같아야 함
+    data_tests:
+      - unique_combination: {columns: [base_month, province]}
+    columns:
+      - {name: base_month, description: "{{ doc('col_base_month') }}"}
+      - {name: province, description: "{{ doc('col_province') }}"}
+      - {name: amount, description: 이용금액 (원)}
+      - {name: payment_count, description: 이용건수}
+      - {name: amount_per_payment, description: 건당 이용금액 (원) = Σ 이용금액 ÷ Σ 이용건수}
+      - {name: prev_month_amount, description: 달력상 바로 전 달의 이용금액. 그 달이 없으면 비어 있음}
+      - {name: amount_change_vs_prev_month, description: 전월 대비 이용금액 증감률 (%)}
+      - name: age_60_plus_amount_share
+        description: 60대 이상 이용금액 비중 (%)
+        data_tests: [not_null]

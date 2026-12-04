@@ -24,6 +24,12 @@
 | **트랜잭션 · 커밋 · 롤백** | 여러 작업을 '모두 되거나 모두 안 되거나'로 묶는 단위 · 다 됐으니 확정 · 실패했으니 전부 되돌리기. | `Warehouse.load()` |
 | **COPY** | PostgreSQL에 많은 행을 한 번에 넣는 명령. 한 행씩 INSERT보다 훨씬 빠름. | `Warehouse._copy()` |
 | **객체 메타데이터** | 객체에 붙여 두는 작은 꼬리표. 여기서는 SHA-256 지문을 적어 둠. | `x-amz-meta-sha256` |
+| **mart 스키마** | 화면(Power BI)이 읽기 좋게 다시 묶은 표들. gold는 분석 결과, mart는 보여 주기용. | `dbt/models/mart/`, [22](22_bi_mart.md) |
+| **사실 표 (fact table)** | 더할 수 있는 숫자(금액 · 건수)가 한 줄씩 쌓인 표. 표 이름 앞에 `fct_`. | `fct_card_spending_monthly` |
+| **기준 표 (dimension table)** | 사실 표를 고르고 묶을 때 쓰는 이름 · 순서 · 분류 표. 표 이름 앞에 `dim_`. | `dim_region`, `dim_month` |
+| **별 모양 구조 (star schema)** | 사실 표 하나를 가운데 두고 기준 표들이 열쇠 하나씩으로 붙은 구조. BI 도구에서 거르기 · 더하기가 가장 단순함. | [22](22_bi_mart.md) |
+| **측정값 (measure)** | BI 화면에서 고른 범위로 그때그때 계산하는 값. 비율은 합계를 먼저 구하고 나눠야 해서 측정값으로 만듦. | Power BI DAX |
+| **KPI 정답지** | 지표를 SQL로 미리 계산해 둔 표. 화면 숫자가 정의서대로 나오는지 맞춰 보는 기준. | `mart_kpi_monthly` |
 
 ## 품질 · 신뢰
 

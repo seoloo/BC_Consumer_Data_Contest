@@ -9,6 +9,7 @@
 #   ref     코드 · 이름 기준표 (seeds/*.csv)
 #   silver  거르기 · 코드 → 이름 · 표준화 (models/silver/)
 #   gold    연령별 소비구조 · 프로필 · Future Stress · 4유형 (models/gold/)
+#   mart    Power BI가 읽는 별 모양 구조 · 사실 표 + 기준 표 + KPI 정답지 (models/mart/, 지표 정의 docs/metrics.md)
 
 name: future_stress
 version: "0.1.0"
@@ -53,4 +54,7 @@ models:
       +materialized: table
     gold:
       +schema: gold
+      +materialized: table
+    mart:
+      +schema: mart
       +materialized: table
