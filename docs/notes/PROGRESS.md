@@ -4,6 +4,15 @@
 2026-10-23에 GitHub 저장소를 같은 이름으로 새로 만들어 옮겼습니다(커밋 이력은 그대로). 이 일지의 PR #1 ~ #12는 옮기기 전 저장소의 번호입니다.
 기술마다 정리한 내용은 [README 목차](README.md)의 주제 문서에 있습니다.
 
+## 2026-12-15 — BI 화면 도구를 Tableau로 (Phase 5-2)
+
+- 화면 도구를 Power BI에서 Tableau로 바꿈. 금융권 DA 공고에 자주 나오고, Tableau Public 링크로 누구나 볼 수 있어서. Power BI는 의미 모델 · 빈 페이지까지만 만든 상태였음.
+- Tableau Public은 데이터베이스에 붙지 못해 mart 8개 표를 읽기 계정(`bi_reader`)으로 CSV로 내보냄(`python -m future_stress.ops.tableau_export`). 공개용은 합성만.
+- 내보내기 전에 계산 필드와 같은 식(합계끼리 나누기, `LOOKUP`으로 지난달)을 파이썬으로 계산해 정답지와 비교, 다르면 파일을 쓰지 않음. 계산 필드 · 관계 · 화면 구성은 [tableau/README.md](../../tableau/README.md).
+- **확인:** 합성 · 원본 모두 Tableau 식 KPI = 정답지(102줄), 원본 결제 사실 표 159,235행. 테스트 6개 추가(통합 1개). Tableau 화면 숫자 확인은 통합 문서를 만든 뒤.
+- 예전 테스트 하나(`test_init_env_writes_keys_once`)가 읽기 계정 항목 추가를 반영하지 않아 실패하던 것을 고침.
+- **부딪힘:** Tableau의 `LOOKUP(…, -1)`은 달력상 전 달이 아니라 바로 앞 칸을 봄 → 빠진 달이 있으면 정답지와 달라짐. 내보내기 비교에서 걸리게 함.
+
 ## 2026-12-04 — KPI 정의서와 BI용 mart 스키마 (Phase 5-1)
 
 - 분석 결과를 매달 지표로 보는 쪽(BI)과 전략의 효과를 재는 쪽(실험)이 비어 있어 Phase 5 · 6으로 잡음. 먼저 지표를 [KPI 정의서](../metrics.md)에 정하고, Power BI가 읽을 dbt `mart` 스키마를 만듦.
