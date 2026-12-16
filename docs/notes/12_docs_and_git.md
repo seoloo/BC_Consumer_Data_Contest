@@ -55,6 +55,12 @@
 → 5. 흐름도 · README · 기록 갱신 → 6. PR → 7. CI 통과 → 8. main에 합치기
 ```
 
+## Claude Code 작업 방식 (2026-12-16)
+
+- **규칙은 `CLAUDE.md`에, 지켜야 하는 것은 설정, mod로.** 모델 역할(작업 Sonnet, 조언 Opus, 자료 찾기 Haiku)과 '작업 하나가 끝나면 새 세션'을 `CLAUDE.md`에 적었습니다. 다만 규칙 문장은 빠뜨릴 수 있어서, 세션, 조언 모델은 `.claude/settings.json`으로 고정하고, 하위 에이전트 모델은 mod(`.claude/skills/model-roles`)의 `agent.spawn` 훅이 에이전트 종류를 보고 정합니다.
+- **왜 훅인가:** 에이전트를 띄울 때마다 모델을 적어야 하는 방식은 한 번만 빠져도 비싼 모델로 조사를 돌립니다. 훅은 누가 띄우든 같은 규칙을 적용합니다.
+- **확인:** `claude plugin test`로 Explore, web-fetch → haiku, Plan → opus, general-purpose, fork는 그대로인지 확인합니다.
+
 ## 다른 방법과 고르지 않은 이유
 
 | 방법 | 고르지 않은 이유 |
