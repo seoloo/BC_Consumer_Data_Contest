@@ -34,7 +34,7 @@ PostgreSQL `future_stress` 데이터베이스의 스키마 · 표 · 열을 정�
 | `mart` | [`dim_region`](#martdim_region) | dbt 모델 | 255 | 4 | 지역 기준 표. 결제가 있는 시도 × 시군구마다 한 줄 |
 | `mart` | [`fct_card_spending_monthly`](#martfct_card_spending_monthly) | dbt 모델 | 159,235 | 7 | 결제 사실 표. 월 × 지역 × 업종 × 연령대 × 성별 이용금액 · 건수 (개인 결제만, Silver의 모든 달) |
 | `mart` | [`fct_market_diagnosis`](#martfct_market_diagnosis) | dbt 모델 | 698 | 5 | 상권 진단 사실 표. Future Stress를 계산한 상권(분석 지역 × 업종)마다 한 줄, 분석 대상이면 4유형까지 |
-| `mart` | [`mart_kpi_monthly`](#martmart_kpi_monthly) | dbt 모델 | 102 | 2 | 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Power BI 측정값이 같은 범위에서 이 숫자와 같아야 함 |
+| `mart` | [`mart_kpi_monthly`](#martmart_kpi_monthly) | dbt 모델 | 102 | 2 | 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Tableau 계산 필드가 같은 범위에서 이 숫자와 같아야 함 |
 
 표 27개 · 테스트 81개 (dbt build가 매번 모두 실행). 이 중 3개는 여러 표를 함께 보는 직접 만든 SQL 테스트(대사 등, `dbt/tests/`)입니다.
 
@@ -71,7 +71,7 @@ flowchart LR
     gold_region_industry_profile["gold_region_industry_profile<br/>2,379행"]
     gold_seoul_analysis_targets["gold_seoul_analysis_targets<br/>114행"]
   end
-  subgraph mart["mart · Power BI가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)"]
+  subgraph mart["mart · Tableau가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)"]
     mart_dim_age_group["dim_age_group<br/>6행"]
     mart_dim_analysis_area["dim_analysis_area<br/>239행"]
     mart_dim_industry["dim_industry<br/>11행"]
@@ -631,7 +631,7 @@ BC카드 GENDER_CD → 성별. 이 표에 없는 코드(3 · x)는 개인이 아
 | `year` | integer | 연도 |
 | `month` | integer | 월 (1 ~ 12) |
 | `month_label` | text | 화면에 보이는 이름 (예 2026-01) |
-| `month_start_date` | date | 그 달 1일 (날짜 형식. Power BI 시간 축에 씀) |
+| `month_start_date` | date | 그 달 1일 (날짜 형식. Tableau 시간 축에 씀) |
 | `month_order` | bigint | 시간 순서 (1부터). 화면에서 month_label을 이 순서로 정렬 |
 | `is_in_analysis_window` | boolean | 분석 기간(마지막 달에서 6개월)에 드는 달인지 |
 
@@ -693,7 +693,7 @@ BC카드 GENDER_CD → 성별. 이 표에 없는 코드(3 · x)는 개인이 아
 
 ### mart.mart_kpi_monthly
 
-월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Power BI 측정값이 같은 범위에서 이 숫자와 같아야 함
+월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Tableau 계산 필드가 같은 범위에서 이 숫자와 같아야 함
 
 행 102 · 열쇠 `base_month`, `province` · 테스트: not_null 1, unique_combination 1
 

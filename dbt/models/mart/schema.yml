@@ -1,6 +1,6 @@
 version: 2
 
-# Mart 모델 설명과 테스트. Power BI가 읽는 층입니다 (지표 정의: docs/metrics.md).
+# Mart 모델 설명과 테스트. Tableau가 읽는 층입니다 (지표 정의: docs/metrics.md).
 # 사실 표(fct_)는 기준 표(dim_)와 열 하나로 이어지고, 그 열이 기준 표에 반드시 있는지(relationships) 확인합니다.
 # 이어지지 않는 행이 있으면 화면에서 '(비어 있음)'으로 묶여 합계가 틀어지기 때문입니다.
 
@@ -14,7 +14,7 @@ models:
       - {name: year, description: 연도}
       - {name: month, description: 월 (1 ~ 12)}
       - {name: month_label, description: 화면에 보이는 이름 (예 2026-01)}
-      - {name: month_start_date, description: 그 달 1일 (날짜 형식. Power BI 시간 축에 씀)}
+      - {name: month_start_date, description: 그 달 1일 (날짜 형식. Tableau 시간 축에 씀)}
       - {name: month_order, description: 시간 순서 (1부터). 화면에서 month_label을 이 순서로 정렬}
       - {name: is_in_analysis_window, description: 분석 기간(마지막 달에서 6개월)에 드는 달인지}
 
@@ -126,7 +126,7 @@ models:
       - {name: strategy, description: 4유형의 전략 방향 (방어 · 확장 · 재편 · 선점)}
 
   - name: mart_kpi_monthly
-    description: 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Power BI 측정값이 같은 범위에서 이 숫자와 같아야 함
+    description: 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Tableau 계산 필드가 같은 범위에서 이 숫자와 같아야 함
     data_tests:
       - unique_combination: {columns: [base_month, province]}
     columns:

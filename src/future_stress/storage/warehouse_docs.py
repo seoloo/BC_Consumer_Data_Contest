@@ -39,7 +39,7 @@ SCHEMA_ROLES = {
     "ref": "코드 · 이름 기준표 (dbt seed)",
     "silver": "거르기 · 코드 → 이름 · 표준화 (dbt 모델)",
     "gold": "소비구조 · 프로필 · Future Stress · 4유형 (dbt 모델)",
-    "mart": "Power BI가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)",
+    "mart": "Tableau가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)",
 }
 KEY_TESTS = {"unique", "unique_combination"}
 LINK_TESTS = {"relationships", "composite_relationships"}

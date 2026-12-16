@@ -175,10 +175,11 @@ class Warehouse:
         self.schema = schema
 
     @classmethod
-    def from_environment(cls, env_file=None, schema=RAW_SCHEMA, dbname=None):
+    def from_environment(cls, env_file=None, schema=RAW_SCHEMA, dbname=None, user=None, password=None):
         """.env의 POSTGRES_* 값으로 로컬 PostgreSQL(docker compose의 warehouse)에 연결합니다.
 
         dbname: 같은 서버의 다른 데이터베이스 (예: Airflow 기록용 'airflow'). 없으면 POSTGRES_DB.
+        user · password: 다른 계정으로 접속할 때 (예: BI 읽기 계정). 없으면 POSTGRES_USER · POSTGRES_PASSWORD.
         """
         def optional(name, default):
             try:
@@ -192,8 +193,8 @@ class Warehouse:
             "host": os.getenv("WAREHOUSE_HOST", "127.0.0.1"),
             "port": os.getenv("WAREHOUSE_PORT") or optional("POSTGRES_PORT", DEFAULT_POSTGRES_PORT),
             "dbname": dbname or optional("POSTGRES_DB", DEFAULT_POSTGRES_DB),
-            "user": optional("POSTGRES_USER", DEFAULT_POSTGRES_USER),
-            "password": read_env_value("POSTGRES_PASSWORD", env_file),
+            "user": user or optional("POSTGRES_USER", DEFAULT_POSTGRES_USER),
+            "password": password or read_env_value("POSTGRES_PASSWORD", env_file),
             "connect_timeout": 5,
         }
         return cls(lambda: psycopg.connect(**params), schema)

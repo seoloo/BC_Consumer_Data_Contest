@@ -19,6 +19,7 @@ DEFAULT_S3_PORT = "39100"          # Windows 동적 포트 범위(49152 ~ 65535)
 DEFAULT_POSTGRES_PORT = "35532"    # 같은 이유로 동적 범위 밖, 다른 프로젝트(55432)와도 겹치지 않게
 DEFAULT_POSTGRES_DB = "future_stress"
 DEFAULT_POSTGRES_USER = "future_stress"
+DEFAULT_BI_READER_USER = "bi_reader"   # BI 읽기 계정 (mart 스키마 SELECT만, storage/bi_reader.py · Tableau 내보내기가 씀)
 
 
 def new_local_values():
@@ -34,6 +35,10 @@ def new_local_values():
             "POSTGRES_PASSWORD": secrets.token_urlsafe(24),
             "POSTGRES_DB": DEFAULT_POSTGRES_DB,
             "POSTGRES_PORT": DEFAULT_POSTGRES_PORT,
+        },
+        "BI 읽기 계정": {
+            "BI_READER_USER": DEFAULT_BI_READER_USER,
+            "BI_READER_PASSWORD": secrets.token_urlsafe(24),
         },
     }
 

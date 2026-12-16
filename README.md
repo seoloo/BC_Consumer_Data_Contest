@@ -1,8 +1,8 @@
 # 미래 소비기반 스트레스 테스트
 
-[![CI](https://github.com/seoloo/BC_Consumer_Data_Contest/actions/workflows/ci.yml/badge.svg)](https://github.com/seoloo/BC_Consumer_Data_Contest/actions/workflows/ci.yml)
+[![CI](https://github.com/seoloo/future_consumer_stress/actions/workflows/ci.yml/badge.svg)](https://github.com/seoloo/future_consumer_stress/actions/workflows/ci.yml)
 
-"지금 매출이 늘고 있는 상권은 2040년에도 버틸까?"를 BC카드 결제 데이터와 장래인구로 진단한 공모전 분석을, **매달 같은 결과가 나오는 데이터 파이프라인**으로 다시 만든 프로젝트입니다.
+"지금 매출이 늘고 있는 상권은 2040년에도 버틸까?"를 BC카드 결제 데이터와 장래인구로 진단하는 프로젝트입니다. 공모전에서 한 분석을 매달 같은 결과가 나오도록 다시 만들었습니다.
 
 ## 무엇을 풀었나
 

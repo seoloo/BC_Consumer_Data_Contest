@@ -21,7 +21,7 @@
 
 - **계정**은 `.env`에만 있습니다 (git 제외). 처음에 `local_env`가 무작위로 만들고, 화면에 출력하지 않습니다.
 - **원본**은 `data/raw/`에 둡니다 (git 제외, 넣는 방법은 [data/README.md](../data/README.md)). 원본 원래 위치(저장소 밖)에도 그대로 있어야 합니다. 아래 '다시 만들기'의 출발점입니다.
-- **무엇이 무엇에 기대는지**: 원본 → Bronze(로컬 · 저장소) → raw → dbt silver · gold · mart → 대시보드 · Power BI. 앞이 있으면 뒤는 언제든 다시 만들 수 있습니다.
+- **무엇이 무엇에 기대는지**: 원본 → Bronze(로컬 · 저장소) → raw → dbt silver · gold · mart → 대시보드 · Tableau용 CSV. 앞이 있으면 뒤는 언제든 다시 만들 수 있습니다.
 
 ## 2. 처음 설치
 

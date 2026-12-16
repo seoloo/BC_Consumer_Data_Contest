@@ -87,9 +87,9 @@ PowerShell 5에서는 `&&`를 쓸 수 없으니 한 줄씩 실행합니다. 저�
 | `make_menu_type`, `classify_menu` | `classify_menu_by_generation()` | naver_datalab | |
 | `make_age_gap` | `calculate_payment_interest_gap()` | naver_datalab | |
 
-## 4. 리팩토링하면서 발견한 점 (면접 대비)
+## 4. 리팩토링하면서 발견한 점
 
-면접에서 "직접 만든 분석의 한계는?" 같은 질문을 받으면 이 목록으로 답할 수 있습니다.
+노트북을 옮기면서 찾은 원래 분석의 한계와, 리팩토링에서 어떻게 처리했는지 정리했습니다.
 
 | # | 발견한 점 | 원래 상태 | 리팩토링에서 한 일 |
 |---|---|---|---|
