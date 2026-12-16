@@ -1,0 +1,5 @@
+{
+  "name": "model-roles",
+  "version": "0.1.0",
+  "description": "하위 에이전트 모델 나누기: 자료 찾기 · 확인은 Haiku, 계획 · 방향은 Opus, 나머지 작업은 세션 모델(Sonnet)"
+}

@@ -49,3 +49,4 @@ dbt/.user.yml
 
 # 개인용 메모. 저장소에는 올리지 않음
 private/
+CLAUDE.local.md

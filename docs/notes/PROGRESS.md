@@ -4,6 +4,13 @@
 2026-10-23에 GitHub 저장소를 같은 이름으로 새로 만들어 옮겼습니다(커밋 이력은 그대로). 이 일지의 PR #1 ~ #12는 옮기기 전 저장소의 번호입니다.
 기술마다 정리한 내용은 [README 목차](README.md)의 주제 문서에 있습니다.
 
+## 2026-12-16 — Claude Code 작업 방식 정리
+
+- `CLAUDE.md` 추가: 모델 역할(작업 Sonnet · 조언 Opus · 자료 찾기 Haiku), 작업 하나가 끝나면 새 세션, 글쓰기 · git · 데이터 규칙.
+- `.claude/settings.json`: 세션 모델 Sonnet, 조언 모델(advisor) Opus.
+- mod `.claude/skills/model-roles`: 하위 에이전트가 뜰 때 Explore · web-fetch · claude-code-guide는 Haiku, Plan은 Opus로 바꿈. 규칙을 적어 두는 것만으로는 빠뜨릴 수 있어서 훅으로 강제.
+- **확인:** `claude plugin validate` 통과 (라이선스 · 아이콘 경고는 공개 마켓 제출 때만 해당), `claude plugin test` 5개 통과 (Explore · web-fetch → haiku, Plan → opus, general-purpose · fork는 그대로).
+
 ## 2026-12-15 — BI 화면 도구를 Tableau로 (Phase 5-2)
 
 - 화면 도구를 Power BI에서 Tableau로 바꿈. Tableau Public 링크로 누구나 볼 수 있어서. Power BI는 의미 모델 · 빈 페이지까지만 만든 상태였음.
