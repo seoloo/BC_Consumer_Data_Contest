@@ -1,4 +1,4 @@
-"""변화 분해: 이용금액이 지난달보다 왜 움직였는지 원인별 몫으로 나눕니다. (기록: docs/notes/24_change_decomposition.md)
+"""변화 분해: 전월 대비 이용금액 변동 이유를 원인별 몫으로 나눕니다. (기록: docs/notes/24_change_decomposition.md)
 
 세 가지를 봅니다. 모두 '달력상 바로 전 달'과 비교합니다.
 

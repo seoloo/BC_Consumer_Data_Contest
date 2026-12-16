@@ -40,7 +40,7 @@
 
 ## 변화 분해 지표
 
-'왜 움직였나'를 재는 지표입니다. 모두 **달력상 바로 전 달**과 비교합니다(0 = 지난달, 1 = 이번 달, N = 이용건수, P = 건당 이용금액, s = 연령대의 건수 비중, p = 연령대의 건당 이용금액). `python -m future_stress.analysis.change_decomposition`이 계산해 `change_*.csv`로 내보냅니다. ([설계 기록 24](notes/24_change_decomposition.md))
+변동 이유를 재는 지표입니다. 모두 **달력상 바로 전 달**과 비교합니다(0 = 지난달, 1 = 이번 달, N = 이용건수, P = 건당 이용금액, s = 연령대의 건수 비중, p = 연령대의 건당 이용금액). `python -m future_stress.analysis.change_decomposition`이 계산해 `change_*.csv`로 내보냅니다. ([설계 기록 24](notes/24_change_decomposition.md))
 
 | 지표 | 정의 | 계산식 | 단위 | 파일, 열 | 주의할 점 |
 |---|---|---|---|---|---|

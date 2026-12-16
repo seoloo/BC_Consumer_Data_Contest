@@ -1,4 +1,4 @@
-# 이용금액은 왜 매달 움직였나 (2026년 2 ~ 6월)
+# 월별 이용금액 변동 이유 (2026년 2 ~ 6월)
 
 분석 코드는 `src/future_stress/analysis/change_decomposition.py`, 방법은 [설계 기록 24](../notes/24_change_decomposition.md), 지표 정의는 [KPI 정의서](../metrics.md)에 있습니다.
 
