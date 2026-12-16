@@ -5,15 +5,15 @@
     .venv\\Scripts\\python -m future_stress.ops.health --synthetic  # 합성 데이터
 
 무엇을 보나요? (위에서부터 차례로 기대고 있어서, 위가 실패하면 아래도 실패합니다)
-    1. .env 계정          객체 저장소 · PostgreSQL 계정이 있나 (값은 출력하지 않음)
+    1. .env 계정          객체 저장소, PostgreSQL 계정이 있나 (값은 출력하지 않음)
     2. 객체 저장소         연결되나, 가장 최근 배치 월 폴더에 영수증(_manifest.json)이 있나
     3. 새 원본             원본 폴더의 최신 배치가 저장소에 올라갔나 (안 올라갔으면 아직 처리 전)
-    4. raw 적재            raw 표마다 마지막 적재 기록 (상태 · 행 수 · 시각)
+    4. raw 적재            raw 표마다 마지막 적재 기록 (상태, 행 수, 시각)
     5. gold 표             dbt gold 표가 모두 있고 비어 있지 않나 (대시보드가 읽는 곳)
     6. mart 표             dbt mart 표가 모두 있고 비어 있지 않나 (Tableau용 CSV를 내보내는 곳)
     7. Airflow             마지막 실행이 성공했나, 지금 떠 있나 (안 띄웠으면 '경고': 매달 자동 실행이 안 됨)
 
-결과는 정상 · 경고 · 실패와 '할 일'로 보여 주고, 실패가 하나라도 있으면 종료 코드 1로 끝납니다.
+결과는 정상, 경고, 실패와 '할 일'로 보여 주고, 실패가 하나라도 있으면 종료 코드 1로 끝납니다.
 그래서 운영 매뉴얼(docs/operations.md)의 '문제가 생기면 먼저 이것부터'로 쓰고, 다른 스크립트에서 이어 쓸 수도 있습니다.
 
 왜 '판단'과 '읽기'를 나누나요?
@@ -95,9 +95,9 @@ def judge_object_store(keys, bucket):
                      "python -m future_stress.pipeline --object-store 로 Bronze 올리기")
     in_batch = [key for key in keys if key.startswith(f"batch_month={batch}/")]
     if f"batch_month={batch}/_manifest.json" not in in_batch:
-        return Check("객체 저장소", FAIL, f"배치 {batch}에 영수증(_manifest.json)이 없음 · 파일 {len(in_batch)}개",
+        return Check("객체 저장소", FAIL, f"배치 {batch}에 영수증(_manifest.json)이 없음, 파일 {len(in_batch)}개",
                      "올리다 멈춘 상태일 수 있음. pipeline --object-store 를 다시 실행 (같은 파일은 '변경 없음')")
-    return Check("객체 저장소", OK, f"버킷 '{bucket}' 최근 배치 {batch} · 파일 {len(in_batch)}개 (영수증 포함)")
+    return Check("객체 저장소", OK, f"버킷 '{bucket}' 최근 배치 {batch}, 파일 {len(in_batch)}개 (영수증 포함)")
 
 
 def judge_new_batch(raw_batch, stored_batch, store_reachable=True):
@@ -107,7 +107,7 @@ def judge_new_batch(raw_batch, stored_batch, store_reachable=True):
     if raw_batch is None:
         return Check("새 원본", WARN, "원본 폴더에 BC카드 파일이 없음 (이 PC에 원본이 없으면 정상)")
     if stored_batch is None or raw_batch > stored_batch:
-        return Check("새 원본", WARN, f"원본 폴더 배치 {raw_batch} > 저장소 배치 {stored_batch} · 아직 처리 전",
+        return Check("새 원본", WARN, f"원본 폴더 배치 {raw_batch} > 저장소 배치 {stored_batch}, 아직 처리 전",
                      f"Airflow에서 batch_month={raw_batch}로 실행 (operations.md '매달 할 일')")
     return Check("새 원본", OK, f"원본 폴더 최신 배치 {raw_batch}까지 저장소에 있음")
 
@@ -122,20 +122,20 @@ def judge_raw(log_rows, schema):
     if missing:
         return Check("raw 적재", FAIL, f"적재 기록 없음: {', '.join(missing)}",
                      "python -m future_stress.pipeline --object-store --warehouse")
-    detail = " · ".join(f"{table} {latest[table]['row_count']:,}행 {latest[table]['status']}" for table in RAW_TABLES)
+    detail = ", ".join(f"{table} {latest[table]['row_count']:,}행 {latest[table]['status']}" for table in RAW_TABLES)
     when = max(latest[table]["loaded_at"] for table in RAW_TABLES)
     return Check("raw 적재", OK, f"{detail} (마지막 {korea_time(when)})")
 
 
 def judge_dbt_tables(name, expected, row_counts, schema):
-    """dbt가 만드는 한 층(gold · mart)의 표가 모두 있고 비어 있지 않나. row_counts: {표 이름: 행 수}, 없는 표는 빠져 있음."""
+    """dbt가 만드는 한 층(gold, mart)의 표가 모두 있고 비어 있지 않나. row_counts: {표 이름: 행 수}, 없는 표는 빠져 있음."""
     missing = [table for table in expected if table not in row_counts]
     empty = [table for table in expected if row_counts.get(table) == 0]
     if missing or empty:
         problems = ([f"없음 {', '.join(missing)}"] if missing else []) + ([f"비어 있음 {', '.join(empty)}"] if empty else [])
         target = " --target synthetic --vars \"{raw_schema: raw_synthetic}\"" if schema.startswith("synthetic") else ""
-        return Check(name, FAIL, " · ".join(problems), f"docker compose run --rm dbt build{target}")
-    return Check(name, OK, f"{schema} {len(expected)}개 표 · {sum(row_counts[t] for t in expected):,}행")
+        return Check(name, FAIL, ", ".join(problems), f"docker compose run --rm dbt build{target}")
+    return Check(name, OK, f"{schema} {len(expected)}개 표, {sum(row_counts[t] for t in expected):,}행")
 
 
 def judge_gold(row_counts, schema):
@@ -150,11 +150,11 @@ def judge_airflow(last_run, failed_tasks, web_up):
     """last_run: 가장 최근에 시작하기로 한(run_after) 실행 {run_id, state, logical_date} 또는 None(기록 DB 없음)."""
     up = "떠 있음" if web_up else "꺼져 있음"
     if last_run is None:
-        return Check("Airflow", WARN, f"실행 기록 없음 · {up}",
+        return Check("Airflow", WARN, f"실행 기록 없음, {up}",
                      "매달 자동으로 돌리려면 docker compose --profile airflow up -d")
-    detail = f"마지막 실행 {last_run['run_id']} ({last_run['state']}) · {up}"
+    detail = f"마지막 실행 {last_run['run_id']} ({last_run['state']}), {up}"
     if last_run["state"] == "failed" or failed_tasks:
-        tasks = f" · 실패한 단계 {', '.join(failed_tasks)}" if failed_tasks else ""
+        tasks = f", 실패한 단계({', '.join(failed_tasks)})" if failed_tasks else ""
         return Check("Airflow", FAIL, detail + tasks, "operations.md '실패했을 때'에서 그 단계를 찾아 조치 후 다시 실행")
     if not web_up:
         return Check("Airflow", WARN, detail, "매달 자동으로 돌리려면 docker compose --profile airflow up -d")
@@ -219,7 +219,7 @@ def run_checks(dataset="원본"):
         checks.append(Check("PostgreSQL", FAIL, f"연결할 수 없음 ({type(error).__name__})",
                             "docker compose up -d 후 docker compose ps 에서 healthy 확인"))
 
-    if dataset == "원본":                         # DAG는 원본만 처리합니다 (합성은 CI · 손으로)
+    if dataset == "원본":                         # DAG는 원본만 처리합니다 (합성은 CI, 손으로)
         checks.append(airflow_check())
     return checks
 
@@ -259,7 +259,7 @@ def format_report(checks):
 
 def main():
     parser = argparse.ArgumentParser(description="운영 상태 한 번에 보기 (docs/operations.md)")
-    parser.add_argument("--synthetic", action="store_true", help="합성 데이터 쪽 (bronze-synthetic · raw_synthetic · synthetic_gold)")
+    parser.add_argument("--synthetic", action="store_true", help="합성 데이터 쪽 (bronze-synthetic, raw_synthetic, synthetic_gold)")
     arguments = parser.parse_args()
     dataset = "합성" if arguments.synthetic else "원본"
     checks = run_checks(dataset)

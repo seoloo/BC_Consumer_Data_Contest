@@ -6,17 +6,17 @@
   python -m future_stress.storage.warehouse_docs 가 그 설명으로 데이터 사전(docs/warehouse/README.md)을 만듭니다.
 #}
 
-{% docs col_province %}시도 이름 (서울특별시 · 부산광역시 · 경기도 …){% enddocs %}
+{% docs col_province %}시도 이름 (서울특별시, 부산광역시, 경기도 …){% enddocs %}
 
-{% docs col_district %}시군구 이름. 서울 · 부산은 자치구, 경기는 표에 따라 일반구(예: 수원시 장안구) 또는 시(예: 수원시){% enddocs %}
+{% docs col_district %}시군구 이름. 서울, 부산은 자치구, 경기는 표에 따라 일반구(예: 수원시 장안구) 또는 시(예: 수원시){% enddocs %}
 
 {% docs col_industry_code %}BC카드 업종 코드 (예: 8001){% enddocs %}
 
 {% docs col_industry_name %}업종 이름. 원본의 공백을 지운 값 (예: '편 의 점' → '편의점'){% enddocs %}
 
-{% docs col_age_group %}6개 연령대 중 하나 (20대이하 · 20대 · 30대 · 40대 · 50대 · 60대이상, 기준표 ref.age_groups){% enddocs %}
+{% docs col_age_group %}6개 연령대 중 하나 (20대이하, 20대, 30대, 40대, 50대, 60대이상, 기준표 ref.age_groups){% enddocs %}
 
-{% docs col_sex %}성별 (남성 · 여성). 원본 성별 코드 1 · 2를 바꾼 값{% enddocs %}
+{% docs col_sex %}성별 (남성, 여성). 원본 성별 코드 1, 2를 바꾼 값{% enddocs %}
 
 {% docs col_base_month %}기준년월 (예: 202601){% enddocs %}
 
@@ -24,7 +24,7 @@
 
 {% docs col_payment_count %}이용건수{% enddocs %}
 
-{% docs col_industry_total_amount %}같은 시도 · 시군구 · 업종의 6개월 전체 연령 이용금액 합계 (원). '상위 25%' 규모 기준에 씀{% enddocs %}
+{% docs col_industry_total_amount %}같은 시도, 시군구, 업종의 6개월 전체 연령 이용금액 합계 (원). '상위 25%' 규모 기준에 씀{% enddocs %}
 
 {% docs col_amount_share %}이 연령대가 업종 이용금액에서 차지하는 비중 (%). 소수 첫째 자리, 파이썬과 같은 짝수 쪽 반올림. Future Stress 공식의 '연령별 이용금액 비중'{% enddocs %}
 
@@ -56,4 +56,4 @@
 
 {% docs col_is_growing %}현재 성장 = 1→6월 증감률 > 0, 월평균 증감률 > 0, 오른 달 ≥ 3 을 모두 만족{% enddocs %}
 
-{% docs col_market_type %}4유형: 착시성장형(성장 · 취약) · 지속성장형(성장 · 안정) · 구조취약형(비성장 · 취약) · 회복기회형(비성장 · 안정). Stress 2040 기준{% enddocs %}
+{% docs col_market_type %}4유형: 착시성장형(성장, 취약), 지속성장형(성장, 안정), 구조취약형(비성장, 취약), 회복기회형(비성장, 안정). Stress 2040 기준{% enddocs %}

@@ -1,10 +1,10 @@
 {#
-  [Gold · STEP 2 · 3 · 5] 지역별 분석 대상과 4유형 · validate_region() + add_market_type()
+  [Gold STEP 2, 3, 5] 지역별 분석 대상과 4유형, validate_region() + add_market_type()
 
   분석 대상: 6개월 모두 결제가 있고, 업종총이용금액이 '그 지역 안' 상위 25%(75분위수) 이상
-  현재 성장: 1→6월 증감률 > 0, 월평균 증감률 > 0, 오른 달 ≥ 3 을 모두 만족 · is_strictly_growing()
+  현재 성장: 1→6월 증감률 > 0, 월평균 증감률 > 0, 오른 달 ≥ 3 을 모두 만족, is_strictly_growing()
   4유형:      성장 + Stress 2040 < 0 → 착시성장형 / 성장 + ≥ 0 → 지속성장형
-             비성장 + < 0 → 구조취약형 / 비성장 + ≥ 0 → 회복기회형      · classify_market_type()
+             비성장 + < 0 → 구조취약형 / 비성장 + ≥ 0 → 회복기회형     , classify_market_type()
 #}
 {% set top_percent = var('size_top_percent') %}
 

@@ -1,4 +1,4 @@
-"""파일 읽기 · 저장 도우미.
+"""파일 읽기, 저장 도우미.
 
 왜 필요한가요?
     공공데이터는 파일마다 인코딩이 달랐습니다. 행안부 주민등록인구는 cp949,
@@ -53,7 +53,7 @@ def save_csv(dataframe, path):
 
 
 def save_parquet(dataframe, path):
-    """메달리온 계층(Silver · Gold)의 표를 Parquet으로 저장합니다.
+    """메달리온 계층(Silver, Gold)의 표를 Parquet으로 저장합니다.
 
     한 열에 숫자와 문자가 섞여 있으면(예: 대표 사례 표의 '전환 후'에 -14.85와 '-'가 함께 있음)
     Parquet이 열의 타입을 정하지 못해 저장에 실패합니다. 그런 열만 문자로 바꿔 저장합니다.
@@ -85,13 +85,13 @@ def parse_number_with_commas(series):
 
 
 def read_env_value(name, env_file=None):
-    """설정값(인증키 · 계정 키)을 환경변수 → .env 파일 순서로 찾습니다.
+    """설정값(인증키, 계정 키)을 환경변수 → .env 파일 순서로 찾습니다.
 
     왜 코드에 직접 쓰지 않나요?
         키를 코드에 쓰면 git 기록에 남아 저장소를 공개하는 순간 노출됩니다.
         .env는 .gitignore에 들어 있어 이 PC에만 있고, 저장소에는 이름만 적은 .env.example이 올라갑니다.
 
-    못 찾으면 ValueError로 '왜 못 찾았는지'(파일 없음 · 줄 없음 · 값 비어 있음)를 알려 줍니다.
+    못 찾으면 ValueError로 '왜 못 찾았는지'(파일 없음, 줄 없음, 값 비어 있음)를 알려 줍니다.
     값 자체는 메시지에 넣지 않습니다.
     """
     if os.getenv(name):
@@ -106,7 +106,7 @@ def read_env_value(name, env_file=None):
         key = key.strip().removeprefix("export ").strip()          # 'export NAME=...' 형식도 허용
         if key != name:
             continue
-        value = value.split(" #")[0].strip().strip('"').strip("'")  # 줄 끝 주석 · 따옴표 제거
+        value = value.split(" #")[0].strip().strip('"').strip("'")  # 줄 끝 주석, 따옴표 제거
         if value:
             return value
         found_empty_line = True

@@ -1,4 +1,4 @@
-"""NAVER 데이터랩 모듈 테스트. 실제 API는 호출하지 않습니다(인증정보 · 호출 제한 때문)."""
+"""NAVER 데이터랩 모듈 테스트. 실제 API는 호출하지 않습니다(인증정보, 호출 제한 때문)."""
 
 import pandas as pd
 import pytest

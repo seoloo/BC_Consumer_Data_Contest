@@ -84,27 +84,27 @@
 </div>
 
 <div data-part="1" class="section">
-  <div class="section-label"><span class="num">1</span><span class="title">단계별 진행 상황</span><span class="desc">체크한 건 끝난 일 · '끝났다고 볼 기준'을 넘으면 다음 단계로</span></div>
+  <div class="section-label"><span class="num">1</span><span class="title">단계별 진행 상황</span><span class="desc">체크한 건 끝난 일, '끝났다고 볼 기준'을 넘으면 다음 단계로</span></div>
   <div class="timeline">
     <div class="track"></div><div class="track-fill"></div>
 
     <div class="phase done"><span class="marker"></span>
       <div class="card p-card">
-        <div class="p-head"><span class="p-no">PHASE 0</span><span class="status s-done">완료 · 2026.09</span></div>
+        <div class="p-head"><span class="p-no">PHASE 0</span><span class="status s-done">완료, 2026.09</span></div>
         <h4>공모전 분석</h4>
         <p class="p-goal">Future Stress 지표와 4유형을 만들고 통계로 검증했습니다.</p>
         <div><div class="block-label">한 일</div><ul class="todo">
           <li class="ok">BC카드와 장래인구를 합쳐 Stress 계산</li>
           <li class="ok">통계 검정, 3개 지역 방문객 보정</li>
-          <li class="ok">NAVER 관심도로 메뉴 · 상품 아이디어</li>
+          <li class="ok">NAVER 관심도로 메뉴, 상품 아이디어</li>
           <li class="ok">발표자료, 공개용 결과 CSV</li></ul></div>
         <div class="techs"><span class="tech">pandas</span><span class="tech">SciPy</span><span class="tech">Jupyter</span></div>
-        <div class="dod"><b>남은 것</b> · 노트북 3개, 셀 555개</div>
+        <div class="dod"><b>남은 것</b>: 노트북 3개, 셀 555개</div>
       </div></div>
 
     <div class="phase done"><span class="marker"></span>
       <div class="card p-card">
-        <div class="p-head"><span class="p-no">PHASE 1</span><span class="status s-done">완료 · 2026.10</span></div>
+        <div class="p-head"><span class="p-no">PHASE 1</span><span class="status s-done">완료, 2026.10</span></div>
         <h4>리팩토링</h4>
         <p class="p-goal">노트북을 이해하기 쉬운 모듈로 다시 정리하고, 결과가 그대로인지 확인했습니다.</p>
         <div><div class="block-label">한 일</div><ul class="todo">
@@ -112,16 +112,16 @@
           <li class="ok">이유를 적은 주석, 리팩토링 노트</li>
           <li class="ok">테스트 42개</li>
           <li class="ok">원본으로 돌려 공모전 결과표 6/6 그대로</li>
-          <li class="ok">Bronze · Silver · Gold 층 구성, 숫자 확인 10개</li>
+          <li class="ok">Bronze, Silver, Gold 층 구성, 숫자 확인 10개</li>
           <li class="ok">흐름도 10장</li></ul></div>
         <div class="techs"><span class="tech main">Python 패키지</span><span class="tech">pytest</span></div>
-        <div class="dod"><b>기준 통과</b> · <code>--compare</code>로 공모전 결과표와 모두 일치</div>
+        <div class="dod"><b>기준 통과</b>: <code>--compare</code>로 공모전 결과표와 모두 일치</div>
       </div></div>
 
     <div class="phase done"><span class="marker"></span>
       <div class="card p-card">
-        <div class="p-head"><span class="p-no">PHASE 2</span><span class="status s-done">완료 · 2026.10</span></div>
-        <h4>합성 데이터 · 수집</h4>
+        <div class="p-head"><span class="p-no">PHASE 2</span><span class="status s-done">완료, 2026.10</span></div>
+        <h4>합성 데이터: 수집</h4>
         <p class="p-goal">원본 없이도 누구나 돌려 볼 수 있게 하고, 인구 데이터는 API로 직접 받습니다.</p>
         <div><div class="block-label">할 일</div><ul class="todo">
           <li class="ok">원본 8종과 같은 형식의 합성 데이터</li>
@@ -129,28 +129,28 @@
           <li class="ok">SeaweedFS를 Bronze 저장소로 (배치 월 폴더)</li>
           <li class="ok">Docker Compose 기본 틀</li></ul></div>
         <div class="techs"><span class="tech">NumPy</span><span class="tech">requests</span><span class="tech">KOSIS</span><span class="tech">SeaweedFS</span><span class="tech">Docker</span></div>
-        <div class="dod"><b>기준 통과</b> · 원본 없이 전체가 돌고, 수집기 · 업로드를 다시 돌려도 모두 '변경 없음'</div>
+        <div class="dod"><b>기준 통과</b>: 원본 없이 전체가 돌고, 수집기, 업로드를 다시 돌려도 모두 '변경 없음'</div>
       </div></div>
 
     <div class="phase done"><span class="marker"></span>
       <div class="card p-card">
-        <div class="p-head"><span class="p-no">PHASE 3</span><span class="status s-done">완료 · 2026.10</span></div>
-        <h4>데이터 마트 · 품질</h4>
+        <div class="p-head"><span class="p-no">PHASE 3</span><span class="status s-done">완료, 2026.10</span></div>
+        <h4>데이터 마트: 품질</h4>
         <p class="p-goal">Silver와 Gold 계산을 SQL 모델로 옮기고 숫자 확인을 붙입니다.</p>
         <div><div class="block-label">할 일</div><ul class="todo">
           <li class="ok">PostgreSQL raw 스키마에 원본 적재 (3-1)</li>
-          <li class="ok">dbt Silver 모델 · 기준표 seed (3-2, 파이썬과 일치)</li>
+          <li class="ok">dbt Silver 모델, 기준표 seed (3-2, 파이썬과 일치)</li>
           <li class="ok">dbt Gold 모델 (3-3, 서울 14 vs 100 그대로)</li>
           <li class="ok">dbt tests 49개, 파이썬 결과와 한 칸씩 비교</li>
-          <li class="ok">ERD · 데이터 사전 자동 생성, 데이터 출처 문서 (3-4)</li></ul></div>
+          <li class="ok">ERD, 데이터 사전 자동 생성, 데이터 출처 문서 (3-4)</li></ul></div>
         <div class="techs"><span class="tech">PostgreSQL</span><span class="tech">dbt</span><span class="tech">SQL</span></div>
-        <div class="dod"><b>기준 통과</b> · Silver · Gold 9개 표 45만 칸이 파이썬과 같고, 테스트 49개 통과</div>
+        <div class="dod"><b>기준 통과</b>: Silver, Gold 9개 표 45만 칸이 파이썬과 같고, 테스트 49개 통과</div>
       </div></div>
 
     <div class="phase done"><span class="marker"></span>
       <div class="card p-card">
-        <div class="p-head"><span class="p-no">PHASE 4</span><span class="status s-done">완료 · 2026.10</span></div>
-        <h4>자동화 · 조회 화면</h4>
+        <div class="p-head"><span class="p-no">PHASE 4</span><span class="status s-done">완료, 2026.10</span></div>
+        <h4>자동화: 조회 화면</h4>
         <p class="p-goal">매달 자동으로 돌리고, 코드를 고치면 자동으로 확인하고, 결과를 화면으로 보여줍니다.</p>
         <div><div class="block-label">할 일</div><ul class="todo">
           <li class="ok">GitHub Actions CI (실행 12번 모두 성공)</li>
@@ -158,7 +158,7 @@
           <li class="ok">Streamlit 대시보드 (gold 읽기 전용)</li>
           <li class="ok">운영 매뉴얼, 상태 점검 명령</li></ul></div>
         <div class="techs"><span class="tech">Airflow</span><span class="tech">GitHub Actions</span><span class="tech">Streamlit</span></div>
-        <div class="dod"><b>끝났다고 볼 기준</b> · 지난달을 다시 돌려도 중복 없이 같고(원본 없는 달은 건너뜀), CI가 통과하고, 대시보드에서 결과가 보일 것</div>
+        <div class="dod"><b>끝났다고 볼 기준</b>: 지난달을 다시 돌려도 중복 없이 같고(원본 없는 달은 건너뜀), CI가 통과하고, 대시보드에서 결과가 보일 것</div>
       </div></div>
   </div>
 </div>
@@ -170,25 +170,25 @@
       <div class="log">
         <div class="log-row"><span class="date">2026-09-18</span><span class="dot" style="background:var(--green)"></span><div><b>공모전 제출, 저장소 공개</b><p>노트북, 발표자료, 공개용 결과 CSV를 올렸습니다.</p></div></div>
         <div class="log-row"><span class="date">2026-10-20</span><span class="dot" style="background:var(--green)"></span><div><b>Phase 1 리팩토링</b><p>모듈 13개, 테스트 38개로 정리하고 공모전 결과표 6/6을 그대로 다시 냈습니다. 정리하다가 서울 90세 이상 누락 같은 문제를 새로 찾았습니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>Bronze · Silver · Gold 구성</b><p>원본 보관, Parquet 6개, Parquet 16개로 나누고, 층 사이 숫자 확인 10개를 통과했습니다. 공모전 결과표도 그대로입니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>Bronze, Silver, Gold 구성</b><p>원본 보관, Parquet 6개, Parquet 16개로 나누고, 층 사이 숫자 확인 10개를 통과했습니다. 공모전 결과표도 그대로입니다.</p></div></div>
         <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>합성 데이터 생성기</b><p>원본 8종과 형식이 같은 파일을 만들어, 원본 없이도 숫자 확인 10개를 통과했습니다. 성별 코드 x, 업종명 공백처럼 원본에서 애먹었던 부분도 그대로 넣었습니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>KOSIS 인구 수집기</b><p>서울 · 경기 장래인구를 API로 받아, 예전에 내려받은 파일과 4,640칸이 모두 같은 것을 확인했습니다. 시도 합계 행 이름이 원본마다 달라 처음엔 불일치가 났습니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>KOSIS 인구 수집기</b><p>서울, 경기 장래인구를 API로 받아, 예전에 내려받은 파일과 4,640칸이 모두 같은 것을 확인했습니다. 시도 합계 행 이름이 원본마다 달라 처음엔 불일치가 났습니다.</p></div></div>
         <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>Bronze를 SeaweedFS로</b><p>MinIO 무료판 이미지가 사라져 같은 S3 방식의 SeaweedFS로 바꿨습니다. 원본 60개를 배치 월 폴더에 올리고 받아 지문을 맞춰 봤고, 공모전 결과표도 그대로입니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>PostgreSQL raw 스키마</b><p>원본을 표기 그대로 DB에 넣었습니다. SQL만으로 개인 결제 159,235행 · 14.89조가 나와 파이썬 Silver와 같았습니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>PostgreSQL raw 스키마</b><p>원본을 표기 그대로 DB에 넣었습니다. SQL만으로 개인 결제 159,235행, 14.89조가 나와 파이썬 Silver와 같았습니다.</p></div></div>
         <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>dbt Silver 모델</b><p>Silver 규칙을 SQL 모델과 테스트 25개로 옮겼습니다. 파이썬 Silver와 32만 칸을 비교해 모두 같았습니다.</p></div></div>
         <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>dbt Gold 모델</b><p>소비구조부터 4유형까지 SQL로 옮겨 파이썬 Gold와 12만 칸이 같았습니다. 반올림 방식을 파이썬과 맞추는 게 핵심이었습니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>데이터 사전 · ERD · 출처</b><p>DB와 dbt 결과를 읽어 데이터 사전과 ERD를 자동으로 만들고, 원본마다 출처를 확인한 것과 추정한 것으로 나눠 적었습니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>CI · Airflow</b><p>코드를 올릴 때마다 합성 데이터로 전체를 검사하는 CI를 붙이고, 매달 도는 Airflow DAG로 지난달 다시 돌리기까지 확인했습니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>Streamlit 대시보드</b><p>gold 스키마만 읽기 전용으로 읽어 지역 · 업종별 Stress와 4유형을 보여 주고, 화면 숫자가 gold와 같은지 화면 안에서 맞춰 봅니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>운영 매뉴얼 · 상태 점검</b><p>띄우기부터 실패했을 때 할 일까지 한곳에 모았습니다. 일부러 저장소를 꺼서 실패한 단계부터 다시 돌리는 것까지 해 봤습니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>데이터 사전, ERD, 출처</b><p>DB와 dbt 결과를 읽어 데이터 사전과 ERD를 자동으로 만들고, 원본마다 출처를 확인한 것과 추정한 것으로 나눠 적었습니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>CI, Airflow</b><p>코드를 올릴 때마다 합성 데이터로 전체를 검사하는 CI를 붙이고, 매달 도는 Airflow DAG로 지난달 다시 돌리기까지 확인했습니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>Streamlit 대시보드</b><p>gold 스키마만 읽기 전용으로 읽어 지역, 업종별 Stress와 4유형을 보여 주고, 화면 숫자가 gold와 같은지 화면 안에서 맞춰 봅니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-21</span><span class="dot" style="background:var(--green)"></span><div><b>운영 매뉴얼, 상태 점검</b><p>띄우기부터 실패했을 때 할 일까지 한곳에 모았습니다. 일부러 저장소를 꺼서 실패한 단계부터 다시 돌리는 것까지 해 봤습니다.</p></div></div>
         <div class="log-row"><span class="date">2026-10-22</span><span class="dot" style="background:var(--green)"></span><div><b>새 달 원본 처리</b><p>원본 파일 이름과 분석 기간이 고정되어 새 달이 와도 예전 6개월을 다시 처리하던 것을 고쳤습니다. 이제 최근 6개월로 옮겨 갑니다.</p></div></div>
-        <div class="log-row"><span class="date">2026-10-23</span><span class="dot" style="background:var(--green)"></span><div><b>정리 · Phase 4 완료</b><p>README를 한 페이지로 줄이고 아키텍처 그림을 지금 구조로 고쳤습니다. CI는 처음부터 12번 모두 성공하고 있었습니다.</p></div></div>
+        <div class="log-row"><span class="date">2026-10-23</span><span class="dot" style="background:var(--green)"></span><div><b>정리, Phase 4 완료</b><p>README를 한 페이지로 줄이고 아키텍처 그림을 지금 구조로 고쳤습니다. CI는 처음부터 12번 모두 성공하고 있었습니다.</p></div></div>
       </div>
     </div>
     <div class="card pad stack" style="gap:12px">
       <div class="section-label" style="margin-bottom:0"><span class="num">3</span><span class="title">흐름도 목록</span><span class="desc">docs/diagrams, render.py로 한 번에 다시 그림</span></div>
       <table>
-        <tr><td><b>00</b> 목표 · 기술</td><td>최종 목표, 기술과 고른 이유</td></tr>
+        <tr><td><b>00</b> 목표, 기술</td><td>최종 목표, 기술과 고른 이유</td></tr>
         <tr><td><b>01</b> 한눈에 보기</td><td>출발한 질문, 결과, 4유형</td></tr>
         <tr><td><b>02</b> 데이터</td><td>데이터 8가지에서 부딪힌 문제와 처리 함수</td></tr>
         <tr><td><b>03</b> 파이프라인</td><td>STEP 1~5와 서울에서 실제로 남은 건수</td></tr>
@@ -197,15 +197,15 @@
         <tr><td><b>06</b> 코드 구조</td><td>리팩토링 결과, 모듈 지도, 테스트</td></tr>
         <tr><td><b>07</b> 메달리온</td><td>세 개의 층과 숫자 맞춰 보기</td></tr>
         <tr><td><b>08</b> 목표 아키텍처</td><td>Phase 2~4에서 만들 구조</td></tr>
-        <tr><td><b>10</b> 웨어하우스</td><td>raw · ref · silver · gold 스키마와 파이썬 비교</td></tr>
+        <tr><td><b>10</b> 웨어하우스</td><td>raw, ref, silver, gold 스키마와 파이썬 비교</td></tr>
       </table>
     </div>
   </div>
 </div>
 
 <div class="footer">
-  <span>미래 소비기반 스트레스 테스트 · 흐름도 시리즈</span>
-  <div class="series"><span>00 목표 · 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span>04 검증</span><span>05 전략</span><span>06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span class="on">09 로드맵</span><span>10 웨어하우스</span></div>
+  <span>미래 소비기반 스트레스 테스트, 흐름도 시리즈</span>
+  <div class="series"><span>00 목표, 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span>04 검증</span><span>05 전략</span><span>06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span class="on">09 로드맵</span><span>10 웨어하우스</span></div>
 </div>
 
 </body>

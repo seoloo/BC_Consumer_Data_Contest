@@ -1,7 +1,7 @@
-"""로컬 서비스(객체 저장소 · PostgreSQL) 계정을 .env에 만들어 줍니다.
+"""로컬 서비스(객체 저장소, PostgreSQL) 계정을 .env에 만들어 줍니다.
 
 왜 필요한가요?
-    docker-compose.yml의 서비스들은 계정 키 · 비밀번호를 .env에서 받습니다. 키를 compose 파일이나
+    docker-compose.yml의 서비스들은 계정 키, 비밀번호를 .env에서 받습니다. 키를 compose 파일이나
     코드에 적으면 git에 올라가기 때문입니다. 이 PC 안(127.0.0.1)에서만 쓰는 값이라 무작위로 만들어도 됩니다.
 
 실행 방법 (저장소 루트에서, 처음 한 번)
@@ -19,11 +19,11 @@ DEFAULT_S3_PORT = "39100"          # Windows 동적 포트 범위(49152 ~ 65535)
 DEFAULT_POSTGRES_PORT = "35532"    # 같은 이유로 동적 범위 밖, 다른 프로젝트(55432)와도 겹치지 않게
 DEFAULT_POSTGRES_DB = "future_stress"
 DEFAULT_POSTGRES_USER = "future_stress"
-DEFAULT_BI_READER_USER = "bi_reader"   # BI 읽기 계정 (mart 스키마 SELECT만, storage/bi_reader.py · Tableau 내보내기가 씀)
+DEFAULT_BI_READER_USER = "bi_reader"   # BI 읽기 계정 (mart 스키마 SELECT만, storage/bi_reader.py, Tableau 내보내기가 씀)
 
 
 def new_local_values():
-    """새로 만들 값. 부를 때마다 키 · 비밀번호는 무작위로 새로 만듭니다."""
+    """새로 만들 값. 부를 때마다 키, 비밀번호는 무작위로 새로 만듭니다."""
     return {
         "객체 저장소(SeaweedFS)": {
             "S3_ACCESS_KEY": secrets.token_hex(10),
@@ -57,7 +57,7 @@ def init_env(env_file=None):
     for service, values in new_local_values().items():
         missing = {name: value for name, value in values.items() if name not in present}
         if missing:
-            blocks.append([f"# 로컬 {service} · 이 PC에서만 쓰는 값 (local_env.init_env가 만듦)"]
+            blocks.append([f"# 로컬 {service}, 이 PC에서만 쓰는 값 (local_env.init_env가 만듦)"]
                           + [f"{name}={value}" for name, value in missing.items()])
             written += list(missing)
     if blocks:

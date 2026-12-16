@@ -5,8 +5,8 @@
     .venv\\Scripts\\python docs\\diagrams\\render.py 09_roadmap  # 하나만
 
 만들어지는 파일
-    docs/diagrams/<이름>.png          전체 한 장 (보관 · 전체 보기용)
-    docs/diagrams/parts/<이름>_<n>.png 주제별로 나눈 조각 (README · 블로그 게시용)
+    docs/diagrams/<이름>.png          전체 한 장 (보관, 전체 보기용)
+    docs/diagrams/parts/<이름>_<n>.png 주제별로 나눈 조각 (README, 블로그 게시용)
 
 동작 방식
     설치된 Chrome(없으면 Edge)을 화면 없이(headless) 실행해 HTML을 캡처합니다.

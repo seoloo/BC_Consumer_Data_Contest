@@ -3,7 +3,7 @@
 아직 쓰지 않은 기술을 **왜 쓰려는지**, 쓰고 나서 **무엇을 확인할지** 먼저 적어 둡니다.
 쓰고 나면 "써 보고 확인한 것"을 채워 해당 주제의 문서로 옮깁니다.
 
-## Phase 2 · 수집과 저장
+## Phase 2, 수집과 저장
 
 ### ~~MinIO (Bronze 저장소)~~ → 2026-10-21 SeaweedFS로 완료
 
@@ -11,25 +11,25 @@ MinIO 무료판 이미지가 Docker Hub에서 지워져 같은 S3 API의 Seaweed
 
 ### Docker Compose (시작함)
 
-- **왜:** 저장소, PostgreSQL, Airflow를 각자 설치하면 PC마다 버전 · 설정이 달라집니다. Compose 파일 하나로 같은 환경을 띄우고 지울 수 있습니다.
-- **지금:** `docker-compose.yml`에 SeaweedFS(객체 저장소) · PostgreSQL(웨어하우스) 두 개. 버전 고정, 계정은 `local_env`가 `.env`에만 만듦, healthcheck로 준비 확인 (2026-10-21).
-- **확인할 것:** PostgreSQL · Airflow를 더한 뒤에도 새 PC에서 `docker compose up -d` 한 번으로 전체가 뜨는지.
+- **왜:** 저장소, PostgreSQL, Airflow를 각자 설치하면 PC마다 버전, 설정이 달라집니다. Compose 파일 하나로 같은 환경을 띄우고 지울 수 있습니다.
+- **지금:** `docker-compose.yml`에 SeaweedFS(객체 저장소), PostgreSQL(웨어하우스) 두 개. 버전 고정, 계정은 `local_env`가 `.env`에만 만듦, healthcheck로 준비 확인 (2026-10-21).
+- **확인할 것:** PostgreSQL, Airflow를 더한 뒤에도 새 PC에서 `docker compose up -d` 한 번으로 전체가 뜨는지.
 
-## Phase 3 · 데이터 마트와 품질
+## Phase 3, 데이터 마트와 품질
 
-### ~~PostgreSQL~~ → 2026-10-21 raw 스키마부터 사용 중 ([15](15_postgresql.md)). silver · gold 스키마는 dbt와 함께
+### ~~PostgreSQL~~ → 2026-10-21 raw 스키마부터 사용 중 ([15](15_postgresql.md)). silver, gold 스키마는 dbt와 함께
 
-- **왜:** Silver · Gold를 SQL로 조회할 수 있어야 대시보드나 다른 도구에서 쓸 수 있습니다. 파일(Parquet)과 달리 여러 사람이 동시에 읽고, 권한을 나누고, 테이블 사이 관계를 제약으로 걸 수 있습니다.
+- **왜:** Silver, Gold를 SQL로 조회할 수 있어야 대시보드나 다른 도구에서 쓸 수 있습니다. 파일(Parquet)과 달리 여러 사람이 동시에 읽고, 권한을 나누고, 테이블 사이 관계를 제약으로 걸 수 있습니다.
 - **확인할 것:** 층 이름이 스키마 이름(silver, gold)이 되는지, 파이썬 결과와 SQL 결과가 같은지.
 
-### dbt + dbt tests → 2026-10-21 Silver · Gold 사용 중 ([16](16_dbt.md))
+### dbt + dbt tests → 2026-10-21 Silver, Gold 사용 중 ([16](16_dbt.md))
 
 - **실행 방법 (결정):** Docker 공식 이미지 `ghcr.io/dbt-labs/dbt-postgres:1.9.0`. dbt가 Python 3.14를 아직 지원하지 않을 수 있어, PC에 Python을 더 설치하지 않고 버전을 고정하려고.
 
 - **왜:** 지금 Silver → Gold 계산은 파이썬 함수입니다. dbt로 옮기면 SQL 모델 사이의 의존 관계가 그림(lineage)으로 보이고, 품질 검사(지금의 대사 10개)를 `not_null`, `unique`, `relationships`, 직접 만든 테스트로 선언할 수 있습니다.
 - **확인할 것:** 같은 데이터로 dbt 결과와 파이썬 결과가 같은지, 지금의 대사 검사가 dbt tests로 모두 옮겨지는지.
 
-## Phase 4 · 자동화와 화면
+## Phase 4, 자동화와 화면
 
 ### ~~Airflow~~ → 2026-10-21 월 배치 DAG 사용 중 ([18](18_airflow.md))
 
@@ -43,7 +43,7 @@ MinIO 무료판 이미지가 Docker Hub에서 지워져 같은 S3 API의 Seaweed
 
 ### ~~Streamlit~~ → 2026-10-21 조회 화면 사용 중 ([19](19_dashboard.md))
 
-- **왜:** 결과를 CSV가 아닌 화면으로 보여 줍니다. 지역 · 업종을 골라 Stress와 4유형을 바로 볼 수 있게 합니다.
+- **왜:** 결과를 CSV가 아닌 화면으로 보여 줍니다. 지역, 업종을 골라 Stress와 4유형을 바로 볼 수 있게 합니다.
 - **확인할 것:** Gold 테이블만 읽어서 화면이 만들어지는지 (계산은 파이프라인, 화면은 보여 주기만).
 
 ### 대시보드 전용 DB 계정 (나중에)
@@ -54,21 +54,21 @@ MinIO 무료판 이미지가 Docker Hub에서 지워져 같은 S3 API의 Seaweed
 ### 실패 알림 (나중에)
 
 - **왜:** 지금은 실패를 Airflow 화면과 `python -m future_stress.ops.health`로 직접 봐야 압니다. 매달 1일 실행이 실패하면 메시지가 오게 하면 놓치지 않습니다.
-- **확인할 것:** Airflow의 실패 콜백(`on_failure_callback`)으로 Slack 웹훅 · 이메일을 보내되, 주소 · 토큰은 `.env`에만 두기.
+- **확인할 것:** Airflow의 실패 콜백(`on_failure_callback`)으로 Slack 웹훅, 이메일을 보내되, 주소, 토큰은 `.env`에만 두기.
 
-## Phase 5 · 6 · 지표 보기와 효과 재기
+## Phase 5, 6, 지표 보기와 효과 재기
 
-### ~~KPI 정의서 · mart 스키마~~ → 2026-12-04 사용 중 ([22](22_bi_mart.md))
+### ~~KPI 정의서, mart 스키마~~ → 2026-12-04 사용 중 ([22](22_bi_mart.md))
 
 ### Tableau 대시보드 (만드는 중, [23](23_tableau.md))
 
-- **왜:** 매달 이용금액 · 건당 이용금액 · 60대 이상 비중이 어디서 왜 움직였는지 지역 → 업종 → 연령으로 내려가며 봐야 합니다. 지표 정의([metrics.md](../metrics.md))를 Tableau 계산 필드로 옮겨, 화면마다 계산이 갈리지 않게 합니다.
+- **왜:** 매달 이용금액, 건당 이용금액, 60대 이상 비중이 어디서 왜 움직였는지 지역 → 업종 → 연령으로 내려가며 봐야 합니다. 지표 정의([metrics.md](../metrics.md))를 Tableau 계산 필드로 옮겨, 화면마다 계산이 갈리지 않게 합니다.
 - **됨:** mart 표를 읽기 계정으로 CSV로 내보내고, 계산 필드와 같은 식을 정답지와 맞춰 보는 단계(`python -m future_stress.ops.tableau_export`).
-- **남은 것:** Tableau Public에서 합성 CSV로 통합 문서를 만들어 올리고, 같은 달 · 같은 시도를 골랐을 때 화면 숫자가 `mart_kpi_monthly`와 같은지 손으로 확인. 통합 문서(.twb, 텍스트)를 git에 올려 변경 내역을 볼 수 있게.
+- **남은 것:** Tableau Public에서 합성 CSV로 통합 문서를 만들어 올리고, 같은 달, 같은 시도를 골랐을 때 화면 숫자가 `mart_kpi_monthly`와 같은지 손으로 확인. 통합 문서(.twb, 텍스트)를 git에 올려 변경 내역을 볼 수 있게.
 
-### 실험 계획 · 검정력 계산 (다음)
+### 실험 계획, 검정력 계산 (다음)
 
-- **왜:** 4유형별 전략을 제안했지만 효과를 잰 적이 없습니다. 실험 · 처치 기록이 없는 데이터라, 실제로 실험한다면 어떻게 설계할지와 몇 개를 얼마나 오래 봐야 하는지를 실제 데이터의 월별 변동으로 계산합니다.
+- **왜:** 4유형별 전략을 제안했지만 효과를 잰 적이 없습니다. 실험, 처치 기록이 없는 데이터라, 실제로 실험한다면 어떻게 설계할지와 몇 개를 얼마나 오래 봐야 하는지를 실제 데이터의 월별 변동으로 계산합니다.
 - **확인할 것:** 착시성장형 17건만으로 상권 단위 실험이 가능한지(최소 검출 효과), 실험 전 6개월을 써서(CUPED) 분산이 얼마나 줄어드는지, 정답 효과를 심어 둔 시뮬레이션에서 분석 코드가 그 효과를 되찾는지.
 
 ## 일부러 쓰지 않는 것

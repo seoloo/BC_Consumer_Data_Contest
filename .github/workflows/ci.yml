@@ -1,11 +1,11 @@
-# CI · 코드를 올릴 때마다 GitHub의 깨끗한 서버에서 처음부터 끝까지 자동으로 돌려 봅니다. (기록: docs/notes/17_ci.md)
+# CI, 코드를 올릴 때마다 GitHub의 깨끗한 서버에서 처음부터 끝까지 자동으로 돌려 봅니다. (기록: docs/notes/17_ci.md)
 #
 # 원본 데이터는 공개할 수 없어서 합성 데이터로 돌립니다. 확인하는 것:
-#   1. 파이썬 테스트 전체 (실제 SeaweedFS · PostgreSQL이 필요한 통합 테스트까지)
+#   1. 파이썬 테스트 전체 (실제 SeaweedFS, PostgreSQL이 필요한 통합 테스트까지)
 #   2. 합성 데이터로 Bronze → 객체 저장소 → raw → Silver → Gold, 층 사이 대사
 #   3. dbt build (모델 + 테스트)
 #   4. dbt 결과가 파이썬 결과와 한 칸씩 같은지 (다르면 실패)
-# 계정 키 · 비밀번호는 저장소에 적지 않고, 실행할 때마다 local_env가 무작위로 새로 만듭니다 (이 서버 안에서만 쓰고 사라짐).
+# 계정 키, 비밀번호는 저장소에 적지 않고, 실행할 때마다 local_env가 무작위로 새로 만듭니다 (이 서버 안에서만 쓰고 사라짐).
 
 name: CI
 
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   pipeline:
-    name: 테스트 · 파이프라인 · dbt (합성 데이터)
+    name: 테스트, 파이프라인, dbt (합성 데이터)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -43,7 +43,7 @@ jobs:
       - name: 로컬 서비스 계정 만들기 (.env, 실행마다 새 무작위 값)
         run: python -m future_stress.storage.local_env
 
-      - name: 객체 저장소 · PostgreSQL 띄우기
+      - name: 객체 저장소, PostgreSQL 띄우기
         # --wait: healthcheck가 healthy가 될 때까지 기다림 (준비 안 된 DB에 붙어 실패하지 않게)
         run: docker compose up -d --wait object-store warehouse
 
@@ -69,7 +69,7 @@ jobs:
         run: python -m pytest -q tests/test_dashboard.py -m integration
 
       - name: 운영 상태 점검 (합성)
-        # 저장소 · raw · gold가 모두 있는지 마지막으로 한 번에 확인. 실패가 있으면 종료 코드 1 (docs/operations.md)
+        # 저장소, raw, gold가 모두 있는지 마지막으로 한 번에 확인. 실패가 있으면 종료 코드 1 (docs/operations.md)
         run: python -m future_stress.ops.health --synthetic
 
       - name: 실패하면 컨테이너 기록 남기기

@@ -1,4 +1,4 @@
-"""분석 대상 선정 · 현재 성장 판정 · 4유형 분류 (흐름도 STEP 2, 3, 5).
+"""분석 대상 선정, 현재 성장 판정, 4유형 분류 (흐름도 STEP 2, 3, 5).
 
 원래 위치: contest/notebooks/03_bc_data.ipynb 셀 42~44, 193~194, 226, 230, 234~240
 """
@@ -8,7 +8,7 @@ import numpy as np
 from .. import config
 from .stress import stress_column
 
-# 4유형 이름과 전략 방향 (README · 발표자료와 같은 표현)
+# 4유형 이름과 전략 방향 (README, 발표자료와 같은 표현)
 MARKET_TYPE_STRATEGY = {
     "착시성장형": "방어",   # 지금은 성장하지만 미래 고객 기반이 약해짐
     "지속성장형": "확장",   # 지금도 성장하고 미래 고객 기반도 안정적
@@ -22,7 +22,7 @@ def size_cutoff(profile, top_percent=None):
 
     상위 25% = 75분위수 이상이므로 quantile(1 - 25/100)을 사용합니다.
 
-    주의 · 어떤 표로 기준을 계산하느냐에 따라 값이 달라집니다.
+    주의: 어떤 표로 기준을 계산하느냐에 따라 값이 달라집니다.
         발표자료의 '서울 성장 14건 vs 비성장 100건'은 전국 프로필로 계산한 기준을 썼고,
         3개 지역 비교(validation.validate_region)는 각 지역 안에서 계산한 기준을 썼습니다.
     """

@@ -28,11 +28,11 @@ PUBLISHED_RESULTS_DIR = PROJECT_ROOT / "contest" / "results"   # 발표자료에
 # 각 층은 바로 앞 층만 읽기 때문에, 문제가 생기면 어느 층에서 생겼는지 바로 알 수 있고
 # 그 층부터 다시 만들면 됩니다. 세 층 모두 원본에서 나온 데이터라 저장소에는 올리지 않습니다.
 BRONZE_DIR = DATA_DIR / "bronze"   # 원본 그대로 + 적재 영수증(_manifest.json)
-SILVER_DIR = DATA_DIR / "silver"   # 정제 · 표준화된 데이터 (원본과 같은 단위, 집계 전)
+SILVER_DIR = DATA_DIR / "silver"   # 정제, 표준화된 데이터 (원본과 같은 단위, 집계 전)
 GOLD_DIR = DATA_DIR / "gold"       # 분석 결과 (Stress, 4유형, 검증, 전략)
 
 # 합성 데이터로 돌릴 때는 원본 결과와 섞이지 않도록 data/synthetic 아래에 따로 만듭니다.
-# raw · bronze · silver · gold · output이 모두 이 폴더 안에 생기고, 시드만 같으면 언제든 다시 만들 수 있어 저장소에 올리지 않습니다.
+# raw, bronze, silver, gold, output이 모두 이 폴더 안에 생기고, 시드만 같으면 언제든 다시 만들 수 있어 저장소에 올리지 않습니다.
 SYNTHETIC_DIR = DATA_DIR / "synthetic"
 SYNTHETIC_RAW_DIR = SYNTHETIC_DIR / "raw"
 SYNTHETIC_OUTPUT_DIR = SYNTHETIC_DIR / "output"
@@ -44,7 +44,7 @@ SYNTHETIC_OUTPUT_DIR = SYNTHETIC_DIR / "output"
 # 새 달 원본이 오면 기간이 한 달씩 옮겨 갑니다 (예: 7월이 오면 2 ~ 7월). card_spending.analysis_months()
 ANALYSIS_LENGTH = 6
 
-# 공모전 원본의 분석 기간 (공모전 결과표 · 합성 데이터의 기본 6개월). 원본의 마지막 달이 202606이라 위 규칙으로도 같은 기간이 됩니다.
+# 공모전 원본의 분석 기간 (공모전 결과표, 합성 데이터의 기본 6개월). 원본의 마지막 달이 202606이라 위 규칙으로도 같은 기간이 됩니다.
 ANALYSIS_MONTHS = [202601, 202602, 202603, 202604, 202605, 202606]
 FIRST_MONTH = ANALYSIS_MONTHS[0]
 LAST_MONTH = ANALYSIS_MONTHS[-1]
@@ -67,7 +67,7 @@ def months_ending(end_month, length=ANALYSIS_LENGTH):
 TIMEZONE = "Asia/Seoul"
 
 # 장래인구 증감률의 기준연도와 비교연도.
-# "2026년 인구 대비 2035 · 2040년에 몇 % 늘거나 줄어드는가"를 계산합니다.
+# "2026년 인구 대비 2035, 2040년에 몇 % 늘거나 줄어드는가"를 계산합니다.
 POPULATION_BASE_YEAR = 2026
 POPULATION_TARGET_YEARS = [2030, 2035, 2040]
 

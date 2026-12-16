@@ -1,4 +1,4 @@
-"""미래 소비기반 스트레스 테스트 · 조회 화면 (Phase 4-3)
+"""미래 소비기반 스트레스 테스트, 조회 화면 (Phase 4-3)
 
 실행 (저장소 루트에서, warehouse가 떠 있고 dbt build까지 끝난 상태)
     .venv\\Scripts\\streamlit run dashboard/app.py
@@ -23,15 +23,15 @@ from future_stress.analysis.diagnosis import MARKET_TYPE_STRATEGY
 
 st.set_page_config(page_title="미래 소비기반 스트레스 테스트", layout="wide")
 
-# 밝은 · 어두운 화면에서 각각 배경과 대비가 충분한 단계 (dataviz 기본 팔레트의 파랑 · 빨강)
+# 밝은, 어두운 화면에서 각각 배경과 대비가 충분한 단계 (dataviz 기본 팔레트의 파랑, 빨강)
 DARK = st.context.theme.type == "dark"
 BLUE = "#3987e5" if DARK else "#2a78d6"
 RED = "#e66767" if DARK else "#e34948"
 MUTED = "#898781"
 SIGN_SCALE = alt.Scale(domain=["취약", "안정"], range=[RED, BLUE])
 
-# 주소로 처음 화면을 정할 수 있게 (README 캡처 · 링크 공유용). 예: /?data=synthetic&tab=types
-TABS = {"overview": "개요", "ranking": "지역 · 업종 순위", "types": "4유형 지도", "detail": "한 건 자세히"}
+# 주소로 처음 화면을 정할 수 있게 (README 캡처, 링크 공유용). 예: /?data=synthetic&tab=types
+TABS = {"overview": "개요", "ranking": "지역, 업종 순위", "types": "4유형 지도", "detail": "한 건 자세히"}
 START_WITH_SYNTHETIC = st.query_params.get("data") == "synthetic"
 START_TAB = TABS.get(st.query_params.get("tab"))
 
@@ -62,7 +62,7 @@ def zero_rule(axis):
 with st.sidebar:
     st.header("보기 설정")
     dataset = st.radio("데이터", list(data.DATASETS), index=int(START_WITH_SYNTHETIC), horizontal=True,
-                       help="합성: 원본 숫자를 보여 줄 수 없는 자리(캡처 · 시연)에서 쓰는 합성 데이터 결과 (synthetic_gold)")
+                       help="합성: 원본 숫자를 보여 줄 수 없는 자리(캡처, 시연)에서 쓰는 합성 데이터 결과 (synthetic_gold)")
     year = st.radio("Stress 연도", config.STRESS_YEARS, index=len(config.STRESS_YEARS) - 1, horizontal=True,
                     help="2026년 대비 그 해의 연령대별 인구 증감률로 계산합니다. 4유형은 2040년 기준입니다.")
     if dataset == "합성":
@@ -82,7 +82,7 @@ except Exception as error:  # noqa: BLE001  (어떤 이유든 화면에는 안�
     st.error(data.connection_problem(error))
     st.stop()
 
-st.caption(f"**분석 기간** {data.window_label(tables['gold_analysis_window'])} · 결제 데이터의 마지막 달에서 거꾸로 "
+st.caption(f"**분석 기간** {data.window_label(tables['gold_analysis_window'])}, 결제 데이터의 마지막 달에서 거꾸로 "
            "6개월이며, 새 달 원본이 오면 옮겨 갑니다.")
 
 future_stress = tables["gold_future_stress"]
@@ -102,7 +102,7 @@ with overview:
     second.metric("2040년 취약 (Stress < 0)", f"{vulnerable:,}건",
                   f"{vulnerable / len(market_type):.0%}" if len(market_type) else None, delta_color="off",
                   delta_arrow="off")
-    third.metric("착시성장형 (지금 성장 · 미래 취약)", f"{illusion:,}건")
+    third.metric("착시성장형 (지금 성장, 미래 취약)", f"{illusion:,}건")
 
     st.subheader("4유형 건수")
     counts = data.type_counts(market_type)
@@ -111,7 +111,7 @@ with overview:
         st.caption("✓ 화면에서 센 건수가 dbt가 만든 gold_market_type_counts와 같습니다.")
     else:
         st.warning("화면에서 센 건수가 gold_market_type_counts와 다릅니다. dbt build를 다시 확인해 주세요.")
-    st.caption(" · ".join(f"**{name}** {strategy}" for name, strategy in MARKET_TYPE_STRATEGY.items())
+    st.caption(", ".join(f"**{name}** {strategy}" for name, strategy in MARKET_TYPE_STRATEGY.items())
                + " — 현재 성장(첫 달→마지막 달 증감률 > 0, 월평균 증감률 > 0, 오른 달 ≥ 3) × 미래(Stress 2040)로 나눕니다.")
 
     with st.expander("데이터 기준 (raw 적재 기록)"):
@@ -124,7 +124,7 @@ with overview:
                                              "loaded_at": "적재 시각 (한국)"}), hide_index=True)
 
 # ---------------------------------------------------------------------------
-# 지역 · 업종 순위
+# 지역, 업종 순위
 # ---------------------------------------------------------------------------
 with ranking_tab:
     labeled = data.with_region_label(future_stress)
@@ -147,7 +147,7 @@ with ranking_tab:
             y=alt.Y("case_name:N", sort=None, title=None, axis=alt.Axis(labelLimit=260)),
             x=alt.X("stress:Q", title=f"Future Stress {year}"),
             color=alt.Color("구분:N", scale=SIGN_SCALE, legend=alt.Legend(title=None, orient="top")),
-            tooltip=[alt.Tooltip("case_name:N", title="지역 · 업종"),
+            tooltip=[alt.Tooltip("case_name:N", title="지역, 업종"),
                      alt.Tooltip("stress:Q", title=f"Stress {year}", format=".2f"),
                      alt.Tooltip("main_age_group:N", title="핵심 연령대"),
                      alt.Tooltip("main_age_share:Q", title="핵심 연령대 비중(%)", format=".1f"),
@@ -157,7 +157,7 @@ with ranking_tab:
                         width="stretch")
         with st.expander("표로 보기"):
             st.dataframe(ranking[["case_name", "main_age_group", "main_age_share", "이용금액(억 원)", "stress"]]
-                         .rename(columns={"case_name": "지역 · 업종", "main_age_group": "핵심 연령대",
+                         .rename(columns={"case_name": "지역, 업종", "main_age_group": "핵심 연령대",
                                           "main_age_share": "핵심 연령대 비중(%)", "stress": f"Stress {year}"}),
                          hide_index=True, width="stretch")
 
@@ -178,7 +178,7 @@ with types_tab:
             domain=["취약 (Stress < 0)", "안정 (Stress ≥ 0)"], range=[RED, BLUE])),
         shape=alt.Shape("present:N", title="현재", scale=alt.Scale(
             domain=["성장", "비성장"], range=["triangle-up", "circle"])),
-        tooltip=[alt.Tooltip("case_name:N", title="지역 · 업종"), alt.Tooltip("market_type:N", title="유형"),
+        tooltip=[alt.Tooltip("case_name:N", title="지역, 업종"), alt.Tooltip("market_type:N", title="유형"),
                  alt.Tooltip("change_first_to_last_month:Q", title="첫 달→마지막 달 증감률(%)", format=".1f"),
                  alt.Tooltip("avg_monthly_change:Q", title="월평균 증감률(%)", format=".1f"),
                  alt.Tooltip("rising_months:Q", title="오른 달"),

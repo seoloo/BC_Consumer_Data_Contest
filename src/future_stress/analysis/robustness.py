@@ -1,13 +1,13 @@
-"""검증: 외부유입(생활 · 유동인구)을 반영해도 진단이 유지되는지 확인합니다.
+"""검증: 외부유입(생활, 유동인구)을 반영해도 진단이 유지되는지 확인합니다.
 
 왜 필요한가요?
-    장래인구는 '그 지역에 사는 사람'의 변화입니다. 그런데 상권에는 출퇴근 · 방문으로
+    장래인구는 '그 지역에 사는 사람'의 변화입니다. 그런데 상권에는 출퇴근, 방문으로
     다른 지역 사람도 와서 소비합니다. 거주인구만으로 계산한 Stress가 과장되지 않았는지
-    생활 · 유동인구로 보정해 보고, 위험/안정 판정과 위험 순위가 그대로인지 확인합니다.
+    생활, 유동인구로 보정해 보고, 위험/안정 판정과 위험 순위가 그대로인지 확인합니다.
 
 지역별로 쓸 수 있는 데이터가 달라서 보정 방법이 두 가지입니다.
 
-    서울 · 경기  재가중 방식   reweight_stress_by_external_population()
+    서울, 경기  재가중 방식   reweight_stress_by_external_population()
         보정계수 = (생활/유동인구 연령 비중) / (주민등록인구 연령 비중)
         → 소비비중에 곱한 뒤 합이 1이 되도록 다시 나눔 → Stress 재계산
         "실제로 그 지역에 와 있는 연령 구성"에 맞게 소비비중을 조정하는 방식입니다.
@@ -47,7 +47,7 @@ def renormalize_shares(shares, share_column, age_groups):
 def reweight_stress_by_external_population(
     age_structure, external_shares, external_share_column, resident_shares, future_population, age_groups, year=2040
 ):
-    """[서울 · 경기 방식] 생활/유동인구 연령구성으로 소비비중을 재가중해 Stress를 다시 계산합니다.
+    """[서울, 경기 방식] 생활/유동인구 연령구성으로 소비비중을 재가중해 Stress를 다시 계산합니다.
 
     Args:
         age_structure: 한 시도의 연령별 소비구조 (시군구 | 업종코드 | 업종명 | 연령대 | 이용금액).

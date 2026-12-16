@@ -19,7 +19,7 @@ AGES = ["20대이하", "20대", "30대", "40대", "50대", "60대이상"]
 
 
 def fake_gold():
-    """서울 성동구 · 서양음식(성장 · 취약 = 착시성장형), 부산 중구 · 편의점(비성장 · 안정 = 회복기회형)."""
+    """서울 성동구, 서양음식(성장, 취약 = 착시성장형), 부산 중구, 편의점(비성장, 안정 = 회복기회형)."""
     shares = {"성동구": [5, 20, 40, 20, 10, 5], "중구": [10, 10, 10, 20, 20, 30]}
     rates = {"성동구": [-30, -20, -10, 0, 0, 10], "중구": [-10, -10, 0, 0, 10, 20]}
     cases = [("서울특별시", "성동구", 8001, "서양음식"), ("부산광역시", "중구", 8002, "편의점")]
@@ -52,12 +52,12 @@ def fake_gold():
 def test_ranking_puts_most_vulnerable_first_and_filters_region():
     gold = fake_gold()
     ranking = data.stress_ranking(gold["gold_future_stress"], 2040)
-    assert ranking["case_name"].tolist() == ["서울 성동구 · 서양음식", "부산 중구 · 편의점"]
+    assert ranking["case_name"].tolist() == ["서울 성동구, 서양음식", "부산 중구, 편의점"]
     assert ranking["stress"].iloc[0] < 0 < ranking["stress"].iloc[1]
     only_busan = data.stress_ranking(gold["gold_future_stress"], 2040, region="부산")
     assert only_busan["district"].tolist() == ["중구"]
     with pytest.raises(ValueError):
-        data.stress_ranking(gold["gold_future_stress"], 2030)        # Stress는 2035 · 2040만
+        data.stress_ranking(gold["gold_future_stress"], 2030)        # Stress는 2035, 2040만
 
 
 def test_type_counts_show_every_type_and_match_dbt_counts():
@@ -124,10 +124,10 @@ def app(monkeypatch):
 
 def test_app_renders_every_tab_without_error(app):
     assert not app.exception
-    assert [tab.label for tab in app.tabs] == ["개요", "지역 · 업종 순위", "4유형 지도", "한 건 자세히"]
+    assert [tab.label for tab in app.tabs] == ["개요", "지역, 업종 순위", "4유형 지도", "한 건 자세히"]
     metrics = {metric.label: metric.value for metric in app.metric}
     assert metrics["분석 대상 (지역별 상위 25%)"] == "2건"
-    assert metrics["착시성장형 (지금 성장 · 미래 취약)"] == "1건"
+    assert metrics["착시성장형 (지금 성장, 미래 취약)"] == "1건"
     assert any("gold_market_type_counts와 같습니다" in caption.value for caption in app.caption)
     assert any("2026.02 ~ 2026.07 (6개월)" in caption.value for caption in app.caption)   # 분석 기간
     assert any("Future Stress 2040" in caption.value and "같습니다" in caption.value for caption in app.caption)
@@ -164,7 +164,7 @@ def synthetic_reader():
     try:
         reader = data.GoldReader.from_environment("합성")
         reader.read("gold_market_type_counts")
-    except Exception as error:  # noqa: BLE001  (연결 안 됨 · 합성 dbt build 전이면 건너뜀)
+    except Exception as error:  # noqa: BLE001  (연결 안 됨, 합성 dbt build 전이면 건너뜀)
         pytest.skip(f"합성 gold를 읽을 수 없음: {type(error).__name__}")
     return reader
 

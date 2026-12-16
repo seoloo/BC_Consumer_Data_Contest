@@ -1,14 +1,14 @@
 """Tableau가 읽을 mart 표를 CSV로 내보내기 (Phase 5-2).
 
 왜 CSV로 내보내나요?
-    무료 Tableau Public은 PostgreSQL에 바로 붙지 못하고 파일(CSV · 엑셀)만 읽습니다.
+    무료 Tableau Public은 PostgreSQL에 바로 붙지 못하고 파일(CSV, 엑셀)만 읽습니다.
     그래서 dbt mart 표를 표마다 CSV 한 개로 내보내고, Tableau에서는 이 CSV들을 관계(relationship)로 잇습니다.
     표 구조(사실 표 + 기준 표)와 열 이름은 mart 그대로라, 나중에 유료 Tableau Desktop으로 PostgreSQL에
     바로 붙여도 통합 문서의 계산 필드는 그대로 씁니다. (기록: docs/notes/23_tableau.md)
 
 왜 읽기 계정(bi_reader)으로 읽나요?
     내보내기는 mart만 읽으면 됩니다. mart SELECT 권한만 있는 계정으로 읽어서, 이 스크립트가 무엇을 하든
-    raw · silver · gold를 읽거나 바꿀 수 없게 합니다. (storage/bi_reader.py)
+    raw, silver, gold를 읽거나 바꿀 수 없게 합니다. (storage/bi_reader.py)
 
 원본 / 합성
     Tableau Public에 올린 통합 문서는 누구나 데이터까지 내려받을 수 있습니다. 원본 카드 결제 집계는 공개할 수
@@ -19,7 +19,7 @@
     다르면 CSV를 쓰지 않고 멈춥니다. 특히 Tableau의 '지난달'(LOOKUP)은 바로 앞 줄을 보므로, 빠진 달이 있으면
     달력상 전 달을 쓰는 정답지와 달라집니다. 그런 달이 있으면 여기서 먼저 알려 줍니다.
 
-실행 (저장소 루트에서, docker compose up -d · dbt build · bi_reader 설정 뒤)
+실행 (저장소 루트에서, docker compose up -d, dbt build, bi_reader 설정 뒤)
     .venv\\Scripts\\python -m future_stress.ops.tableau_export --dataset 합성
 """
 
@@ -114,7 +114,7 @@ def _same(left, right):
 
 
 def compare_with_answer_key(tableau, answer_key):
-    """Tableau 식으로 계산한 KPI와 정답지가 다른 칸을 '어느 달 · 시도 · 무슨 열'로 돌려줍니다. 빈 목록이면 같음."""
+    """Tableau 식으로 계산한 KPI와 정답지가 다른 칸을 '어느 달, 시도, 무슨 열'로 돌려줍니다. 빈 목록이면 같음."""
     keys = ["base_month", "province"]
     merged = tableau.merge(answer_key[keys + KPI_COLUMNS], on=keys, how="outer",
                            suffixes=("_tableau", "_answer"), indicator=True)
@@ -127,7 +127,7 @@ def compare_with_answer_key(tableau, answer_key):
         for column in KPI_COLUMNS:
             mine, answer = row[f"{column}_tableau"], row[f"{column}_answer"]
             if not _same(mine, answer):
-                problems.append(f"{where} {column}: Tableau 식 {mine} · 정답지 {answer}")
+                problems.append(f"{where} {column}: Tableau 식 {mine}, 정답지 {answer}")
     return problems
 
 
@@ -155,12 +155,12 @@ def export(connect, dataset, out_root=TABLEAU_DATA_DIR):
 def main():
     parser = argparse.ArgumentParser(description="mart 표를 Tableau용 CSV로 내보내기 (읽기 계정 사용)")
     parser.add_argument("--dataset", choices=list(DATASETS), default="합성",
-                        help="합성: Tableau Public에 올리는 용 (기본) · 원본: 이 PC에서만 보는 용")
+                        help="합성: Tableau Public에 올리는 용 (기본), 원본: 이 PC에서만 보는 용")
     args = parser.parse_args()
     try:
         reader, password = read_env_value("BI_READER_USER"), read_env_value("BI_READER_PASSWORD")
     except ValueError:
-        raise SystemExit("[중단] .env에 BI_READER_USER · BI_READER_PASSWORD가 없습니다. "
+        raise SystemExit("[중단] .env에 BI_READER_USER, BI_READER_PASSWORD가 없습니다. "
                          "'python -m future_stress.storage.local_env' → "
                          "'python -m future_stress.storage.bi_reader'를 먼저 실행해 주세요.") from None
     warehouse = Warehouse.from_environment(user=reader, password=password)

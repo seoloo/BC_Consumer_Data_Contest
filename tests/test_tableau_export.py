@@ -12,7 +12,7 @@ from future_stress.storage.warehouse import Warehouse
 
 
 def small_mart(months=(202601, 202602)):
-    """서울 한 시군구 · 연령대 2개(그중 60대이상 하나) · 달 두 개짜리 mart."""
+    """서울 한 시군구, 연령대 2개(그중 60대이상 하나), 달 두 개짜리 mart."""
     rows = []
     for index, month in enumerate(months):
         rows += [{"base_month": month, "region_key": "서울|종로구", "industry_code": 1, "age_group": "20대",
@@ -38,7 +38,7 @@ def answer_key_for(frames, calendar_prev):
 def test_kpi_divides_sums_and_uses_previous_month():
     kpi = tableau_kpi(small_mart()).set_index("base_month")
     # 1월: 1000 + 500 = 1500원 / 15건, 2월: 2000 + 500 = 2500원 / 15건
-    assert kpi.loc[202601, "amount_per_payment"] == pytest.approx(100)            # 1500 ÷ 15, 칸별 평균(100 · 100)이 아님
+    assert kpi.loc[202601, "amount_per_payment"] == pytest.approx(100)            # 1500 ÷ 15, 칸별 평균(100, 100)이 아님
     assert kpi.loc[202602, "amount_per_payment"] == pytest.approx(2500 / 15)
     assert pd.isna(kpi.loc[202601, "prev_month_amount"])                        # 첫 달은 비움
     assert kpi.loc[202602, "amount_change_vs_prev_month"] == pytest.approx((2500 / 1500 - 1) * 100)

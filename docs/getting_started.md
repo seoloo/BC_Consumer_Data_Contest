@@ -18,7 +18,7 @@ python -m venv .venv
 
 ## 2. 원본 없이 합성 데이터로
 
-원본은 공개할 수 없어서, 원본과 형식이 같은 합성 파일을 `data/synthetic/raw/`에 만들고 같은 폴더 아래에 bronze · silver · gold · output을 만듭니다. 숫자는 직접 정한 값이라 공모전 결과표와는 다릅니다.
+원본은 공개할 수 없어서, 원본과 형식이 같은 합성 파일을 `data/synthetic/raw/`에 만들고 같은 폴더 아래에 bronze, silver, gold, output을 만듭니다. 숫자는 직접 정한 값이라 공모전 결과표와는 다릅니다.
 
 ```powershell
 .venv\Scripts\python -m future_stress.pipeline --synthetic
@@ -32,13 +32,13 @@ python -m venv .venv
 
 ## 3. 원본으로 (공모전 결과표와 비교)
 
-원본을 `data/raw/`에 넣었다면 전체 분석을 실행하고 공모전 결과표와 비교합니다. `data/bronze` (원본 + 적재 영수증) → `data/silver` (정제 Parquet) → `data/gold` (분석 Parquet) 순서로 만들어지고, 층 사이 건수 · 금액 대사를 통과해야 `output/`에 결과 CSV가 저장됩니다.
+원본을 `data/raw/`에 넣었다면 전체 분석을 실행하고 공모전 결과표와 비교합니다. `data/bronze` (원본 + 적재 영수증) → `data/silver` (정제 Parquet) → `data/gold` (분석 Parquet) 순서로 만들어지고, 층 사이 건수, 금액 대사를 통과해야 `output/`에 결과 CSV가 저장됩니다.
 
 ```powershell
 .venv\Scripts\python -m future_stress.pipeline --compare
 ```
 
-서울 · 경기 장래인구는 KOSIS API로 직접 받을 수 있습니다. 인증키는 `.env`에 `KOSIS_API_KEY=발급받은키`로 넣습니다(`.env`는 git에 올라가지 않음). 두 번째 명령은 예전에 내려받은 파일 값과 같은지 비교합니다.
+서울, 경기 장래인구는 KOSIS API로 직접 받을 수 있습니다. 인증키는 `.env`에 `KOSIS_API_KEY=발급받은키`로 넣습니다(`.env`는 git에 올라가지 않음). 두 번째 명령은 예전에 내려받은 파일 값과 같은지 비교합니다.
 
 ```powershell
 .venv\Scripts\python -m future_stress.ingest.kosis collect
@@ -48,7 +48,7 @@ python -m venv .venv
 .venv\Scripts\python -m future_stress.ingest.kosis compare
 ```
 
-## 4. Docker 서비스까지 (객체 저장소 · PostgreSQL · dbt)
+## 4. Docker 서비스까지 (객체 저장소, PostgreSQL, dbt)
 
 Docker Desktop이 필요합니다. 첫 줄은 처음 한 번만 실행하며, `.env`에 이 PC 전용 계정(저장소 키, DB 비밀번호)을 만듭니다(값은 화면에 출력하지 않음).
 
@@ -66,7 +66,7 @@ docker compose up -d
 .venv\Scripts\python -m future_stress.pipeline --object-store --warehouse
 ```
 
-dbt로 Silver · Gold를 만들고 테스트합니다. dbt도 Docker로 돌아서 따로 설치할 것이 없습니다. 아래 두 명령은 dbt 결과가 파이썬 Silver · Gold와 같은지 한 칸씩 비교합니다.
+dbt로 Silver, Gold를 만들고 테스트합니다. dbt도 Docker로 돌아서 따로 설치할 것이 없습니다. 아래 두 명령은 dbt 결과가 파이썬 Silver, Gold와 같은지 한 칸씩 비교합니다.
 
 ```powershell
 docker compose run --rm dbt build
@@ -80,7 +80,7 @@ docker compose run --rm dbt build
 .venv\Scripts\python -m future_stress.storage.warehouse compare-gold
 ```
 
-표 · 열 설명과 계보 · ERD가 담긴 [데이터 사전](warehouse/README.md)은 DB와 dbt 결과를 읽어 자동으로 다시 만듭니다.
+표, 열 설명과 계보, ERD가 담긴 [데이터 사전](warehouse/README.md)은 DB와 dbt 결과를 읽어 자동으로 다시 만듭니다.
 
 ```powershell
 .venv\Scripts\python -m future_stress.storage.warehouse_docs
@@ -119,15 +119,15 @@ GitHub에서는 PR과 main에 올릴 때마다 [CI](../.github/workflows/ci.yml)
 ## 저장소 구성
 
 ```text
-src/future_stress/  분석 · 파이프라인 패키지
-dbt/                SQL 모델 (silver · gold), 기준표(seeds), 테스트
+src/future_stress/  분석, 파이프라인 패키지
+dbt/                SQL 모델 (silver, gold), 기준표(seeds), 테스트
 airflow/dags/       월 배치 DAG (일은 src/future_stress/ops/orchestration.py)
 dashboard/          조회 화면 (Streamlit, 데이터 읽기는 src/future_stress/ops/dashboard_data.py)
 docker/             Airflow 이미지 (Dockerfile)
-docker-compose.yml  로컬 서비스: 객체 저장소(SeaweedFS) · PostgreSQL · dbt · Airflow
+docker-compose.yml  로컬 서비스: 객체 저장소(SeaweedFS), PostgreSQL, dbt, Airflow
 tests/              단위 테스트와 전체 실행 테스트
 docs/               분석 내용, 설계 기록(notes/), 운영 매뉴얼, 데이터 출처, 데이터 사전(warehouse/), 흐름도(diagrams/)
-data/               데이터 비공개 사유와 재현 안내 (실행하면 raw · bronze · silver · gold · synthetic이 생기며 모두 git 제외)
+data/               데이터 비공개 사유와 재현 안내 (실행하면 raw, bronze, silver, gold, synthetic이 생기며 모두 git 제외)
 contest/notebooks/          실행 출력과 인증정보를 제거한 원래 분석 노트북 (보존용)
 contest/results/            발표자료에 사용한 소규모 집계 결과 CSV (재현 비교 기준)
 contest/assets/             발표에 쓴 결과 이미지

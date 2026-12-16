@@ -2,7 +2,7 @@
 
 왜 필요한가요?
     지금까지 Bronze는 이 PC의 data/bronze 폴더였습니다. 이 PC 밖에서는 보이지 않고,
-    나중에 Airflow · dbt 같은 다른 서비스가 같은 원본을 함께 쓰기 어렵습니다.
+    나중에 Airflow, dbt 같은 다른 서비스가 같은 원본을 함께 쓰기 어렵습니다.
     실무의 데이터 레이크처럼 원본을 객체 저장소(버킷)에 두고, 각 단계가 거기서 읽게 합니다.
 
 왜 SeaweedFS인가요? (2026-10-21 결정)
@@ -76,7 +76,7 @@ class ObjectStore:
 
     @classmethod
     def from_environment(cls, env_file=None, bucket=DEFAULT_BUCKET):
-        """.env의 S3_ACCESS_KEY · S3_SECRET_KEY · S3_PORT로 로컬 SeaweedFS에 연결합니다."""
+        """.env의 S3_ACCESS_KEY, S3_SECRET_KEY, S3_PORT로 로컬 SeaweedFS에 연결합니다."""
         try:
             port = read_env_value("S3_PORT", env_file)
         except ValueError:
@@ -93,7 +93,7 @@ class ObjectStore:
             config=Config(
                 # 'http://주소/버킷/키' 형식. 로컬 저장소는 '버킷.주소' 형식의 도메인이 없기 때문입니다.
                 s3={"addressing_style": "path"},
-                # 연결 끊김 같은 일시적 오류는 boto3가 알아서 다시 시도합니다 (09 API 수집 · 재시도 참고).
+                # 연결 끊김 같은 일시적 오류는 boto3가 알아서 다시 시도합니다 (09 API 수집, 재시도 참고).
                 retries={"max_attempts": 3, "mode": "standard"},
                 connect_timeout=5, read_timeout=60,
             ),
@@ -148,7 +148,7 @@ class ObjectStore:
 
 
 # ===========================================================================
-# Bronze 올리기 · 내려받기
+# Bronze 올리기, 내려받기
 # ===========================================================================
 
 def upload_bronze(bronze_dir, store, batch_month=None):
@@ -179,8 +179,8 @@ def download_bronze(store, target_dir, batch_month=None):
     """버킷의 배치 월 폴더를 내려받고, 파일마다 지문을 영수증과 맞춰 봅니다.
 
     왜 다시 맞춰 보나요?
-        올리기 · 내려받기 중에 파일이 잘리거나, 누가 버킷의 파일만 바꿔 두었을 수 있습니다.
-        영수증의 지문과 다르면 그 파일로 만든 Silver · Gold는 믿을 수 없으므로 멈춥니다.
+        올리기, 내려받기 중에 파일이 잘리거나, 누가 버킷의 파일만 바꿔 두었을 수 있습니다.
+        영수증의 지문과 다르면 그 파일로 만든 Silver, Gold는 믿을 수 없으므로 멈춥니다.
 
     Returns:
         (내려받은 폴더, 확인한 파일 수)
@@ -210,7 +210,7 @@ def download_bronze(store, target_dir, batch_month=None):
 
 
 # ===========================================================================
-# 처음 설정 · 상태 보기
+# 처음 설정, 상태 보기
 # ===========================================================================
 
 def main():

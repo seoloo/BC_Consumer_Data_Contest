@@ -47,7 +47,7 @@
 
 <div class="header">
   <div>
-    <div class="eyebrow"><span class="no">06</span>코드 구조 · Phase 1</div>
+    <div class="eyebrow"><span class="no">06</span>코드 구조, Phase 1</div>
     <h1>노트북 셀 555개를 모듈 14개로 다시 정리했습니다</h1>
     <p class="lede">계산 방식과 결과는 그대로 두고, 제가 다시 읽어도 바로 이해할 수 있게 구조를 바꿨습니다.<br>모듈마다 맨 위에 무슨 일을 하는지, 왜 필요한지, 원래 노트북 몇 번째 셀에 있었는지 적어 두었습니다.</p>
   </div>
@@ -59,7 +59,7 @@
   <div class="section-label"><span class="num">1</span><span class="title">무엇이 바뀌었나</span></div>
   <div class="ba">
     <div class="side before">
-      <span class="label">공모전 때 · 노트북</span>
+      <span class="label">공모전 때, 노트북</span>
       <div class="nums"><div><b>3개</b><span>노트북</span></div><div><b>555개</b><span>코드 셀 (설명 셀 0개)</span></div><div><b>0개</b><span>테스트</span></div></div>
       <ul>
         <li>같은 계산을 셀마다 복사해서 썼습니다 (성장 판정 조건은 10번 넘게, Stress 계산은 7번)</li>
@@ -70,11 +70,11 @@
     </div>
     <div class="arrow-r"><svg viewBox="0 0 26 26"><path d="M5 13h15M14 6.5l6.5 6.5-6.5 6.5" fill="none" stroke="#AEB6C4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="side after">
-      <span class="label">지금 · 파이썬 패키지</span>
+      <span class="label">지금, 파이썬 패키지</span>
       <div class="nums"><div><b>14개</b><span>모듈, 약 2,590줄</span></div><div><b>42개</b><span>테스트 모두 통과</span></div><div><b>6/6</b><span>공모전 결과표 그대로</span></div></div>
       <ul>
         <li>계산 하나에 함수 하나, 이름만 봐도 무슨 일인지 알 수 있게 바꿨습니다 (bc_age → build_age_spending_structure)</li>
-        <li>연령 · 지역 이름은 파일 하나에서만 관리합니다 (age_groups.py, regions.py)</li>
+        <li>연령, 지역 이름은 파일 하나에서만 관리합니다 (age_groups.py, regions.py)</li>
         <li>결과표는 데이터에서 바로 계산하고, 공모전 결과표와 자동으로 비교합니다 (--compare)</li>
         <li>명령 한 번이면 Bronze → Silver → Gold → 결과 CSV까지 14초 정도 걸립니다</li>
       </ul>
@@ -84,7 +84,7 @@
 
 <!-- 2 -->
 <div data-part="2" class="section">
-  <div class="section-label"><span class="num">2</span><span class="title">모듈 지도</span><span class="desc">위에서 아래로 데이터가 흘러갑니다 · 오른쪽 숫자는 주석까지 포함한 줄 수</span></div>
+  <div class="section-label"><span class="num">2</span><span class="title">모듈 지도</span><span class="desc">위에서 아래로 데이터가 흘러갑니다, 오른쪽 숫자는 주석까지 포함한 줄 수</span></div>
   <div class="layers">
 
     <div class="layer">
@@ -99,17 +99,17 @@
     <div class="down">▼</div>
 
     <div class="layer">
-      <div class="l-name" style="background:var(--teal-soft);color:var(--teal)"><b>읽고 정리</b><span>STEP 1 · 02번 그림</span></div>
+      <div class="l-name" style="background:var(--teal-soft);color:var(--teal)"><b>읽고 정리</b><span>STEP 1, 02번 그림</span></div>
       <div class="mods" style="grid-template-columns: repeat(3, 1fr);">
         <div class="mod"><div class="m-head"><b>card_spending.py</b><span>200</span></div><p>BC카드 정리, 연령별 비중, 단골 연령대와 쏠림, 월별 성장</p><div class="fns"><code>clean_card_spending</code><code>build_age_spending_structure</code><code>calculate_monthly_growth</code></div></div>
-        <div class="mod"><div class="m-head"><b>population.py</b><span>334</span></div><p>장래인구, 주민등록인구, 생활 · 유동인구를 같은 모양의 표로</p><div class="fns"><code>load_seoul_future_population</code><code>load_kosis_future_population</code><code>load_resident_population</code></div></div>
+        <div class="mod"><div class="m-head"><b>population.py</b><span>334</span></div><p>장래인구, 주민등록인구, 생활, 유동인구를 같은 모양의 표로</p><div class="fns"><code>load_seoul_future_population</code><code>load_kosis_future_population</code><code>load_resident_population</code></div></div>
         <div class="mod"><div class="m-head"><b>naver_datalab.py</b><span>222</span></div><p>NAVER API 호출(실패하면 다시 시도), 관심 순위와 메뉴 성격</p><div class="fns"><code>NaverDataLabClient</code><code>classify_menu_by_generation</code></div></div>
       </div>
     </div>
     <div class="down">▼</div>
 
     <div class="layer">
-      <div class="l-name" style="background:var(--primary-soft);color:var(--primary)"><b>계산 · 진단</b><span>STEP 2~5 · 03번 그림</span></div>
+      <div class="l-name" style="background:var(--primary-soft);color:var(--primary)"><b>계산, 진단</b><span>STEP 2~5, 03번 그림</span></div>
       <div class="mods" style="grid-template-columns: repeat(2, 1fr);">
         <div class="mod" style="border:2px solid var(--primary)"><div class="m-head"><b>stress.py</b><span>87</span></div><p>Future Stress = Σ 비중 × 인구증감률</p><div class="fns"><code>build_region_result</code><code>add_age_stress_contributions</code><code>sum_stress_by_case</code></div></div>
         <div class="mod"><div class="m-head"><b>diagnosis.py</b><span>83</span></div><p>분석할 곳 고르기, 성장 판단, 4유형 나누기</p><div class="fns"><code>select_analysis_targets</code><code>is_strictly_growing</code><code>classify_market_type</code></div></div>
@@ -118,7 +118,7 @@
     <div class="down">▼</div>
 
     <div class="layer">
-      <div class="l-name" style="background:var(--green-soft);color:var(--green)"><b>검증 · 전략</b><span>04번 · 05번 그림</span></div>
+      <div class="l-name" style="background:var(--green-soft);color:var(--green)"><b>검증, 전략</b><span>04번, 05번 그림</span></div>
       <div class="mods" style="grid-template-columns: repeat(3, 1fr);">
         <div class="mod"><div class="m-head"><b>validation.py</b><span>192</span></div><p>성장 vs 비성장 비교, 통계 검정, 기준 바꿔 보기, 지역별 확인</p><div class="fns"><code>run_statistical_tests</code><code>run_size_sensitivity</code><code>validate_region</code></div></div>
         <div class="mod"><div class="m-head"><b>robustness.py</b><span>162</span></div><p>방문객 보정 두 가지 방법, 판정 유지율과 순위 상관</p><div class="fns"><code>reweight_stress_by_external_population</code><code>summarize_robustness</code></div></div>
@@ -175,8 +175,8 @@
 </div>
 
 <div class="footer">
-  <span>미래 소비기반 스트레스 테스트 · 흐름도 시리즈</span>
-  <div class="series"><span>00 목표 · 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span>04 검증</span><span>05 전략</span><span class="on">06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span>09 로드맵</span><span>10 웨어하우스</span></div>
+  <span>미래 소비기반 스트레스 테스트, 흐름도 시리즈</span>
+  <div class="series"><span>00 목표, 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span>04 검증</span><span>05 전략</span><span class="on">06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span>09 로드맵</span><span>10 웨어하우스</span></div>
 </div>
 
 </body>

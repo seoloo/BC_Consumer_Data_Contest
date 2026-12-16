@@ -99,51 +99,51 @@
     <table class="stack-table">
       <tr><th>어디에</th><th>기술</th><th>고른 이유</th><th>대신 안 쓴 것</th></tr>
 
-      <tr class="group-row"><td colspan="4">처리 · 검증</td></tr>
+      <tr class="group-row"><td colspan="4">처리, 검증</td></tr>
       <tr>
-        <td class="layer-cell"><span class="lname">처리 로직</span><br><span class="lphase t-green">Phase 1 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">처리 로직</span><br><span class="lphase t-green">Phase 1, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">Python, pandas</span><span class="tsub">NumPy, SciPy</span></td>
         <td class="why-cell">공모전 분석이 이미 pandas로 되어 있고, 원본으로 돌려서 공모전 결과표 6개가 그대로 나오는 것까지 확인했습니다. 나중에 SQL로 옮길 때 <b>맞는지 비교하는 기준</b>으로 씁니다.</td>
-        <td class="alt-cell"><b>Spark</b> · 데이터가 24만 행 정도라 나눠서 처리할 필요가 없었습니다.</td>
+        <td class="alt-cell"><b>Spark</b>: 데이터가 24만 행 정도라 나눠서 처리할 필요가 없었습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">테스트</span><br><span class="lphase t-green">Phase 1 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">테스트</span><br><span class="lphase t-green">Phase 1, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">pytest</span><span class="tsub">59개</span></td>
         <td class="why-cell">손으로 계산한 값과 맞는지, 코드를 고친 뒤에도 결과가 그대로인지 매번 확인합니다.</td>
-        <td class="alt-cell"><b>unittest</b> · 같은 검사를 입력만 바꿔 여러 번 돌리기는 pytest가 더 편했습니다.</td>
+        <td class="alt-cell"><b>unittest</b>: 같은 검사를 입력만 바꿔 여러 번 돌리기는 pytest가 더 편했습니다.</td>
       </tr>
 
       <tr>
-        <td class="layer-cell"><span class="lname">데이터 구조</span><br><span class="lphase t-green">Phase 1.5 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">데이터 구조</span><br><span class="lphase t-green">Phase 1.5, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">메달리온 아키텍처</span><span class="tsub">Bronze → Silver → Gold</span></td>
         <td class="why-cell">원본, 정리한 데이터, 분석 결과를 세 층으로 나눴습니다. 층마다 바로 앞 층만 읽기 때문에 문제가 생기면 <b>어디서 틀렸는지 바로 보이고, 그 층부터 다시</b> 만들면 됩니다. (07 참고)</td>
-        <td class="alt-cell"><b>노트북 방식</b> · 중간 CSV가 30개 넘게 쌓여서 어떤 파일이 어디서 나왔는지 저도 헷갈렸습니다.</td>
+        <td class="alt-cell"><b>노트북 방식</b>: 중간 CSV가 30개 넘게 쌓여서 어떤 파일이 어디서 나왔는지 저도 헷갈렸습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">저장 형식</span><br><span class="lphase t-green">Phase 1.5 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">저장 형식</span><br><span class="lphase t-green">Phase 1.5, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">Parquet</span><span class="tsub">pyarrow</span></td>
         <td class="why-cell">카드 데이터가 CSV 16.4MB에서 <b>1.4MB</b>로 줄었고, 숫자와 문자 구분이 그대로 남아 다시 읽어도 바뀌지 않습니다.</td>
-        <td class="alt-cell"><b>CSV</b> · cp949와 utf-8이 섞여 글자가 깨진 적이 있고, 다시 읽으면 타입이 바뀌기도 했습니다.</td>
+        <td class="alt-cell"><b>CSV</b>: cp949와 utf-8이 섞여 글자가 깨진 적이 있고, 다시 읽으면 타입이 바뀌기도 했습니다.</td>
       </tr>
 
-      <tr class="group-row"><td colspan="4">수집 · 적재</td></tr>
+      <tr class="group-row"><td colspan="4">수집, 적재</td></tr>
       <tr>
-        <td class="layer-cell"><span class="lname">합성 데이터</span><br><span class="lphase t-green">Phase 2 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">합성 데이터</span><br><span class="lphase t-green">Phase 2, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">NumPy 생성기</span><span class="tsub">시드 고정</span></td>
         <td class="why-cell">공모전 원본은 공개할 수 없어서, 형식은 원본과 같고 숫자만 직접 정한 데이터를 만들었습니다. 원본 없이도 <b>숫자 확인 10개를 모두 통과</b>하고, 같은 시드면 파일 해시까지 같습니다.</td>
-        <td class="alt-cell"><b>원본 공개</b> · 재배포가 안 됩니다. <b>Faker</b> · 이름, 주소가 아니라 숫자 분포만 필요합니다.</td>
+        <td class="alt-cell"><b>원본 공개</b>: 재배포가 안 됩니다. <b>Faker</b>: 이름, 주소가 아니라 숫자 분포만 필요합니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">수집</span><br><span class="lphase t-green">Phase 2 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">수집</span><br><span class="lphase t-green">Phase 2, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">requests</span><span class="tsub">KOSIS, NAVER API</span></td>
-        <td class="why-cell">사이트에서 내려받던 서울 · 경기 장래인구를 API로 바꿨습니다. 예전 파일과 <b>4,640칸이 모두 같았고</b>, 다시 받아도 파일이 바뀌지 않습니다.</td>
-        <td class="alt-cell"><b>수동 다운로드</b> · 매달 반복하기 어렵고, 어떤 파일을 썼는지 기록이 남지 않았습니다.</td>
+        <td class="why-cell">사이트에서 내려받던 서울, 경기 장래인구를 API로 바꿨습니다. 예전 파일과 <b>4,640칸이 모두 같았고</b>, 다시 받아도 파일이 바뀌지 않습니다.</td>
+        <td class="alt-cell"><b>수동 다운로드</b>: 매달 반복하기 어렵고, 어떤 파일을 썼는지 기록이 남지 않았습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">원본 보관</span><br><span class="lphase t-green">Phase 2 · 사용 중</span></td>
-        <td class="tech-cell"><span class="tname">SeaweedFS</span><span class="tsub">Bronze 저장소, S3 호환 · boto3</span></td>
+        <td class="layer-cell"><span class="lname">원본 보관</span><br><span class="lphase t-green">Phase 2, 사용 중</span></td>
+        <td class="tech-cell"><span class="tname">SeaweedFS</span><span class="tsub">Bronze 저장소, S3 호환, boto3</span></td>
         <td class="why-cell">원본을 손대지 않고 <b>배치 월 폴더</b>에 올리고, 받을 때 지문을 다시 맞춰 봅니다. 같은 파일은 다시 올리지 않아서 두 번째 실행부터는 저장소를 거쳐도 <b>1초</b> 정도만 더 걸립니다.</td>
-        <td class="alt-cell"><b>MinIO</b> · 처음 계획이었지만 무료판 이미지가 Docker Hub에서 지워졌습니다. <b>AWS S3</b> · 비용과 계정이 필요합니다.</td>
+        <td class="alt-cell"><b>MinIO</b>: 처음 계획이었지만 무료판 이미지가 Docker Hub에서 지워졌습니다. <b>AWS S3</b>: 비용과 계정이 필요합니다.</td>
       </tr>
 
     </table>
@@ -151,61 +151,61 @@
 </div>
 
 <div data-part="3" class="section">
-  <div class="section-label"><span class="num">1</span><span class="title">쓰는 기술과 고른 이유 (이어서)</span><span class="desc">저장 · 변환 · 품질, 운영 · 제공</span></div>
+  <div class="section-label"><span class="num">1</span><span class="title">쓰는 기술과 고른 이유 (이어서)</span><span class="desc">저장, 변환, 품질, 운영, 제공</span></div>
   <div class="card pad">
     <table class="stack-table">
       <tr><th>어디에</th><th>기술</th><th>고른 이유</th><th>대신 안 쓴 것</th></tr>
 
-      <tr class="group-row"><td colspan="4">저장 · 변환 · 품질</td></tr>
+      <tr class="group-row"><td colspan="4">저장, 변환, 품질</td></tr>
       <tr>
-        <td class="layer-cell"><span class="lname">웨어하우스</span><br><span class="lphase t-green">Phase 3 · raw 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">웨어하우스</span><br><span class="lphase t-green">Phase 3, raw 사용 중</span></td>
         <td class="tech-cell"><span class="tname">PostgreSQL</span><span class="tsub">raw, silver, gold 스키마</span></td>
-        <td class="why-cell">원본을 표기 그대로 <code>raw</code>에 넣었습니다. SQL만으로 개인 결제 <b>159,235행 · 14.89조</b>가 나와 파이썬 Silver와 같습니다. Silver와 Gold도 스키마로 나눠 SQL로 옮깁니다.</td>
-        <td class="alt-cell"><b>DuckDB</b> · 가볍고 편하지만 권한이나 동시 접속 같은 운영 부분을 다뤄 볼 수 없습니다.</td>
+        <td class="why-cell">원본을 표기 그대로 <code>raw</code>에 넣었습니다. SQL만으로 개인 결제 <b>159,235행, 14.89조</b>가 나와 파이썬 Silver와 같습니다. Silver와 Gold도 스키마로 나눠 SQL로 옮깁니다.</td>
+        <td class="alt-cell"><b>DuckDB</b>: 가볍고 편하지만 권한이나 동시 접속 같은 운영 부분을 다뤄 볼 수 없습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">변환</span><br><span class="lphase t-green">Phase 3 · 사용 중</span></td>
-        <td class="tech-cell"><span class="tname">dbt</span><span class="tsub">SQL 모델 · Docker로 실행</span></td>
-        <td class="why-cell">Phase 1에서 나눠 둔 함수를 SQL 모델로 옮겼습니다. Silver · Gold 9개 표를 파이썬 결과와 <b>45만 칸 비교해 모두 같았고</b>, 서울 성장 14 · 비성장 100도 SQL에서 그대로 나옵니다.</td>
-        <td class="alt-cell"><b>파이썬 스크립트, 프로시저</b> · 표가 많아지면 출처와 검사 내용을 따라가기 어렵습니다.</td>
+        <td class="layer-cell"><span class="lname">변환</span><br><span class="lphase t-green">Phase 3, 사용 중</span></td>
+        <td class="tech-cell"><span class="tname">dbt</span><span class="tsub">SQL 모델, Docker로 실행</span></td>
+        <td class="why-cell">Phase 1에서 나눠 둔 함수를 SQL 모델로 옮겼습니다. Silver, Gold 9개 표를 파이썬 결과와 <b>45만 칸 비교해 모두 같았고</b>, 서울 성장 14, 비성장 100도 SQL에서 그대로 나옵니다.</td>
+        <td class="alt-cell"><b>파이썬 스크립트, 프로시저</b>: 표가 많아지면 출처와 검사 내용을 따라가기 어렵습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">품질 검사</span><br><span class="lphase t-green">Phase 3 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">품질 검사</span><br><span class="lphase t-green">Phase 3, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">dbt tests</span><span class="tsub">+ 대사 쿼리</span></td>
         <td class="why-cell">빈 값, 이상한 연령대, 없는 지역 코드, 6개월 누락, <b>원본 합계와 결과 합계</b>를 매번 자동으로 맞춰 봅니다.</td>
-        <td class="alt-cell"><b>눈으로 확인</b> · 공모전 때 '20대미만'과 '20대이하'가 달라서, 합친 뒤에야 빈칸을 발견했습니다.</td>
+        <td class="alt-cell"><b>눈으로 확인</b>: 공모전 때 '20대미만'과 '20대이하'가 달라서, 합친 뒤에야 빈칸을 발견했습니다.</td>
       </tr>
 
-      <tr class="group-row"><td colspan="4">운영 · 제공</td></tr>
+      <tr class="group-row"><td colspan="4">운영, 제공</td></tr>
       <tr>
-        <td class="layer-cell"><span class="lname">스케줄링</span><br><span class="lphase t-green">Phase 4 · 사용 중</span></td>
-        <td class="tech-cell"><span class="tname">Airflow</span><span class="tsub">월 배치 DAG · 3.1</span></td>
-        <td class="why-cell">원본 확인부터 dbt · 파이썬 비교까지 8단계로 나눠 매달 돌립니다. <b>지난달 다시 돌리기(backfill)</b>에서 원본이 없는 달은 건너뛰고, 같은 달을 다시 돌려도 '변경 없음'입니다.</td>
-        <td class="alt-cell"><b>cron</b> · 작업 순서를 정하거나 실패한 지점부터 다시 돌리기가 어렵습니다.</td>
+        <td class="layer-cell"><span class="lname">스케줄링</span><br><span class="lphase t-green">Phase 4, 사용 중</span></td>
+        <td class="tech-cell"><span class="tname">Airflow</span><span class="tsub">월 배치 DAG, 3.1</span></td>
+        <td class="why-cell">원본 확인부터 dbt, 파이썬 비교까지 8단계로 나눠 매달 돌립니다. <b>지난달 다시 돌리기(backfill)</b>에서 원본이 없는 달은 건너뛰고, 같은 달을 다시 돌려도 '변경 없음'입니다.</td>
+        <td class="alt-cell"><b>cron</b>: 작업 순서를 정하거나 실패한 지점부터 다시 돌리기가 어렵습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">실행 환경</span><br><span class="lphase t-green">Phase 2 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">실행 환경</span><br><span class="lphase t-green">Phase 2, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">Docker Compose</span></td>
         <td class="why-cell">DB, 저장소, Airflow, 대시보드를 <b>명령 하나로</b> 똑같이 띄웁니다. 지금은 객체 저장소 하나로 시작했고 단계마다 늘려 갑니다.</td>
-        <td class="alt-cell"><b>하나씩 설치</b> · 버전이 조금만 달라도 "내 컴퓨터에선 되는데"가 생깁니다.</td>
+        <td class="alt-cell"><b>하나씩 설치</b>: 버전이 조금만 달라도 "내 컴퓨터에선 되는데"가 생깁니다.</td>
       </tr>
       <tr>
         <td class="layer-cell"><span class="lname">자동 검증</span><br><span class="lphase t-amber">Phase 4</span></td>
         <td class="tech-cell"><span class="tname">GitHub Actions</span><span class="tsub">CI</span></td>
         <td class="why-cell">코드를 올릴 때마다 테스트와 전체 실행을 돌려서, 깨진 코드가 main에 들어가지 않게 합니다.</td>
-        <td class="alt-cell"><b>Jenkins</b> · 서버를 따로 띄워야 해서, 저장소에 바로 붙는 쪽을 골랐습니다.</td>
+        <td class="alt-cell"><b>Jenkins</b>: 서버를 따로 띄워야 해서, 저장소에 바로 붙는 쪽을 골랐습니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">조회 화면</span><br><span class="lphase t-green">Phase 4 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">조회 화면</span><br><span class="lphase t-green">Phase 4, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">Streamlit</span><span class="tsub">gold 읽기 전용</span></td>
-        <td class="why-cell">지역 · 업종을 골라 Stress와 4유형을 보고, 한 건을 연령대별로 풀어 봅니다. 화면은 <b>계산하지 않고 gold만 읽으며</b>, 화면에 뜬 숫자가 gold와 같은지 화면 안에서 맞춰 봅니다.</td>
-        <td class="alt-cell"><b>Superset, Tableau</b> · 설치와 설정이 무겁고, BI는 이번 목표가 아닙니다.</td>
+        <td class="why-cell">지역, 업종을 골라 Stress와 4유형을 보고, 한 건을 연령대별로 풀어 봅니다. 화면은 <b>계산하지 않고 gold만 읽으며</b>, 화면에 뜬 숫자가 gold와 같은지 화면 안에서 맞춰 봅니다.</td>
+        <td class="alt-cell"><b>Superset, Tableau</b>: 설치와 설정이 무겁고, BI는 이번 목표가 아닙니다.</td>
       </tr>
       <tr>
-        <td class="layer-cell"><span class="lname">보안</span><br><span class="lphase t-green">계속 · 사용 중</span></td>
+        <td class="layer-cell"><span class="lname">보안</span><br><span class="lphase t-green">계속, 사용 중</span></td>
         <td class="tech-cell"><span class="tname">.env, .gitignore</span><span class="tsub">+ 집계 마스킹</span></td>
         <td class="why-cell">API 키는 코드 밖에, 원본과 결과 파일은 저장소 밖에 둡니다. 공개하는 건 집계된 숫자뿐입니다.</td>
-        <td class="alt-cell"><b>코드에 키 작성</b> · 공모전 노트북을 공개하기 전에 키를 지우는 스크립트를 따로 만들어야 했습니다.</td>
+        <td class="alt-cell"><b>코드에 키 작성</b>: 공모전 노트북을 공개하기 전에 키를 지우는 스크립트를 따로 만들어야 했습니다.</td>
       </tr>
     </table>
   </div>
@@ -223,8 +223,8 @@
 </div>
 
 <div class="footer">
-  <span>미래 소비기반 스트레스 테스트 · 흐름도 시리즈</span>
-  <div class="series"><span class="on">00 목표 · 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span>04 검증</span><span>05 전략</span><span>06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span>09 로드맵</span><span>10 웨어하우스</span></div>
+  <span>미래 소비기반 스트레스 테스트, 흐름도 시리즈</span>
+  <div class="series"><span class="on">00 목표, 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span>04 검증</span><span>05 전략</span><span>06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span>09 로드맵</span><span>10 웨어하우스</span></div>
 </div>
 
 </body>

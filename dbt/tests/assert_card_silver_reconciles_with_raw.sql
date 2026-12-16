@@ -1,7 +1,7 @@
 {#
-  대사: raw 결제 = Silver 결제 + 개인이 아닌 결제 (행 수 · 금액 모두)
+  대사: raw 결제 = Silver 결제 + 개인이 아닌 결제 (행 수, 금액 모두)
 
-  파이썬 medallion.run_quality_checks()의 '카드 행 수 대사' · '카드 금액 대사'를 SQL 테스트로 옮긴 것입니다.
+  파이썬 medallion.run_quality_checks()의 '카드 행 수 대사', '카드 금액 대사'를 SQL 테스트로 옮긴 것입니다.
   dbt 테스트는 '문제가 되는 행'을 돌려주고, 0행이면 통과입니다.
 #}
 with raw_totals as (

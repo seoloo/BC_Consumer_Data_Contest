@@ -32,7 +32,7 @@ models:
         data_tests:
           - not_null
           - relationships: {to: ref('dim_analysis_area'), field: analysis_area_key}
-      - {name: has_future_stress, description: 장래인구를 붙여 Future Stress를 계산하는 시도(서울 · 부산 · 경기)인지}
+      - {name: has_future_stress, description: "장래인구를 붙여 Future Stress를 계산하는 시도(서울, 부산, 경기)인지"}
 
   - name: dim_analysis_area
     description: 분석 지역 기준 표. 결제 쪽 지역(dim_region)과 진단 쪽 지역(fct_market_diagnosis)을 이어 줌
@@ -64,7 +64,7 @@ models:
       - {name: is_future_customer, description: 미래 고객 연령대(60대이상)인지. 3개 시도 모두 2040년까지 인구가 늘어나는 유일한 연령대}
 
   - name: fct_card_spending_monthly
-    description: 결제 사실 표. 월 × 지역 × 업종 × 연령대 × 성별 이용금액 · 건수 (개인 결제만, Silver의 모든 달)
+    description: 결제 사실 표. 월 × 지역 × 업종 × 연령대 × 성별 이용금액, 건수 (개인 결제만, Silver의 모든 달)
     data_tests:
       - unique_combination: {columns: [base_month, region_key, industry_code, age_group, sex]}
     columns:
@@ -113,8 +113,8 @@ models:
       - {name: avg_monthly_change, description: "{{ doc('col_avg_monthly_change') }}"}
       - {name: change_first_to_last_month, description: "{{ doc('col_change_first_to_last_month') }}"}
       - {name: rising_months, description: "{{ doc('col_rising_months') }}"}
-      - {name: stress_2035, description: "{{ doc('col_stress') }} · 2035년"}
-      - {name: stress_2040, description: "{{ doc('col_stress') }} · 2040년 (4유형 기준)"}
+      - {name: stress_2035, description: "{{ doc('col_stress') }}, 2035년"}
+      - {name: stress_2040, description: "{{ doc('col_stress') }}, 2040년 (4유형 기준)"}
       - name: is_analysis_target
         description: 지역 안 이용금액 상위 25%이면서 6개월이 다 있는 분석 대상인지
         data_tests: [not_null]
@@ -123,7 +123,7 @@ models:
         description: "{{ doc('col_market_type') }}. 분석 대상이 아니면 비어 있음"
         data_tests:
           - relationships: {to: ref('market_types'), field: market_type}
-      - {name: strategy, description: 4유형의 전략 방향 (방어 · 확장 · 재편 · 선점)}
+      - {name: strategy, description: "4유형의 전략 방향 (방어, 확장, 재편, 선점)"}
 
   - name: mart_kpi_monthly
     description: 월 × 시도 KPI 정답지. docs/metrics.md의 결제 지표를 SQL로 계산한 값이며, Tableau 계산 필드가 같은 범위에서 이 숫자와 같아야 함

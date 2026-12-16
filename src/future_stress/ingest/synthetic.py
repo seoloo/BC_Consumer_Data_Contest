@@ -8,13 +8,13 @@
 무엇을 원본과 같게 만들었나요?
     - 파일 이름, 열 이름, 시트 구조, 인코딩 (cp949 / utf-8-sig)
     - 원본에서 실제로 부딪혔던 까다로운 점
-        BC카드: 성별 코드 '3' · 'x'가 섞인 행, 업종명 공백('편 의 점'), 6개월이 다 없는 지역 × 업종
+        BC카드: 성별 코드 '3'과 'x'가 섞인 행, 업종명 공백('편 의 점'), 6개월이 다 없는 지역 × 업종
         주민등록인구: '2026년01월_계_0~9세' 같은 열 이름, 쉼표 숫자, 지역명 뒤 행정코드
-        서울 장래인구: 5세 구간 · 1세 단위 · 합계 행 혼재, 마지막 구간 '90~94세' · '95세 이상'
-        부산 · 경기 장래인구: 병합 셀 때문에 첫 행에만 있는 시군구 · 성별, '0 - 4세' 표기
+        서울 장래인구: 5세 구간, 1세 단위, 합계 행 혼재, 마지막 구간 '90~94세', '95세 이상'
+        부산, 경기 장래인구: 병합 셀 때문에 첫 행에만 있는 시군구, 성별, '0 - 4세' 표기
         부산 생활인구: 행정동 단위, '20대미만' 표기, 2025년이 아닌 행
         경기 유동인구: 시군 × 월별로 쪼개진 파일, '연천시' 오타
-    - 지역명, 업종 코드 · 이름 같은 공개 기준 정보
+    - 지역명, 업종 코드, 이름 같은 공개 기준 정보
 
 무엇이 원본과 다른가요?
     모든 숫자. 원본에서 계산한 값은 하나도 쓰지 않았고, 아래 상수(업종별 연령 구성, 기본 매출 규모,
@@ -50,7 +50,7 @@ BUSAN_DISTRICTS = ["중구", "서구", "동구", "영도구", "부산진구", "�
                    "사하구", "금정구", "강서구", "연제구", "수영구", "사상구", "기장군"]
 
 # 경기도: 시 → 일반구 목록 (일반구가 없는 시군은 빈 목록)
-# BC카드는 일반구 단위로, 장래인구 · 유동인구는 시 단위로 나오는 원본 형식을 그대로 따릅니다.
+# BC카드는 일반구 단위로, 장래인구, 유동인구는 시 단위로 나오는 원본 형식을 그대로 따릅니다.
 GYEONGGI_CITIES = {
     "수원시": ["장안구", "권선구", "팔달구", "영통구"], "성남시": ["수정구", "중원구", "분당구"],
     "의정부시": [], "안양시": ["만안구", "동안구"], "부천시": ["원미구", "소사구", "오정구"], "광명시": [],
@@ -61,7 +61,7 @@ GYEONGGI_CITIES = {
     "포천시": [], "여주시": [], "연천군": [], "가평군": [], "양평군": [],
 }
 
-# 분석 대상(서울 · 부산 · 경기)은 아니지만, '전국 상위 25%' 기준을 계산할 때 들어가는 다른 시도
+# 분석 대상(서울, 부산, 경기)은 아니지만, '전국 상위 25%' 기준을 계산할 때 들어가는 다른 시도
 OTHER_PROVINCES = {
     "강원특별자치도": ["춘천시", "원주시", "강릉시", "속초시"],
     "경상남도": ["창원시 성산구", "김해시", "진주시", "양산시"],
@@ -83,7 +83,7 @@ OTHER_PROVINCES = {
 GYEONGGI_FLOW_CITIES = ["광명시", "김포시", "남양주시", "성남시", "수원시", "시흥시", "안산시", "안양시",
                         "여주시", "연천시", "용인시", "의정부시", "파주시", "포천시", "하남시", "화성시"]
 
-# BC카드 업종 코드 → 원본 표기(공백 포함) · 기본 월 매출 규모(원) · 평균 결제 금액(원) · 연령 구성
+# BC카드 업종 코드 → 원본 표기(공백 포함), 기본 월 매출 규모(원), 평균 결제 금액(원), 연령 구성
 # 연령 구성 순서: AGE_CD 1~6 = 20대이하, 20대, 30대, 40대, 50대, 60대이상
 # 매출 규모와 연령 구성은 원본에서 계산한 값이 아니라 업종 성격을 생각해 직접 정한 값입니다.
 INDUSTRIES = {
@@ -107,7 +107,7 @@ FIVE_YEAR_STARTS = list(range(0, 100, 5))
 BASE_PYRAMID = np.array([3.0, 3.5, 4.0, 4.5, 6.0, 6.5, 6.5, 7.0, 7.5, 8.0,
                          8.5, 8.5, 7.5, 6.0, 4.5, 3.5, 2.5, 1.5, 0.7, 0.3])
 
-# 2026 → 2040년 인구 증감률(%)의 기본 방향. 저출산 · 고령화로 젊을수록 줄고 나이 들수록 느는 모양입니다.
+# 2026 → 2040년 인구 증감률(%)의 기본 방향. 저출산, 고령화로 젊을수록 줄고 나이 들수록 느는 모양입니다.
 def change_rate_2040(start_age):
     if start_age < 20:
         return -30.0
@@ -134,7 +134,7 @@ FIXED_SAVE_TIME = (2026, 1, 1, 0, 0, 0)
 def save_excel(table, path):
     """엑셀로 저장하되, 파일 안에 기록되는 '저장 시각'을 고정합니다.
 
-    xlsx는 압축 파일이라 안쪽 파일마다 저장 시각이 들어가고, docProps/core.xml에도 작성 · 수정 시각이 남습니다.
+    xlsx는 압축 파일이라 안쪽 파일마다 저장 시각이 들어가고, docProps/core.xml에도 작성, 수정 시각이 남습니다.
     그대로 두면 같은 시드로 만들어도 실행할 때마다 바이트가 달라져서 Bronze 영수증의 SHA-256이 바뀝니다.
     시각을 고정하면 같은 시드 → 같은 해시가 되어, Bronze가 '변경 없음'으로 판단할 수 있습니다.
     """
@@ -172,7 +172,7 @@ def make_population_by_year(rng, total_population, years):
 
 
 def split_by_sex(rng, by_year):
-    """구간 × 연도 인구를 남자 · 여자로 나눕니다 (구간마다 남자 비율 46~52%)."""
+    """구간 × 연도 인구를 남자, 여자로 나눕니다 (구간마다 남자 비율 46~52%)."""
     male_ratio = rng.uniform(0.46, 0.52, size=len(by_year))
     male = (by_year.to_numpy() * male_ratio[:, None]).round()
     return male, by_year.to_numpy() - male
@@ -216,7 +216,7 @@ def write_seoul_future_csv(path, rng, populations):
 
 
 def write_kosis_future_xlsx(path, rng, province_name, populations, years):
-    """부산 · 경기 장래인구 엑셀: 병합 셀처럼 블록 첫 행에만 시군구 · 성별이 있는 KOSIS 형식."""
+    """부산, 경기 장래인구 엑셀: 병합 셀처럼 블록 첫 행에만 시군구, 성별이 있는 KOSIS 형식."""
     rows = []
     blocks = {province_name: sum(populations.values())}
     blocks.update(populations)
@@ -264,7 +264,7 @@ def write_resident_population_csvs(folder, rng, regions):
     """월별 주민등록인구 CSV 6개.
 
     Args:
-        regions: [(행정구역 이름, 5세 구간 2026년 인구)] · 시도 합계 행도 포함
+        regions: [(행정구역 이름, 5세 구간 2026년 인구)], 시도 합계 행도 포함
     """
     for month in config.ANALYSIS_MONTHS:
         prefix = f"{str(month)[:4]}년{str(month)[4:]}월_"
@@ -285,7 +285,7 @@ def write_resident_population_csvs(folder, rng, regions):
 
 
 # ===========================================================================
-# 생활인구 · 유동인구
+# 생활인구, 유동인구
 # ===========================================================================
 
 SEOUL_LIVING_RANGES = ["0t9", "10t14", "15t19", "20t24", "25t29", "30t34", "35t39", "40t44", "45t49",
@@ -304,7 +304,7 @@ def write_seoul_living_csv(path, rng, populations):
         for day in days:
             for hour in range(24):
                 tilt = DAYTIME_TILT if 9 <= hour <= 18 else np.ones_like(DAYTIME_TILT)
-                level = rng.uniform(0.85, 1.25)                         # 구마다 · 시간마다 유입 규모가 다름
+                level = rng.uniform(0.85, 1.25)                         # 구마다, 시간마다 유입 규모가 다름
                 male = base * tilt * level * rng.uniform(0.46, 0.52) * rng.uniform(0.95, 1.05, len(base))
                 female = base * tilt * level * rng.uniform(0.48, 0.54) * rng.uniform(0.95, 1.05, len(base))
                 row = {"stdr_de_id": int(day), "tmzon_pd_se": hour, "adstrd_code_se": code_by_name[district],
@@ -392,7 +392,7 @@ def write_card_csv(path, rng, months=None):
         2. 연령 구성은 업종의 기본 구성을 중심으로 지역마다 조금씩 다르게 뽑습니다 (디리클레 분포).
         3. 월별로 추세(평균 -0.3%, 표준편차 1.5%)와 잡음을 곱해 성장하는 곳과 아닌 곳이 섞이게 합니다.
         4. 지역 × 업종의 3%는 한 달을 통째로 빼서 '6개월이 다 없는' 사례를 만듭니다.
-        5. 개인이 아닌 결제(성별 3, 성별 · 연령 x)를 전체 금액의 약 12%로 섞습니다 (Silver에서 빠져야 하는 행).
+        5. 개인이 아닌 결제(성별 3, 또는 성별과 연령이 x)를 전체 금액의 약 12%로 섞습니다 (Silver에서 빠져야 하는 행).
         6. 원본처럼 결제 10건 이하인 칸은 빼고 씁니다 (원본 제공처가 작은 칸을 빼고 제공함, config.MIN_CARD_PAYMENT_COUNT).
 
     months: 만들 달 (기본 2026.01 ~ 06). 다음 달 원본을 시험할 때는 그 달 하나만 넘깁니다 (write_synthetic_next_month).
@@ -418,7 +418,7 @@ def write_card_csv(path, rng, months=None):
                     # 법인 등 개인이 아닌 결제 (성별 코드 3, 연령은 있음)
                     rows.append(card_row(rng, month, province, district, "3", str(age_code), code, name,
                                          month_total * share * 0.10, ticket))
-                # 성별 · 연령을 알 수 없는 결제
+                # 성별, 연령을 알 수 없는 결제
                 rows.append(card_row(rng, month, province, district, "x", "x", code, name, month_total * 0.04, ticket))
     table = pd.DataFrame(rows, columns=["STRD_YYMM", "SIDO_NM", "CCG_NM", "GENDER_CD", "AGE_CD",
                                         "TP_BUZ_NO", "TP_BUZ_NM", "amt", "cnt"])
@@ -438,7 +438,7 @@ def card_row(rng, month, province, district, gender, age, code, name, amount, ti
 # ===========================================================================
 
 def write_synthetic_raw_files(raw_dir, seed=42):
-    """data/raw와 같은 이름 · 형식의 합성 원본 8종을 만듭니다.
+    """data/raw와 같은 이름, 형식의 합성 원본 8종을 만듭니다.
 
     Returns:
         만든 폴더 경로
@@ -474,7 +474,7 @@ def write_synthetic_raw_files(raw_dir, seed=42):
     resident_regions += [("세종특별자치시 ", seoul["중구"][base_year] * 2)]   # 하위 시군구가 없는 세종시 형식
     write_resident_population_csvs(raw_dir, rng, resident_regions)
 
-    # 3) 생활인구 · 유동인구
+    # 3) 생활인구, 유동인구
     write_seoul_living_csv(raw_dir / "seoul_living_population_2025.csv", rng, seoul)
     write_busan_living_xlsx(raw_dir / "busan_living_population_age.xlsx", rng)
     write_gyeonggi_flow_folder(raw_dir / "gyeonggi_flow_202601_202603", rng)

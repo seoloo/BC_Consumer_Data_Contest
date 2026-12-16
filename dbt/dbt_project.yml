@@ -1,4 +1,4 @@
-# dbt 프로젝트 설정 · Phase 3 (기록: docs/notes/16_dbt.md)
+# dbt 프로젝트 설정, Phase 3 (기록: docs/notes/16_dbt.md)
 #
 # 실행 (저장소 루트에서, docker compose up -d 뒤)
 #   docker compose run --rm dbt build          # seed → 모델 → 테스트를 순서대로
@@ -6,10 +6,10 @@
 #
 # 층과 스키마
 #   raw     파이썬(warehouse.py)이 원본을 표기 그대로 넣은 곳. dbt는 읽기만 합니다 (models/sources.yml)
-#   ref     코드 · 이름 기준표 (seeds/*.csv)
-#   silver  거르기 · 코드 → 이름 · 표준화 (models/silver/)
-#   gold    연령별 소비구조 · 프로필 · Future Stress · 4유형 (models/gold/)
-#   mart    Tableau가 읽는 별 모양 구조 · 사실 표 + 기준 표 + KPI 정답지 (models/mart/, 지표 정의 docs/metrics.md)
+#   ref     코드, 이름 기준표 (seeds/*.csv)
+#   silver  거르기, 코드 → 이름, 표준화 (models/silver/)
+#   gold    연령별 소비구조, 프로필, Future Stress, 4유형 (models/gold/)
+#   mart    Tableau가 읽는 별 모양 구조, 사실 표 + 기준 표 + KPI 정답지 (models/mart/, 지표 정의 docs/metrics.md)
 
 name: future_stress
 version: "0.1.0"
@@ -29,7 +29,7 @@ vars:
   # 기준연도와 비교연도 (src/future_stress/config.py와 같은 값)
   base_year: 2026
   target_years: [2030, 2035, 2040]
-  # Future Stress를 계산하는 연도, 분석 기간, 판정 기준 (config.py의 STRESS_YEARS · ANALYSIS_LENGTH · MIN_RISING_MONTHS · SIZE_TOP_PERCENT)
+  # Future Stress를 계산하는 연도, 분석 기간, 판정 기준 (config.py의 STRESS_YEARS, ANALYSIS_LENGTH, MIN_RISING_MONTHS, SIZE_TOP_PERCENT)
   stress_years: [2035, 2040]
   # 분석 기간 = raw 결제의 마지막 달에서 거꾸로 이 개월 수 (macros/analysis_window.sql). 손으로 정하려면 --vars로 analysis_months를 넘김
   analysis_length: 6
@@ -43,7 +43,7 @@ seeds:
     +schema: ref
     +persist_docs: {relation: true, columns: true}
 
-# persist_docs: schema.yml의 표 · 열 설명을 PostgreSQL에도 COMMENT로 저장 → DB만 봐도 뜻을 알 수 있고,
+# persist_docs: schema.yml의 표, 열 설명을 PostgreSQL에도 COMMENT로 저장 → DB만 봐도 뜻을 알 수 있고,
 # python -m future_stress.storage.warehouse_docs 가 이 설명으로 데이터 사전을 만듭니다.
 
 models:

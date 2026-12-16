@@ -2,17 +2,17 @@
 
 ## 한 줄 요약
 
-PostgreSQL `gold` 스키마(dbt 결과)만 **읽기 전용**으로 읽어, 지역 · 업종별 Future Stress와 4유형을 고르고 눌러 볼 수 있는 화면을 만들었습니다. 화면은 계산하지 않고 보여 주기만 합니다. 그래서 대신 화면에 뜬 숫자가 gold 표와 같은지를 화면 안에서 한 번 더 맞춰 봅니다.
+PostgreSQL `gold` 스키마(dbt 결과)만 **읽기 전용**으로 읽어, 지역, 업종별 Future Stress와 4유형을 고르고 눌러 볼 수 있는 화면을 만들었습니다. 화면은 계산하지 않고 보여 주기만 합니다. 그래서 대신 화면에 뜬 숫자가 gold 표와 같은지를 화면 안에서 한 번 더 맞춰 봅니다.
 
 ## 결정 기록
 
 | 날짜 | 결정 | 이유 |
 |---|---|---|
 | 2026-10-21 | Streamlit으로 | 파이썬만으로 화면을 만들 수 있고 이 프로젝트의 중심은 파이프라인이라 화면은 가볍게 (흐름도 00의 선택 그대로) |
-| 2026-10-21 | gold 스키마만 읽음 | 계산은 파이프라인 · dbt가 하고 화면은 보여 주기만. raw · silver를 읽지 않으니 개인 단위 결제가 화면에 나올 일이 없음 |
+| 2026-10-21 | gold 스키마만 읽음 | 계산은 파이프라인, dbt가 하고 화면은 보여 주기만. raw, silver를 읽지 않으니 개인 단위 결제가 화면에 나올 일이 없음 |
 | 2026-10-21 | 읽기 전용 연결 (`connection.read_only = True`) | 화면 코드에 실수가 있어도 표를 바꿀 수 없게. 읽을 수 있는 표 이름도 4개로 정해 둠 |
 | 2026-10-21 | 읽고 고르는 일은 `dashboard_data.py`, 그리기는 `dashboard/app.py` | Airflow(`orchestration.py`)와 같은 이유: Streamlit 없이 테스트할 수 있게 |
-| 2026-10-21 | 원본 / 합성을 화면에서 고름 | README 캡처 · 시연은 원본 숫자를 보여 줄 수 없음. 캡처 스크립트는 항상 합성으로 찍음 |
+| 2026-10-21 | 원본 / 합성을 화면에서 고름 | README 캡처, 시연은 원본 숫자를 보여 줄 수 없음. 캡처 스크립트는 항상 합성으로 찍음 |
 | 2026-10-21 | 4유형을 색 4개가 아니라 '미래(색) × 현재(모양)'로 | 점그림에서 색 4개는 색약이면 구분이 어려움. 4유형은 원래 두 기준의 조합이라 나눠 그리는 게 뜻에도 맞음 |
 | 2026-10-21 | 이 PC 안에서만 열기 (127.0.0.1:38501) | `.streamlit/config.toml`. 원본 결과가 들어 있는 화면이라 같은 네트워크의 다른 기기에서 열리지 않게 |
 
@@ -26,16 +26,16 @@ PostgreSQL `gold` 스키마(dbt 결과)만 **읽기 전용**으로 읽어, 지�
 
 ```text
 PostgreSQL gold (dbt) ──읽기 전용──▶ dashboard_data.py ──▶ dashboard/app.py (Streamlit)
-  gold_future_stress                 GoldReader.read()          개요 · 지역 · 업종 순위
-  gold_age_stress                    stress_ranking()           4유형 지도 · 한 건 자세히
-  gold_market_type                   type_counts() · counts_match()
-  gold_market_type_counts            age_breakdown() · contributions_add_up()
+  gold_future_stress                 GoldReader.read()          개요, 지역, 업종 순위
+  gold_age_stress                    stress_ranking()           4유형 지도, 한 건 자세히
+  gold_market_type                   type_counts(), counts_match()
+  gold_market_type_counts            age_breakdown(), contributions_add_up()
 ```
 
 | 탭 | 보여 주는 것 | 읽는 표 |
 |---|---|---|
 | 개요 | 분석 대상 수, 2040년 취약 건수, 착시성장형 수, 4유형 × 지역 건수, raw 적재 기록 | `gold_market_type`, `gold_market_type_counts`, `raw._load_log` |
-| 지역 · 업종 순위 | 지역 · 업종 · 순서 · 건수를 골라 Stress 막대 (빨강 취약 · 파랑 안정) | `gold_future_stress` |
+| 지역, 업종 순위 | 지역, 업종, 순서, 건수를 골라 Stress 막대 (빨강 취약, 파랑 안정) | `gold_future_stress` |
 | 4유형 지도 | 가로 = 첫 달 대비 마지막 달 증감률(지금), 세로 = Stress 2040(미래), 색 = 취약 / 안정, 모양 = 성장 / 비성장 | `gold_market_type` |
 | 한 건 자세히 | 연령대별 ① 이용금액 비중 ② 인구 증감률 ③ 기여도 = ① ÷ 100 × ② | `gold_age_stress`, `gold_future_stress` |
 
@@ -59,7 +59,7 @@ PostgreSQL gold (dbt) ──읽기 전용──▶ dashboard_data.py ──▶ d
 | 원본 gold로 띄우기 | 4개 탭 모두 그려짐. 지역별 상위 25% 176건, 4유형 건수가 `gold_market_type_counts`와 같음 |
 | 한 건 자세히 | 연령대 기여도 합 = Future Stress (✓ 표시) |
 | 합성으로 바꾸기 | `synthetic_gold`를 읽고, 합성이라는 안내가 뜸 |
-| 테스트 9개 | 고르는 함수 5개(가짜 gold 표), 화면 전체 3개(Streamlit `AppTest`: 탭 · 숫자 · 합성 전환 · DB 꺼짐 안내), 실제 DB 1개 |
+| 테스트 9개 | 고르는 함수 5개(가짜 gold 표), 화면 전체 3개(Streamlit `AppTest`: 탭, 숫자, 합성 전환, DB 꺼짐 안내), 실제 DB 1개 |
 | 실제 DB 테스트 | 합성 gold 792건 모두 기여도 합 = Stress, 건수 일치, **쓰기를 시도하면 `ReadOnlySqlTransaction`으로 막힘** |
 
 **부딪힌 것**
@@ -71,10 +71,10 @@ PostgreSQL gold (dbt) ──읽기 전용──▶ dashboard_data.py ──▶ d
 
 | 방법 | 고르지 않은 이유 |
 |---|---|
-| Superset · Metabase (BI 도구) | 컨테이너 · 설정 · 계정 관리가 무겁습니다. '한 건 자세히'처럼 정해진 흐름을 보여 주기엔 코드로 짜는 쪽이 간단합니다 |
-| Tableau · Power BI | 유료이고, 다른 사람이 저장소만으로 똑같이 띄울 수 없습니다 |
-| Dash · FastAPI + 프런트엔드 | 더 자유롭지만 코드가 몇 배로 늘어납니다. 이번 목표는 파이프라인 결과를 보여 주는 것까지입니다 |
-| 화면에서 직접 계산 | 같은 계산이 파이프라인 · dbt · 화면 세 군데에 생깁니다. 화면은 gold만 읽고 맞춰 보기만 합니다 |
+| Superset, Metabase (BI 도구) | 컨테이너, 설정, 계정 관리가 무겁습니다. '한 건 자세히'처럼 정해진 흐름을 보여 주기엔 코드로 짜는 쪽이 간단합니다 |
+| Tableau, Power BI | 유료이고, 다른 사람이 저장소만으로 똑같이 띄울 수 없습니다 |
+| Dash, FastAPI + 프런트엔드 | 더 자유롭지만 코드가 몇 배로 늘어납니다. 이번 목표는 파이프라인 결과를 보여 주는 것까지입니다 |
+| 화면에서 직접 계산 | 같은 계산이 파이프라인, dbt, 화면 세 군데에 생깁니다. 화면은 gold만 읽고 맞춰 보기만 합니다 |
 | 대시보드 전용 DB 계정 | 가장 안전하지만, dbt가 표를 다시 만들 때마다 권한을 다시 줘야 해서 dbt `grants` 설정이 함께 필요합니다. 이번에는 읽기 전용 트랜잭션으로 막고, 전용 계정은 [13](13_planned.md)에 남깁니다 |
 
 ## 스스로 점검할 질문
@@ -86,7 +86,7 @@ PostgreSQL gold (dbt) ──읽기 전용──▶ dashboard_data.py ──▶ d
 
 <details><summary>Q2. 읽기 전용 연결은 무엇을 막아 주나?</summary>
 
-연결을 `BEGIN READ ONLY`로 열어서, 화면 코드에 실수가 있어도 INSERT · UPDATE · CREATE가 DB에서 거절됩니다(테스트로 확인). 다만 같은 계정이라 마음먹고 바꾸면 풀 수 있습니다. 완전히 막으려면 SELECT 권한만 있는 전용 계정이 필요합니다.
+연결을 `BEGIN READ ONLY`로 열어서, 화면 코드에 실수가 있어도 INSERT, UPDATE, CREATE가 DB에서 거절됩니다(테스트로 확인). 다만 같은 계정이라 마음먹고 바꾸면 풀 수 있습니다. 완전히 막으려면 SELECT 권한만 있는 전용 계정이 필요합니다.
 </details>
 
 <details><summary>Q3. 4유형을 색 네 개로 칠하지 않은 이유는?</summary>
