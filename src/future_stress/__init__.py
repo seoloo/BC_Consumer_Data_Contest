@@ -16,10 +16,10 @@ analysis/  분석 규칙 (표를 받아 표를 돌려줌, 어디에 저장하는
     population      장래인구, 주민등록인구, 생활/유동인구 읽기
     stress          STEP 4    Future Stress 계산
     diagnosis       STEP 2~5  분석 대상 선정, 현재 성장 판정, 4유형 분류
-    validation      검증, 성장군과 비성장군 비교, 통계 검정, 규모 기준 민감도
-    robustness      검증, 생활/유동인구로 보정해도 결과가 유지되는지 확인
-    strategy        전략, 방어형 고객 찾기, 고객 구성 재조정 최적화
-    naver_datalab   전략, NAVER 검색/쇼핑 관심도 수집과 메뉴 유형 분류
+    validation      검증: 성장군과 비성장군 비교, 통계 검정, 규모 기준 민감도
+    robustness      검증: 생활/유동인구로 보정해도 결과가 유지되는지 확인
+    strategy        전략: 방어형 고객 찾기, 고객 구성 재조정 최적화
+    naver_datalab   전략: NAVER 검색/쇼핑 관심도 수집과 메뉴 유형 분류
 
 ingest/  원본을 받거나 만듦
     kosis           KOSIS 장래인구 수집기 (재시도, 받은 응답 보관, 파일과 비교)
