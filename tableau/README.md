@@ -71,6 +71,31 @@ mart_kpi_monthly        따로 둔 정답지. 화면 숫자를 맞춰 볼 때만
 | 3. 미래 소비기반 | 지금 고객이 2040년에도 있나 | 4유형 건수, Stress × 성장률 산점도, 착시성장 비율 |
 | 4. 상권 상세 | 이 상권은 왜 이 유형인가 | 선택한 상권의 연령대 구성, Stress, 전략 방향 |
 
+### '2. 왜 움직였나' 폭포 차트
+
+전월 대비 변화를 원인별로 나눈 CSV를 만듭니다. CSV 내보내기(1번)를 먼저 한 뒤 저장소 루트에서 실행합니다. DB를 띄우지 않았으면 끝에 `--source csv`를 붙입니다. ([설계 기록 24](../docs/notes/24_change_decomposition.md))
+
+```powershell
+.venv\Scripts\python -m future_stress.analysis.change_decomposition --dataset 합성
+```
+
+| 파일 (`tableau/data/synthetic/`) | 내용 | 쓰는 곳 |
+|---|---|---|
+| `change_waterfall.csv` | 월 × 시도마다 다섯 줄: 지난달, 건수 효과, 연령대 안, 연령 구성, 이번 달 | 폭포 차트 |
+| `change_volume_price.csv` | 건수 효과, 건당 금액 효과, 하루 평균 전월 대비(`daily_change_pct`) (`level`: 시도, 시군구, 업종) | 시군구, 업종으로 내려가기 |
+| `change_age_mix.csv` | 연령대 안 효과, 구성 효과 (`level` 같음) | 건당 이용금액 설명 |
+| `change_contribution.csv` | `dimension`(시군구, 업종, 연령대)별 `member`의 변화와 기여율 | 어디에서 늘고 줄었나 |
+| `change_contribution_summary.csv` | 늘린 곳 합계, 줄인 곳 합계, 곳 수 | 위 차트의 제목 숫자 |
+
+폭포 차트 만들기 (`change_waterfall.csv`를 새 데이터 원본으로 연결):
+
+1. 필터에 `base_month`, `province`를 두고 **하나씩만** 고릅니다.
+2. 열에 `step_label` (정렬: `step_order`의 최솟값 오름차순), 행에 `SUM([bar_start])`.
+3. 마크를 **Gantt 막대**로 바꾸고 크기에 `SUM([value])`, 색에 `SUM([value]) > 0`을 둡니다. 레이블은 `SUM([value])`.
+4. 지난달, 이번 달 막대는 효과보다 수십 배 커서 효과가 작게 보입니다. 원인만 볼 때는 `step_order` 2 ~ 4로 거릅니다.
+
+`change_volume_price`, `change_age_mix`를 쓸 때는 `level`을 하나만 고릅니다. 섞으면 두 번 더해집니다. 합성 데이터의 분해 결과는 화면 확인용이며 해석하지 않습니다.
+
 ## 5. 맞춰 보기
 
 화면을 고친 뒤에는 한 번씩 확인합니다.
