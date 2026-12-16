@@ -6,10 +6,10 @@
 
 ## 2026-12-16 — Claude Code 작업 방식 정리
 
-- `CLAUDE.md` 추가: 모델 역할(작업 Sonnet · 조언 Opus · 자료 찾기 Haiku), 작업 하나가 끝나면 새 세션, 글쓰기 · git · 데이터 규칙.
+- `CLAUDE.md` 추가: 모델 역할(작업 Sonnet, 조언 Opus, 자료 찾기 Haiku), 작업 하나가 끝나면 새 세션, 글쓰기, git, 데이터 규칙.
 - `.claude/settings.json`: 세션 모델 Sonnet, 조언 모델(advisor) Opus.
-- mod `.claude/skills/model-roles`: 하위 에이전트가 뜰 때 Explore · web-fetch · claude-code-guide는 Haiku, Plan은 Opus로 바꿈. 규칙을 적어 두는 것만으로는 빠뜨릴 수 있어서 훅으로 강제.
-- **확인:** `claude plugin validate` 통과 (라이선스 · 아이콘 경고는 공개 마켓 제출 때만 해당), `claude plugin test` 5개 통과 (Explore · web-fetch → haiku, Plan → opus, general-purpose · fork는 그대로).
+- mod `.claude/skills/model-roles`: 하위 에이전트가 뜰 때 Explore, web-fetch, claude-code-guide는 Haiku, Plan은 Opus로 바꿈. 규칙을 적어 두는 것만으로는 빠뜨릴 수 있어서 훅으로 강제.
+- **확인:** `claude plugin validate` 통과 (라이선스, 아이콘 경고는 공개 마켓 제출 때만 해당), `claude plugin test` 5개 통과 (Explore, web-fetch → haiku, Plan → opus, general-purpose, fork는 그대로).
 
 ## 2026-12-15 — BI 화면 도구를 Tableau로 (Phase 5-2)
 

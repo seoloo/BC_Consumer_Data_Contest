@@ -6,10 +6,10 @@
  *   agent.spawn 훅에서 에이전트 종류를 보고 모델을 정하면, 누가 띄우든 같은 규칙이 지켜집니다.
  *
  * 무엇을 바꾸나요?
- *   자료 찾기 · 확인 (Explore, web-fetch, claude-code-guide) → haiku  읽기만 하니 싸고 빠른 모델
- *   계획 · 방향 (Plan)                                     → opus   설계 판단이 필요한 곳
+ *   자료 찾기, 확인 (Explore, web-fetch, claude-code-guide) → haiku  읽기만 하니 싸고 빠른 모델
+ *   계획, 방향 (Plan)                                     → opus   설계 판단이 필요한 곳
  *   나머지 (general-purpose 등)                              → 그대로  세션 모델(Sonnet)을 따름
- *   이어서 실행(resume) · fork는 건드리지 않습니다 (fork는 늘 부모 모델을 씀).
+ *   이어서 실행(resume), fork는 건드리지 않습니다 (fork는 늘 부모 모델을 씀).
  */
 import type { Register } from 'claude-code'
 
