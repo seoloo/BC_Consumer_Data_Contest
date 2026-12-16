@@ -6,7 +6,7 @@
 
 ## 2026-12-15 — BI 화면 도구를 Tableau로 (Phase 5-2)
 
-- 화면 도구를 Power BI에서 Tableau로 바꿈. 금융권 DA 공고에 자주 나오고, Tableau Public 링크로 누구나 볼 수 있어서. Power BI는 의미 모델 · 빈 페이지까지만 만든 상태였음.
+- 화면 도구를 Power BI에서 Tableau로 바꿈. Tableau Public 링크로 누구나 볼 수 있어서. Power BI는 의미 모델 · 빈 페이지까지만 만든 상태였음.
 - Tableau Public은 데이터베이스에 붙지 못해 mart 8개 표를 읽기 계정(`bi_reader`)으로 CSV로 내보냄(`python -m future_stress.ops.tableau_export`). 공개용은 합성만.
 - 내보내기 전에 계산 필드와 같은 식(합계끼리 나누기, `LOOKUP`으로 지난달)을 파이썬으로 계산해 정답지와 비교, 다르면 파일을 쓰지 않음. 계산 필드 · 관계 · 화면 구성은 [tableau/README.md](../../tableau/README.md).
 - **확인:** 합성 · 원본 모두 Tableau 식 KPI = 정답지(102줄), 원본 결제 사실 표 159,235행. 테스트 6개 추가(통합 1개). Tableau 화면 숫자 확인은 통합 문서를 만든 뒤.

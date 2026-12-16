@@ -8,7 +8,7 @@ BI 화면 도구를 Power BI에서 Tableau로 바꿨습니다. 무료 Tableau Pu
 
 | 날짜 | 결정 | 이유 |
 |---|---|---|
-| 2026-12-15 | Power BI 대신 Tableau | 금융권 DA 공고에 Tableau가 자주 나오고, Tableau Public 링크 하나로 누구나 화면을 볼 수 있어 포트폴리오로 보여 주기 좋음. Power BI는 의미 모델 · 빈 페이지 하나까지만 만든 상태라 바꾸는 비용이 작았음 |
+| 2026-12-15 | Power BI 대신 Tableau | Tableau Public 링크 하나로 누구나 화면을 볼 수 있음. Power BI는 의미 모델 · 빈 페이지 하나까지만 만든 상태라 바꾸는 비용이 작았음 |
 | 2026-12-15 | 연결 대신 CSV 내보내기 | Tableau Public은 파일(텍스트 · 엑셀 등)만 읽음. 표 구조 · 열 이름은 mart 그대로라, 유료 Desktop으로 PostgreSQL에 붙여도 계산 필드는 그대로 씀 |
 | 2026-12-15 | 내보내기는 읽기 계정(`bi_reader`)으로 | 내보내기는 mart만 읽으면 됨. Power BI용으로 만들던 계정을 그대로 씀 (mart SELECT만) |
 | 2026-12-15 | 공개용은 합성만 | Tableau Public에 올린 통합 문서는 데이터까지 내려받을 수 있음. 원본 카드 결제 집계는 공개할 수 없음 (README 캡처와 같은 규칙) |
