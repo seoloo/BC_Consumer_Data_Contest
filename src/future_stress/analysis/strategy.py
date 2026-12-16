@@ -58,7 +58,7 @@ def classify_candidate_type(candidates, base_year=2035):
 
 
 def build_defense_strategy(analysis_targets, age_stress, base_year=2035, long_term_year=2040):
-    """착시성장 사례별 방어형 · 확장형 고객과 장기(2040) 효과를 계산합니다.
+    """착시성장 사례별 방어형, 확장형 고객과 장기(2040) 효과를 계산합니다.
 
     Args:
         analysis_targets: 한 지역의 분석 대상 (Stress 포함).
@@ -216,7 +216,7 @@ def build_representative_case_table(representative_cases, defense_strategy, year
 # ===========================================================================
 
 def build_age_benchmark_range(age_pool):
-    """광역지역 × 업종 × 연령대별 이용금액비중의 25 · 75분위수를 구합니다.
+    """광역지역 × 업종 × 연령대별 이용금액비중의 25, 75분위수를 구합니다.
 
     재조정할 때 비중을 이 범위 안에서만 움직이게 해서,
     '현실에서 관측된 적 없는 고객 구성'을 추천하지 않도록 합니다.
@@ -280,7 +280,7 @@ def optimize_mix_for_max_mitigation(current_share, population_change, lower, upp
 
 
 def optimize_mix_for_min_change(current_share, population_change, lower, upper, target_mitigation_pct=None):
-    """[비선형 최적화 · SLSQP] 목표 위험완화를 달성하는 '가장 작은 변화'를 찾습니다.
+    """[비선형 최적화, SLSQP] 목표 위험완화를 달성하는 '가장 작은 변화'를 찾습니다.
 
     선형계획은 효과가 가장 큰 한 연령대에 몰아주는 답을 내기 쉽습니다.
     현실의 고객 구성은 한 번에 한 연령대로 쏠리기 어려우므로,

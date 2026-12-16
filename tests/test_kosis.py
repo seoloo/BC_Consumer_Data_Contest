@@ -1,7 +1,7 @@
 """KOSIS 수집기 테스트.
 
 실제 KOSIS 서버에는 요청하지 않습니다. 인증키 없이도 돌아가야 하고, 서버 상태에 따라 결과가 바뀌면 안 되기 때문입니다.
-대신 KOSIS 응답 모양을 흉내 낸 가짜 세션(FakeSession)으로 재시도 · 저장 · 비교 동작을 확인합니다.
+대신 KOSIS 응답 모양을 흉내 낸 가짜 세션(FakeSession)으로 재시도, 저장, 비교 동작을 확인합니다.
 """
 
 import json
@@ -48,7 +48,7 @@ class FakeSession:
 
 
 def api_row(region, sex, age, year, value):
-    """KOSIS 응답 한 행. 일부러 분류 순서를 연령 · 지역 · 성별로 섞어, 순서를 가정하지 않는지 확인합니다."""
+    """KOSIS 응답 한 행. 일부러 분류 순서를 연령, 지역, 성별로 섞어, 순서를 가정하지 않는지 확인합니다."""
     return {"ORG_ID": "101", "TBL_ID": GYEONGGI.tbl_id, "ITM_NM": "추계인구", "UNIT_NM": "명", "PRD_SE": "Y",
             "C1": age, "C1_NM": age, "C2": region, "C2_NM": region, "C3": sex, "C3_NM": sex,
             "PRD_DE": str(year), "DT": str(value)}
@@ -87,7 +87,7 @@ def test_request_asks_one_year_of_the_table():
 
 
 def test_temporary_errors_are_retried():
-    """연결 끊김 · 서버 오류 다음에 성공하면 결과를 돌려줘야 합니다."""
+    """연결 끊김, 서버 오류 다음에 성공하면 결과를 돌려줘야 합니다."""
     client = make_client([requests.ConnectionError(), FakeResponse({}, status_code=503),
                           FakeResponse([api_row("수원시", "계", "0 - 4세", 2040, 10)])])
     assert len(client.fetch_year(GYEONGGI, 2040)) == 1

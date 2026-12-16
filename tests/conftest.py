@@ -35,8 +35,8 @@ def make_raw_card_rows(region, industry, monthly_amounts_by_age):
 def raw_card_spending():
     """구 2개 × 업종 1개.
 
-    성동구 · 서양음식: 30대(AGE_CD 3) 중심, 매달 꾸준히 증가 → 성장
-    도봉구 · 서양음식: 50대(AGE_CD 5) 중심, 4월 결제 없음 → 6개월 미완전
+    성동구, 서양음식: 30대(AGE_CD 3) 중심, 매달 꾸준히 증가 → 성장
+    도봉구, 서양음식: 50대(AGE_CD 5) 중심, 4월 결제 없음 → 6개월 미완전
     """
     western_food = ("W01", "서양 음식")   # 업종명 안의 공백이 정제되는지 확인용
     rows = make_raw_card_rows("성동구", western_food, {

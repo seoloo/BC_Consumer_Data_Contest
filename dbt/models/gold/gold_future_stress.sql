@@ -1,5 +1,5 @@
 {#
-  [Gold · STEP 4] 지역 × 업종 Future Stress = 연령대별 기여도의 합 · build_region_result()
+  [Gold STEP 4] 지역 × 업종 Future Stress = 연령대별 기여도의 합, build_region_result()
   Future Stress(연도) = Σ (연령대별 이용금액 비중 × 그 연령대의 인구증감률). 음수면 현재 고객 구성이 인구 감소에 노출.
 #}
 with profile as (

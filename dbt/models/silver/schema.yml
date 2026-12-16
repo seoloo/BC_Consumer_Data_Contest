@@ -35,7 +35,7 @@ models:
   - name: silver_future_population
     description: 시도 × 시군구 × 연령대 장래인구와 2026년 대비 증감률 (파이썬 Silver future_population과 같은 내용)
     data_tests:
-      # 한 시도 · 시군구 · 연령대에 한 줄만 있어야 Gold에서 결제와 붙일 때 두 번 세지 않습니다.
+      # 한 시도, 시군구, 연령대에 한 줄만 있어야 Gold에서 결제와 붙일 때 두 번 세지 않습니다.
       - unique_combination:
           columns: [province, district, age_group]
     columns:
@@ -49,17 +49,17 @@ models:
           - not_null
           - relationships: {to: ref('age_groups'), field: age_group}
       - name: population_2026
-        description: "{{ doc('col_population') }} · 2026년 (기준연도)"
+        description: "{{ doc('col_population') }}, 2026년 (기준연도)"
         data_tests: [not_null]
       - name: population_2030
-        description: "{{ doc('col_population') }} · 2030년"
+        description: "{{ doc('col_population') }}, 2030년"
       - name: population_2035
-        description: "{{ doc('col_population') }} · 2035년"
+        description: "{{ doc('col_population') }}, 2035년"
       - name: population_2040
-        description: "{{ doc('col_population') }} · 2040년"
+        description: "{{ doc('col_population') }}, 2040년"
       - name: change_rate_2030
-        description: "{{ doc('col_change_rate') }} · 2030년"
+        description: "{{ doc('col_change_rate') }}, 2030년"
       - name: change_rate_2035
-        description: "{{ doc('col_change_rate') }} · 2035년"
+        description: "{{ doc('col_change_rate') }}, 2035년"
       - name: change_rate_2040
-        description: "{{ doc('col_change_rate') }} · 2040년"
+        description: "{{ doc('col_change_rate') }}, 2040년"

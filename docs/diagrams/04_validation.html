@@ -48,7 +48,7 @@
 
 <!-- 1 -->
 <div data-part="1" class="section">
-  <div class="section-label"><span class="num">1</span><span class="title">성장하는 곳 vs 아닌 곳</span><span class="desc">지역별 상위 25% 176건 · 지역마다 따로 비교 (제출 발표자료 기준)</span></div>
+  <div class="section-label"><span class="num">1</span><span class="title">성장하는 곳 vs 아닌 곳</span><span class="desc">지역별 상위 25% 176건, 지역마다 따로 비교 (제출 발표자료 기준)</span></div>
   <div class="grid" style="grid-template-columns: 1.1fr 1fr;">
     <div class="card pad stack" style="gap:16px">
       <h3>같은 성장도 지역에 따라 미래가 달랐습니다</h3>
@@ -75,12 +75,12 @@
       <h3>통계 검정</h3>
       <div class="test-card">
         <div class="t-head"><h4>Mann-Whitney U 검정 (2040)</h4><span class="p">0.0014<small> 서울</small></span></div>
-        <p><b style="color:var(--ink)">확인한 것</b> · 성장 쪽 Stress 값이 비성장 쪽보다 전체적으로 더 낮은지(더 위험한지). 부산 0.1186, 경기 0.3146</p>
-        <p><b style="color:var(--ink)">이 검정을 쓴 이유</b> · Stress가 정규분포를 따른다고 보기 어려워서, 평균 대신 순위로 비교했습니다. '성장 쪽이 더 낮다'만 보는 단측 검정입니다.</p>
+        <p><b style="color:var(--ink)">확인한 것</b>: 성장 쪽 Stress 값이 비성장 쪽보다 전체적으로 더 낮은지(더 위험한지). 부산 0.1186, 경기 0.3146</p>
+        <p><b style="color:var(--ink)">이 검정을 쓴 이유</b>: Stress가 정규분포를 따른다고 보기 어려워서, 평균 대신 순위로 비교했습니다. '성장 쪽이 더 낮다'만 보는 단측 검정입니다.</p>
       </div>
       <div class="test-card">
         <div class="t-head"><h4>2035년으로 바꿔도</h4><span class="p">0.0024<small> 서울</small></span></div>
-        <p><b style="color:var(--ink)">확인한 것</b> · 비교 연도를 2035년으로 당겨도 서울은 같은 방향으로 유의한지</p>
+        <p><b style="color:var(--ink)">확인한 것</b>: 비교 연도를 2035년으로 당겨도 서울은 같은 방향으로 유의한지</p>
       </div>
       <div class="callout info"><span class="ico">i</span><span>서울만 0.05보다 작았습니다. 부산은 같은 방향이지만 성장 쪽이 4건뿐이고, 경기는 두 쪽 모두 안정이라 '성장 = 위험'으로 일반화하지 않았습니다.</span></div>
     </div>
@@ -89,7 +89,7 @@
 
 <!-- 2 -->
 <div data-part="1" class="section">
-  <div class="section-label"><span class="num">2</span><span class="title">기준을 바꿔도 같을까 · 중간 분석</span><span class="desc">노트북 중간 분석(서울, 전국 공통 상위 25%)에서 '상위 25%'를 20%, 30%로 바꿔서 다시 계산 · 제출본에는 싣지 않음</span></div>
+  <div class="section-label"><span class="num">2</span><span class="title">기준을 바꿔도 같을까, 중간 분석</span><span class="desc">노트북 중간 분석(서울, 전국 공통 상위 25%)에서 '상위 25%'를 20%, 30%로 바꿔서 다시 계산, 제출본에는 싣지 않음</span></div>
   <div class="grid" style="grid-template-columns: 1.4fr 1fr;">
     <div class="card pad">
       <table>
@@ -102,7 +102,7 @@
     <div class="card pad stack" style="gap:10px; justify-content:center">
       <h3>건수만 달라지고 결론은 같았습니다</h3>
       <p>서울을 전국 공통 기준으로 고른 중간 분석에서, 11건, 14건, 16건으로 대상은 바뀌어도 성장 중인 곳은 모두 2035년에 위험했고 2040년에 더 나빠졌습니다. 최종 분석(지역 안 상위 25%)에서도 서울은 같은 방향이었습니다.</p>
-      <p class="small"><code>run_size_sensitivity()</code> · validation.py</p>
+      <p class="small"><code>run_size_sensitivity()</code>, validation.py</p>
     </div>
   </div>
 </div>
@@ -112,21 +112,21 @@
   <div class="section-label"><span class="num">3</span><span class="title">방문객까지 넣으면</span><span class="desc">장래인구는 그 지역에 '사는 사람'만 예측하지만, 상권에는 출퇴근하는 사람과 방문객도 옵니다</span></div>
   <div class="grid g3" style="margin-bottom:16px">
     <div class="method" style="background:var(--primary-soft)">
-      <div class="row" style="justify-content:space-between"><h4>방법 A · 비중 다시 맞추기 (서울, 경기)</h4></div>
+      <div class="row" style="justify-content:space-between"><h4>방법 A: 비중 다시 맞추기 (서울, 경기)</h4></div>
       <div class="formula">보정계수 = 생활(유동)인구 연령 비중 ÷ 주민등록인구 연령 비중</div>
       <p>실제로 그 지역에 와 있는 연령 구성에 맞게 소비 비중을 조정한 뒤 Stress를 다시 계산했습니다.</p>
       <p class="small"><code>reweight_stress_by_external_population()</code></p>
     </div>
     <div class="method" style="background:var(--amber-soft)">
-      <div class="row" style="justify-content:space-between"><h4>방법 B · 거주 비율 곱하기 (부산)</h4></div>
+      <div class="row" style="justify-content:space-between"><h4>방법 B: 거주 비율 곱하기 (부산)</h4></div>
       <div class="formula">보정 Stress = Σ 소비 비중 × 인구증감률 × 거주 비율</div>
       <p>거주 비율 = 주거인구 ÷ (주거 + 직장 + 방문). 그 지역에 사는 사람 비율만큼만 인구 변화의 영향을 받는다고 봤습니다.</p>
       <p class="small"><code>adjust_stress_by_resident_exposure()</code></p>
     </div>
     <div class="method" style="background:var(--green-soft)">
       <h4>어떻게 판단했나</h4>
-      <p><b style="color:var(--ink)">판정 유지율</b> · 보정 전후로 위험 · 안정 판정이 그대로인 곳의 비율</p>
-      <p><b style="color:var(--ink)">Spearman ρ</b> · '어디가 더 위험한가' 순위가 보정 뒤에도 비슷한지. 1에 가까울수록 순위가 유지된 것입니다.</p>
+      <p><b style="color:var(--ink)">판정 유지율</b>: 보정 전후로 위험, 안정 판정이 그대로인 곳의 비율</p>
+      <p><b style="color:var(--ink)">Spearman ρ</b>: '어디가 더 위험한가' 순위가 보정 뒤에도 비슷한지. 1에 가까울수록 순위가 유지된 것입니다.</p>
       <p class="small">지역마다 방법이 달라서 지역끼리는 비교하지 않고, 각 지역 안에서 보정 전과 후만 비교했습니다.</p>
     </div>
   </div>
@@ -154,14 +154,14 @@
         <div>성장 vs 비성장 비교</div><div>통계 검정 p-value</div><div>규모 기준 바꿔 보기</div>
         <div>현재 성장 14건 (중간 분석)</div><div>대표 사례 3곳</div><div>3개 지역 방문객 보정</div>
       </div>
-      <p>공모전 노트북에서는 결과표 숫자를 손으로 옮겨 적었는데, 다시 계산해 보니 <b style="color:var(--ink)">그 숫자들이 실제 계산 결과와 같았습니다.</b> 제출 발표자료의 핵심 숫자(4유형 17 · 9 · 92 · 58, 서울 p = 0.0014)도 그대로 나왔습니다.</p>
+      <p>공모전 노트북에서는 결과표 숫자를 손으로 옮겨 적었는데, 다시 계산해 보니 <b style="color:var(--ink)">그 숫자들이 실제 계산 결과와 같았습니다.</b> 제출 발표자료의 핵심 숫자(4유형 17, 9, 92, 58, 서울 p = 0.0014)도 그대로 나왔습니다.</p>
     </div>
   </div>
 </div>
 
 <div class="footer">
-  <span>미래 소비기반 스트레스 테스트 · 흐름도 시리즈</span>
-  <div class="series"><span>00 목표 · 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span class="on">04 검증</span><span>05 전략</span><span>06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span>09 로드맵</span><span>10 웨어하우스</span></div>
+  <span>미래 소비기반 스트레스 테스트, 흐름도 시리즈</span>
+  <div class="series"><span>00 목표, 기술</span><span>01 한눈에</span><span>02 데이터</span><span>03 파이프라인</span><span class="on">04 검증</span><span>05 전략</span><span>06 코드 구조</span><span>07 메달리온</span><span>08 목표 아키텍처</span><span>09 로드맵</span><span>10 웨어하우스</span></div>
 </div>
 
 </body>

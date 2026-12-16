@@ -123,7 +123,7 @@ def test_real_seaweedfs_round_trip(tmp_path):
     try:
         store = ObjectStore.from_environment(bucket="bronze-test")
         store.ensure_bucket()
-    except Exception as error:  # noqa: BLE001  (키 없음 · 연결 안 됨 모두 '건너뜀'으로)
+    except Exception as error:  # noqa: BLE001  (키 없음, 연결 안 됨 모두 '건너뜀'으로)
         pytest.skip(f"객체 저장소에 연결할 수 없음: {type(error).__name__}")
     path = tmp_path / "hello.txt"
     path.write_text("안녕하세요", encoding="utf-8")

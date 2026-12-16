@@ -1,8 +1,8 @@
 """Bronze 원본을 PostgreSQL의 raw 스키마에 적재합니다. (Phase 3-1)
 
 왜 필요한가요?
-    지금까지 Silver · Gold는 파이썬 함수가 만든 Parquet 파일이었습니다. 파일은 이 PC의 파이썬에서만 읽기 쉽고,
-    다른 도구(dbt, 대시보드, SQL 조회)에서 쓰기 어렵습니다. Phase 3에서는 Silver · Gold를 dbt(SQL 모델)로 옮기는데,
+    지금까지 Silver, Gold는 파이썬 함수가 만든 Parquet 파일이었습니다. 파일은 이 PC의 파이썬에서만 읽기 쉽고,
+    다른 도구(dbt, 대시보드, SQL 조회)에서 쓰기 어렵습니다. Phase 3에서는 Silver, Gold를 dbt(SQL 모델)로 옮기는데,
     그 출발점이 되는 것이 데이터베이스 안의 원본 표(raw 스키마)입니다.
 
 무엇을 파이썬이 하고, 무엇을 dbt가 하나요?
@@ -10,16 +10,16 @@
                   SQL로 다루기 어려워서 파이썬이 맡습니다. 값과 표기는 손대지 않습니다.
     dbt(3-2부터): 개인 결제만 남기기, 코드 → 이름, 5세 구간 고르기, 연령대 바꾸기 같은 '규칙'을 SQL로 합니다.
 
-raw에 넣는 표 (Stress · 4유형을 만드는 데 필요한 원본 두 가지)
-    raw.card_spending       BC카드 결제 CSV 그대로. 개인이 아닌 결제(성별 3 · x)도 모두 넣습니다.
-    raw.future_population   서울 · 부산 · 경기 장래인구. 5세 · 1세 · 합계 행과 원본 표기를 그대로 두고,
+raw에 넣는 표 (Stress, 4유형을 만드는 데 필요한 원본 두 가지)
+    raw.card_spending       BC카드 결제 CSV 그대로. 개인이 아닌 결제(성별 3, x)도 모두 넣습니다.
+    raw.future_population   서울, 부산, 경기 장래인구. 5세, 1세, 합계 행과 원본 표기를 그대로 두고,
                             연도 열만 세로로 풀었습니다(연도마다 열이 있으면 SQL에서 다루기 어려움).
-    raw._load_log           적재할 때마다 한 줄씩: 표 · 원본 지문 · 행 수 · 합계 · 상태 · 시각
+    raw._load_log           적재할 때마다 한 줄씩: 표, 원본 지문, 행 수, 합계, 상태, 시각
 
 지키는 것
     1. 같은 원본이면 다시 넣지 않습니다 (원본 지문과 행 수가 지난 적재와 같으면 '변경 없음').
     2. 다시 넣을 때는 한 트랜잭션 안에서 표를 지우고 새로 만듭니다. 중간에 실패하면 이전 상태가 그대로 남습니다.
-    3. 넣은 뒤 DB의 행 수 · 합계를 원본과 맞춰 봅니다. 다르면 DataQualityError로 되돌리고 멈춥니다.
+    3. 넣은 뒤 DB의 행 수, 합계를 원본과 맞춰 봅니다. 다르면 DataQualityError로 되돌리고 멈춥니다.
     4. 합성 데이터는 raw_synthetic 스키마에 넣습니다 (같은 표에 넣으면 원본을 덮어쓰기 때문).
 
 실행 방법 (저장소 루트에서, docker compose up -d 뒤)
@@ -66,14 +66,14 @@ CARD_TABLE = RawTable(
      ("age_cd", "text"), ("tp_buz_no", "text"), ("tp_buz_nm", "text"), ("amt", "bigint"), ("cnt", "bigint"),
      ("source_file", "text")),
     "amt",
-    "BC카드 결제 원본 (CSV 그대로, 열 이름만 소문자). 배치마다 온 파일을 합침(같은 달은 늦게 온 파일). 개인이 아닌 결제(성별 3 · x) 포함",
+    "BC카드 결제 원본 (CSV 그대로, 열 이름만 소문자). 배치마다 온 파일을 합침(같은 달은 늦게 온 파일). 개인이 아닌 결제(성별 3, x) 포함",
 )
 FUTURE_TABLE = RawTable(
     "future_population",
     (("source_file", "text"), ("province", "text"), ("region", "text"), ("sex", "text"),
      ("age_label", "text"), ("age_detail", "text"), ("year", "integer"), ("population", "bigint")),
     "population",
-    "서울 · 부산 · 경기 장래인구 원본 (표기 그대로, 연도 열만 세로로). age_detail은 KOSIS 엑셀의 연령별(2)",
+    "서울, 부산, 경기 장래인구 원본 (표기 그대로, 연도 열만 세로로). age_detail은 KOSIS 엑셀의 연령별(2)",
 )
 
 # 장래인구 원본 → 시도. 서울 CSV에는 시도 열이 없어서 어느 파일에서 왔는지로 정합니다.
@@ -87,7 +87,7 @@ FUTURE_POPULATION_SOURCES = {"seoul_future": "서울특별시", "busan_future": 
 def card_spending_frame(bronze_dir):
     """BC카드 CSV(배치마다 한 파일)를 raw.card_spending 모양으로. 모두 문자로 읽은 뒤 숫자 열만 바꿉니다.
 
-    왜 모두 문자로 읽나요? 성별 · 연령 코드에 'x'가 섞여 있어, 숫자로 읽으면 열 타입이 흔들리기 때문입니다 (07 참고).
+    왜 모두 문자로 읽나요? 성별, 연령 코드에 'x'가 섞여 있어, 숫자로 읽으면 열 타입이 흔들리기 때문입니다 (07 참고).
     같은 달이 두 파일에 있으면 늦게 온 파일의 그 달만 씁니다 (card_spending.load_card_files, 파이썬 Silver와 같은 규칙).
     source_file: 행마다 어느 파일에서 왔는지 남겨, 나중에 값이 이상하면 원본 파일까지 거슬러 갈 수 있게 합니다.
     """
@@ -116,9 +116,9 @@ def seoul_future_frame(path):
 
 
 def kosis_future_frame(path):
-    """부산 · 경기 장래인구 엑셀(KOSIS 형식) → 세로 표.
+    """부산, 경기 장래인구 엑셀(KOSIS 형식) → 세로 표.
 
-    병합 셀이라 시군구 · 성별 · 연령별(1)은 블록 첫 행에만 값이 있습니다. 엑셀에서 보이는 그대로 위의 값을 아래로 채웁니다.
+    병합 셀이라 시군구, 성별, 연령별(1)은 블록 첫 행에만 값이 있습니다. 엑셀에서 보이는 그대로 위의 값을 아래로 채웁니다.
     연령별(2)는 '소계'(5세 구간 합) 또는 '0세' 같은 1세 단위 값입니다.
     """
     wide = pd.read_excel(path, sheet_name=0, header=0)
@@ -133,7 +133,7 @@ def kosis_future_frame(path):
 
 
 def future_population_frame(bronze_dir):
-    """서울 · 부산 · 경기 장래인구를 raw.future_population 모양으로 합칩니다."""
+    """서울, 부산, 경기 장래인구를 raw.future_population 모양으로 합칩니다."""
     frames = []
     for source_key, province in FUTURE_POPULATION_SOURCES.items():
         path = bronze_path(bronze_dir, source_key)
@@ -152,7 +152,7 @@ def combined_fingerprint(paths):
 
 
 def raw_sources(bronze_dir):
-    """적재할 표 · 그 표를 만드는 함수 · 원본 지문."""
+    """적재할 표, 그 표를 만드는 함수, 원본 지문."""
     future_paths = [bronze_path(bronze_dir, key) for key in FUTURE_POPULATION_SOURCES]
     return [
         (CARD_TABLE, lambda: card_spending_frame(bronze_dir), combined_fingerprint(bronze_path(bronze_dir, "card"))),
@@ -179,7 +179,7 @@ class Warehouse:
         """.env의 POSTGRES_* 값으로 로컬 PostgreSQL(docker compose의 warehouse)에 연결합니다.
 
         dbname: 같은 서버의 다른 데이터베이스 (예: Airflow 기록용 'airflow'). 없으면 POSTGRES_DB.
-        user · password: 다른 계정으로 접속할 때 (예: BI 읽기 계정). 없으면 POSTGRES_USER · POSTGRES_PASSWORD.
+        user, password: 다른 계정으로 접속할 때 (예: BI 읽기 계정). 없으면 POSTGRES_USER, POSTGRES_PASSWORD.
         """
         def optional(name, default):
             try:
@@ -188,7 +188,7 @@ class Warehouse:
                 return default
 
         # 이 PC에서는 127.0.0.1:35532, 컨테이너 안(Airflow)에서는 서비스 이름 warehouse:5432로 접속합니다.
-        # WAREHOUSE_HOST · WAREHOUSE_PORT는 docker-compose.yml이 컨테이너에만 넣어 주는 값입니다.
+        # WAREHOUSE_HOST, WAREHOUSE_PORT는 docker-compose.yml이 컨테이너에만 넣어 주는 값입니다.
         params = {
             "host": os.getenv("WAREHOUSE_HOST", "127.0.0.1"),
             "port": os.getenv("WAREHOUSE_PORT") or optional("POSTGRES_PORT", DEFAULT_POSTGRES_PORT),
@@ -233,13 +233,13 @@ class Warehouse:
             cursor.execute(sql.SQL("COMMENT ON TABLE {} IS {}").format(sql.SQL(qualified), sql.Literal(table.description)))
             self._copy(cursor, qualified, frame)
 
-            # 대사: DB에 들어간 행 수 · 합계가 원본 표와 같은가
+            # 대사: DB에 들어간 행 수, 합계가 원본 표와 같은가
             loaded_count, loaded_sum = self._count_and_sum(cursor, qualified, table.sum_column)
             expected_count, expected_sum = len(frame), int(frame[table.sum_column].sum())
             if (loaded_count, loaded_sum) != (expected_count, expected_sum):
                 raise DataQualityError(
-                    f"{qualified} 적재 대사 실패: 원본 {expected_count:,}행 · 합계 {expected_sum:,} / "
-                    f"DB {loaded_count:,}행 · 합계 {loaded_sum:,} (이전 표로 되돌림)")
+                    f"{qualified} 적재 대사 실패: 원본 {expected_count:,}행, 합계 {expected_sum:,} / "
+                    f"DB {loaded_count:,}행, 합계 {loaded_sum:,} (이전 표로 되돌림)")
             status = "신규" if last is None else "변경"
             self._log(cursor, table.name, source_fingerprint, loaded_count, loaded_sum, status)
             return {"표": qualified, "상태": status, "행 수": loaded_count, "합계": loaded_sum}
@@ -421,7 +421,7 @@ def compare_gold(warehouse, gold_dir=None, gold_schema="gold"):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="PostgreSQL raw 스키마 적재 · dbt 결과 비교 도구")
+    parser = argparse.ArgumentParser(description="PostgreSQL raw 스키마 적재, dbt 결과 비교 도구")
     commands = parser.add_subparsers(dest="command", required=True)
     load = commands.add_parser("load-raw", help="Bronze 원본을 raw 스키마에 적재")
     load.add_argument("--bronze-dir", default=config.BRONZE_DIR)

@@ -1,4 +1,4 @@
-"""연령 · 지역 표준화 테스트: 데이터마다 다른 표기가 같은 이름으로 모이는지 확인합니다."""
+"""연령, 지역 표준화 테스트: 데이터마다 다른 표기가 같은 이름으로 모이는지 확인합니다."""
 
 import pandas as pd
 import pytest
@@ -13,7 +13,7 @@ from future_stress.analysis.regions import fix_region_name, to_parent_city
 
 @pytest.mark.parametrize("label, expected", [
     ("0~4세", "20대이하"),      # 서울 장래인구 표기
-    ("15-19세", "20대이하"),    # 부산 · 경기 장래인구 표기
+    ("15-19세", "20대이하"),    # 부산, 경기 장래인구 표기
     ("25~29세", "20대"),
     ("45-49세", "40대"),
     ("55~59세", "50대"),

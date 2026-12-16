@@ -2,7 +2,7 @@
 
 왜 따로 계정을 두나요?
     Tableau용 CSV 내보내기(ops/tableau_export.py)는 mart만 읽으면 됩니다. 파이프라인 계정(future_stress)을 쓰면
-    그 비밀번호로 raw · silver · gold를 지우거나 바꿀 수 있습니다. mart 스키마에 SELECT 권한만 있는 계정을
+    그 비밀번호로 raw, silver, gold를 지우거나 바꿀 수 있습니다. mart 스키마에 SELECT 권한만 있는 계정을
     따로 만들어, 내보내기(나중에 Tableau Desktop이 직접 붙더라도) 쪽에서 무엇을 해도 표를 바꿀 수 없게 합니다.
     (Streamlit 대시보드는 읽기 전용 트랜잭션으로 막았지만 같은 계정이라 풀 수 있었습니다. docs/notes/19)
 
@@ -11,7 +11,7 @@ dbt가 표를 다시 만들 때 권한이 사라지지 않나요?
     ALTER DEFAULT PRIVILEGES로 '앞으로 파이프라인 계정이 이 스키마에 만드는 표'에도 SELECT가 붙게 해 둡니다.
 
 실행 (저장소 루트에서, docker compose up -d 뒤 한 번. 다시 실행해도 같은 결과)
-    .venv\\Scripts\\python -m future_stress.storage.local_env  ← .env에 BI_READER_USER · BI_READER_PASSWORD가 없으면 먼저
+    .venv\\Scripts\\python -m future_stress.storage.local_env  ← .env에 BI_READER_USER, BI_READER_PASSWORD가 없으면 먼저
     .venv\\Scripts\\python -m future_stress.storage.bi_reader
 """
 
@@ -71,7 +71,7 @@ def main():
     except ValueError:
         reader = None
     if not reader:
-        raise SystemExit("[중단] .env에 BI_READER_USER · BI_READER_PASSWORD가 없습니다. "
+        raise SystemExit("[중단] .env에 BI_READER_USER, BI_READER_PASSWORD가 없습니다. "
                          "'python -m future_stress.storage.local_env'를 먼저 실행해 주세요.")
     try:
         owner = setup_bi_reader(Warehouse.from_environment(), reader, password)

@@ -1,4 +1,4 @@
-# 23. Tableau 화면 · CSV 내보내기
+# 23. Tableau 화면, CSV 내보내기
 
 ## 한 줄 요약
 
@@ -8,8 +8,8 @@ BI 화면 도구를 Power BI에서 Tableau로 바꿨습니다. 무료 Tableau Pu
 
 | 날짜 | 결정 | 이유 |
 |---|---|---|
-| 2026-12-15 | Power BI 대신 Tableau | Tableau Public 링크 하나로 누구나 화면을 볼 수 있음. Power BI는 의미 모델 · 빈 페이지 하나까지만 만든 상태라 바꾸는 비용이 작았음 |
-| 2026-12-15 | 연결 대신 CSV 내보내기 | Tableau Public은 파일(텍스트 · 엑셀 등)만 읽음. 표 구조 · 열 이름은 mart 그대로라, 유료 Desktop으로 PostgreSQL에 붙여도 계산 필드는 그대로 씀 |
+| 2026-12-15 | Power BI 대신 Tableau | Tableau Public 링크 하나로 누구나 화면을 볼 수 있음. Power BI는 의미 모델, 빈 페이지 하나까지만 만든 상태라 바꾸는 비용이 작았음 |
+| 2026-12-15 | 연결 대신 CSV 내보내기 | Tableau Public은 파일(텍스트, 엑셀 등)만 읽음. 표 구조, 열 이름은 mart 그대로라, 유료 Desktop으로 PostgreSQL에 붙여도 계산 필드는 그대로 씀 |
 | 2026-12-15 | 내보내기는 읽기 계정(`bi_reader`)으로 | 내보내기는 mart만 읽으면 됨. Power BI용으로 만들던 계정을 그대로 씀 (mart SELECT만) |
 | 2026-12-15 | 공개용은 합성만 | Tableau Public에 올린 통합 문서는 데이터까지 내려받을 수 있음. 원본 카드 결제 집계는 공개할 수 없음 (README 캡처와 같은 규칙) |
 | 2026-12-15 | 계산 필드 식을 파이썬으로 먼저 맞춰 보기 | 화면 안의 계산은 자동 테스트가 어려움. 같은 식을 파이썬으로 계산해 정답지와 비교하면, 식이 정의서대로인지와 데이터가 그 식에 맞는 모양인지를 내보낼 때마다 확인할 수 있음 |
@@ -31,7 +31,7 @@ mart 스키마 ──(bi_reader, 읽기 전용)──▶ tableau_export ──�
 |---|---|
 | `src/future_stress/ops/tableau_export.py` | mart 8개 표를 읽어 CSV로 씀. 정수 열은 `123.0`이 아니라 `123`으로 |
 | `tableau/README.md` | 내보내기 명령, 관계(어느 열로 잇나), 계산 필드 식, 화면 구성, 맞춰 보기 |
-| `tableau/.gitignore` | 내보낸 CSV와 데이터를 묶은 `.twbx` · `.hyper`는 올리지 않음. 데이터 없는 `.twb`만 |
+| `tableau/.gitignore` | 내보낸 CSV와 데이터를 묶은 `.twbx`, `.hyper`는 올리지 않음. 데이터 없는 `.twb`만 |
 | `tests/test_tableau_export.py` | 식이 정답지와 같은지, 빠진 달을 알아내는지, 다르면 파일을 안 쓰는지 |
 
 **'지난달'의 함정.** Tableau의 `LOOKUP(SUM([amount]), -1)`은 달력상 전 달이 아니라 화면의 바로 앞 칸을 봅니다. 정답지 SQL은 달력상 전 달이 없으면 비웁니다. 그래서 파이썬 쪽도 Tableau처럼 '바로 앞 줄'로 계산해 정답지와 비교합니다. 빠진 달이 생기면 여기서 걸립니다 (테스트 `test_missing_month_is_reported`).
@@ -41,7 +41,7 @@ mart 스키마 ──(bi_reader, 읽기 전용)──▶ tableau_export ──�
 | 확인 | 결과 |
 |---|---|
 | 단위 테스트 | 5개 통과 (합계끼리 나누기, 첫 달 비움, 빠진 달 알림, 다르면 파일 안 씀, 정수 서식) |
-| 실제 mart로 내보내기 | 합성 · 원본 모두 8개 표, Tableau 식 KPI = 정답지 (6개월 × 17개 시도 102줄). 원본 결제 사실 표 159,235행 · 진단 698행으로 22와 같음 |
+| 실제 mart로 내보내기 | 합성, 원본 모두 8개 표, Tableau 식 KPI = 정답지 (6개월 × 17개 시도 102줄). 원본 결제 사실 표 159,235행, 진단 698행으로 22와 같음 |
 | 통합 테스트 | 실제 synthetic_mart 내보내기, 읽기 계정 권한 모두 통과 |
 | Tableau 화면 숫자 = 정답지 | 아직 (통합 문서를 만든 뒤 손으로 확인) |
 
@@ -58,7 +58,7 @@ mart 스키마 ──(bi_reader, 읽기 전용)──▶ tableau_export ──�
 
 <details><summary>Q1. 왜 Tableau Public에서는 데이터베이스에 바로 붙지 않나?</summary>
 
-Tableau Public은 파일(텍스트 · 엑셀 · 공간 파일 등)만 연결할 수 있습니다. 그래서 mart를 CSV로 내보냅니다. 표 구조와 열 이름은 mart와 같아서, 유료 Desktop으로 바꿔도 관계 · 계산 필드는 그대로입니다.
+Tableau Public은 파일(텍스트, 엑셀, 공간 파일 등)만 연결할 수 있습니다. 그래서 mart를 CSV로 내보냅니다. 표 구조와 열 이름은 mart와 같아서, 유료 Desktop으로 바꿔도 관계, 계산 필드는 그대로입니다.
 </details>
 
 <details><summary>Q2. 원본 데이터로 만든 화면을 Public에 올리면 안 되는 이유는?</summary>
@@ -68,7 +68,7 @@ Public에 올린 통합 문서는 누구나 데이터까지 내려받을 수 있
 
 <details><summary>Q3. 화면의 계산을 어떻게 믿을 수 있나?</summary>
 
-두 단계로 맞춥니다. ① 내보낼 때마다 계산 필드와 같은 식을 파이썬으로 계산해 정답지(`mart_kpi_monthly`)와 비교합니다. ② 화면을 고친 뒤 달 하나 · 시도 하나를 골라 화면 숫자를 정답지와 손으로 비교합니다. 정답지는 dbt 대사로 Silver와 맞춰 두었으므로 화면 → 정답지 → Silver로 이어집니다.
+두 단계로 맞춥니다. ① 내보낼 때마다 계산 필드와 같은 식을 파이썬으로 계산해 정답지(`mart_kpi_monthly`)와 비교합니다. ② 화면을 고친 뒤 달 하나, 시도 하나를 골라 화면 숫자를 정답지와 손으로 비교합니다. 정답지는 dbt 대사로 Silver와 맞춰 두었으므로 화면 → 정답지 → Silver로 이어집니다.
 </details>
 
 <details><summary>Q4. 전월 대비 증감률을 Tableau에서 계산할 때 조심할 점은?</summary>

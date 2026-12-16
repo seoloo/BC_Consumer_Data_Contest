@@ -46,7 +46,7 @@ def test_population_files_keep_raw_quirks(synthetic_raw_dir):
 
     with open(synthetic_raw_dir / "seoul_future_population_2022_2042.csv", encoding="utf-8-sig") as file:
         seoul_labels = {row[2] for row in csv.reader(file)}
-    assert {"합계", "0~4세", "0세", "90~94세", "95세 이상"} <= seoul_labels   # 5세 · 1세 · 합계 행 혼재
+    assert {"합계", "0~4세", "0세", "90~94세", "95세 이상"} <= seoul_labels   # 5세, 1세, 합계 행 혼재
 
     busan = pd.read_excel(synthetic_raw_dir / "busan_future_population_2015_2040.xlsx")
     assert busan["시군구별"].isna().any()                                     # 병합 셀 → 첫 행에만 값

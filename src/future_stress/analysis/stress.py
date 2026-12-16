@@ -1,4 +1,4 @@
-"""Future Stress 계산 (흐름도 STEP 4 · 프로젝트의 핵심 지표).
+"""Future Stress 계산 (흐름도 STEP 4, 프로젝트의 핵심 지표).
 
     Future Stress(연도) = Σ ( 연령대별 이용금액 비중 × 그 연령대의 인구증감률 )
 
@@ -29,7 +29,7 @@ def stress_column(year):
 
 
 def attach_population_change(age_structure, future_population, province):
-    """연령별 소비구조에 같은 시군구 · 연령대의 미래 인구증감률을 붙입니다.
+    """연령별 소비구조에 같은 시군구, 연령대의 미래 인구증감률을 붙입니다.
 
     Args:
         age_structure: card_spending.build_age_spending_structure() 결과.

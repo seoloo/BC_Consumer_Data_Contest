@@ -6,8 +6,8 @@
     (기록: docs/notes/19_dashboard.md)
 
 무엇을 읽나요?
-    PostgreSQL의 gold 스키마(dbt 결과)만 읽습니다. 원본(raw) · silver는 읽지 않아서, 화면에 개인 단위
-    결제가 나오지 않고, 화면이 보여 주는 숫자는 dbt 테스트 · 파이썬 비교를 통과한 결과뿐입니다.
+    PostgreSQL의 gold 스키마(dbt 결과)만 읽습니다. 원본(raw), silver는 읽지 않아서, 화면에 개인 단위
+    결제가 나오지 않고, 화면이 보여 주는 숫자는 dbt 테스트, 파이썬 비교를 통과한 결과뿐입니다.
     연결은 읽기 전용 트랜잭션이라 화면에서 실수로 표를 바꿀 수 없습니다.
 
 원본 / 합성
@@ -62,7 +62,7 @@ class GoldReader:
             cursor = connection.execute(query)
             columns = [column.name for column in cursor.description]
             frame = pd.DataFrame(cursor.fetchall(), columns=columns)
-        # PostgreSQL numeric은 Decimal로 오므로 계산 · 그래프를 위해 float로 바꿉니다.
+        # PostgreSQL numeric은 Decimal로 오므로 계산, 그래프를 위해 float로 바꿉니다.
         for column in frame.columns:
             if frame[column].map(lambda value: isinstance(value, Decimal)).any():
                 frame[column] = frame[column].astype(float)
@@ -76,14 +76,14 @@ class GoldReader:
             sql.Identifier(self.schemas["gold"]), sql.Identifier(table)))
 
     def load_log(self):
-        """raw 표마다 가장 최근 적재 기록 (언제 · 몇 행 · 상태). 화면의 '데이터 기준'."""
+        """raw 표마다 가장 최근 적재 기록 (언제, 몇 행, 상태). 화면의 '데이터 기준'."""
         return self._query(sql.SQL(
             "SELECT DISTINCT ON (table_name) table_name, row_count, status, loaded_at "
             "FROM {}._load_log ORDER BY table_name, loaded_at DESC").format(sql.Identifier(self.schemas["raw"])))
 
 
 def connection_problem(error):
-    """연결 · 표 없음 오류를 사람이 읽을 안내로. 비밀번호 같은 값은 담지 않습니다."""
+    """연결, 표 없음 오류를 사람이 읽을 안내로. 비밀번호 같은 값은 담지 않습니다."""
     if isinstance(error, psycopg.errors.UndefinedTable):
         return "gold 표가 없습니다. 파이프라인과 dbt build를 먼저 돌려 주세요 (docs/getting_started.md)."
     if isinstance(error, psycopg.OperationalError):
@@ -112,10 +112,10 @@ def gold_stress_column(year):
 
 
 def with_region_label(frame):
-    """'서울특별시' → '서울', 화면에 쓸 '서울 성동구 · 편의점' 이름 열을 붙입니다."""
+    """'서울특별시' → '서울', 화면에 쓸 '서울 성동구, 편의점' 이름 열을 붙입니다."""
     frame = frame.copy()
     frame["region"] = frame["province"].map(REGION_LABELS).fillna(frame["province"])
-    frame["case_name"] = frame["region"] + " " + frame["district"] + " · " + frame["industry_name"]
+    frame["case_name"] = frame["region"] + " " + frame["district"] + ", " + frame["industry_name"]
     return frame
 
 
@@ -123,7 +123,7 @@ def stress_ranking(future_stress, year, region=None, industry=None, most_vulnera
     """지역 × 업종 Future Stress 순위. 음수가 클수록(아래로 갈수록) 인구 변화에 더 취약합니다.
 
     Args:
-        region: '서울' · '부산' · '경기' 또는 None(전체)
+        region: '서울', '부산', '경기' 또는 None(전체)
         industry: 업종 이름 또는 None(전체)
     """
     column = gold_stress_column(year)
@@ -179,7 +179,7 @@ def case_options(future_stress):
 
 
 def age_breakdown(age_stress, province, district, industry_code, year):
-    """한 지역 × 업종의 연령대별 이용금액 비중 · 인구 증감률 · Stress 기여도.
+    """한 지역 × 업종의 연령대별 이용금액 비중, 인구 증감률, Stress 기여도.
 
     기여도 = 비중 ÷ 100 × 인구 증감률. 6개 연령대 기여도를 더하면 그 건의 Future Stress입니다.
     """

@@ -1,6 +1,6 @@
 """PostgreSQL raw 적재 테스트.
 
-파일 → 표 변환은 DB 없이 확인하고, 실제 적재(멱등 · 되돌리기)는 PostgreSQL이 떠 있을 때만 확인합니다.
+파일 → 표 변환은 DB 없이 확인하고, 실제 적재(멱등, 되돌리기)는 PostgreSQL이 떠 있을 때만 확인합니다.
 실제 적재 테스트는 매번 새 스키마(raw_test_xxxx)를 만들어 쓰고 끝나면 지워서, 원본이 든 raw 스키마를 건드리지 않습니다.
 """
 
@@ -43,7 +43,7 @@ def test_future_frame_keeps_raw_labels(bronze_dir):
     assert set(frame["province"]) == {"서울특별시", "부산광역시", "경기도"}
 
     seoul = frame[frame["province"] == "서울특별시"]
-    assert {"합계", "0~4세", "0세", "95세 이상"} <= set(seoul["age_label"])   # 5세 · 1세 · 합계 행 모두
+    assert {"합계", "0~4세", "0세", "95세 이상"} <= set(seoul["age_label"])   # 5세, 1세, 합계 행 모두
     assert seoul["age_detail"].isna().all()
 
     # KOSIS 엑셀: 병합 셀을 채워서 1세 단위 행도 어느 5세 구간인지 알 수 있어야 함
@@ -64,7 +64,7 @@ def test_warehouse():
         warehouse = Warehouse.from_environment(schema=schema)
         with warehouse.connect():
             pass
-    except Exception as error:  # noqa: BLE001  (비밀번호 없음 · 연결 안 됨 모두 '건너뜀'으로)
+    except Exception as error:  # noqa: BLE001  (비밀번호 없음, 연결 안 됨 모두 '건너뜀'으로)
         pytest.skip(f"PostgreSQL에 연결할 수 없음: {type(error).__name__}")
     yield warehouse
     with warehouse.connect() as connection:
@@ -118,7 +118,7 @@ def test_failed_load_keeps_previous_table(test_warehouse, bronze_dir):
 # ===========================================================================
 
 def test_compare_table_finds_differences():
-    """같으면 '일치', 한 칸만 달라도 · 한쪽에만 있는 줄이 있어도 '불일치'를 내야 합니다."""
+    """같으면 '일치', 한 칸만 달라도, 한쪽에만 있는 줄이 있어도 '불일치'를 내야 합니다."""
     import pandas as pd
 
     from future_stress.storage.warehouse import compare_table

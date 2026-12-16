@@ -1,9 +1,9 @@
 {#
-  Gold 공통 계산 · 전국(시군구 단위)과 경기(시 단위)가 같은 규칙을 쓰므로 한 곳에 둡니다.
+  Gold 공통 계산, 전국(시군구 단위)과 경기(시 단위)가 같은 규칙을 쓰므로 한 곳에 둡니다.
   파이썬 card_spending.py의 같은 이름 함수와 한 줄씩 대응합니다.
 #}
 
-{# 지역 × 업종 안에서 연령대별 이용금액과 비중 · build_age_spending_structure() #}
+{# 지역 × 업종 안에서 연령대별 이용금액과 비중, build_age_spending_structure() #}
 {% macro age_spending_structure(card_relation) -%}
     with grouped as (
         select province, district, industry_code, industry_name, age_group,
@@ -27,11 +27,11 @@
 {%- endmacro %}
 
 
-{# 지역 × 업종 한 건마다 핵심 연령대 · 연령 집중도 · 현재 성장 지표 · build_region_industry_profile() #}
+{# 지역 × 업종 한 건마다 핵심 연령대, 연령 집중도, 현재 성장 지표, build_region_industry_profile() #}
 {% macro region_industry_profile(card_relation, structure_relation) -%}
-    {% set months = analysis_months() %}   {# 최근 6개월 · macros/analysis_window.sql #}
+    {% set months = analysis_months() %}   {# 최근 6개월, macros/analysis_window.sql #}
     with main_customer as (
-        -- 비중이 가장 큰 연령대 = 핵심 고객. 비중이 같으면 파이썬 idxmax처럼 '먼저 나온 행'(업종명 · 연령대의 문자 코드 순)을 고릅니다.
+        -- 비중이 가장 큰 연령대 = 핵심 고객. 비중이 같으면 파이썬 idxmax처럼 '먼저 나온 행'(업종명, 연령대의 문자 코드 순)을 고릅니다.
         -- collate "C": 글자를 문자 코드 순서로 비교 (파이썬 문자열 정렬과 같음). 기본 정렬은 언어 규칙을 따라 다를 수 있음.
         select province, district, industry_code, industry_name,
                age_group as main_age_group, amount_share as main_age_share, industry_total_amount
@@ -47,7 +47,7 @@
     ),
 
     age_concentration as (
-        -- HHI = Σ (비중)², 한 연령대에 몰릴수록 1에 가까움 · calculate_age_concentration()
+        -- HHI = Σ (비중)², 한 연령대에 몰릴수록 1에 가까움, calculate_age_concentration()
         select province, district, industry_code, industry_name,
                sum((amount_share / 100.0::double precision) * (amount_share / 100.0::double precision)) as age_concentration
         from {{ structure_relation }}
@@ -81,7 +81,7 @@
     ),
 
     monthly_growth as (
-        -- 6개월이 다 있지 않으면 성장 지표를 비워 판정에서 빠지게 합니다 · calculate_monthly_growth()
+        -- 6개월이 다 있지 않으면 성장 지표를 비워 판정에서 빠지게 합니다, calculate_monthly_growth()
         -- 평균은 파이썬(numpy)과 같은 순서로 더합니다: ((((c1 + c2) + c3) + c4) + c5) / 5
         -- 실수 덧셈은 순서에 따라 마지막 자리가 달라질 수 있어, 반올림 경계에서 결과가 바뀌지 않게 순서를 맞춥니다.
         {% set change_sum = namespace(expression='c1') %}
@@ -113,7 +113,7 @@
 {%- endmacro %}
 
 
-{# 경기 일반구 → 시 (예: '수원시 장안구' → '수원시') · regions.to_parent_city() #}
+{# 경기 일반구 → 시 (예: '수원시 장안구' → '수원시'), regions.to_parent_city() #}
 {% macro to_parent_city(district) -%}
     case
         when position(' ' in {{ district }}) > 0 and split_part({{ district }}, ' ', 1) like '%시'

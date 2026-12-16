@@ -12,7 +12,7 @@ from future_stress.storage.warehouse import Warehouse
 
 def test_statements_cover_every_schema_once():
     statements = setup_statements("bi_reader", "pw", "owner", "db", ["mart", "synthetic_mart"])
-    assert len(statements) == 3 + 4 * 2       # 계정 · 로그인 · 접속 + 스키마마다 (만들기 · 사용 · 지금 표 · 앞으로 표)
+    assert len(statements) == 3 + 4 * 2       # 계정, 로그인, 접속 + 스키마마다 (만들기, 사용, 지금 표, 앞으로 표)
 
 
 def test_local_env_adds_reader_account_without_touching_existing(tmp_path):
@@ -25,7 +25,7 @@ def test_local_env_adds_reader_account_without_touching_existing(tmp_path):
 
 @pytest.fixture
 def owner_and_names():
-    """임시 계정 · 스키마 이름으로 확인하고 끝나면 지웁니다 (실제 bi_reader · mart는 건드리지 않음)."""
+    """임시 계정, 스키마 이름으로 확인하고 끝나면 지웁니다 (실제 bi_reader, mart는 건드리지 않음)."""
     try:
         owner = Warehouse.from_environment()
         with owner.connect():
@@ -39,7 +39,7 @@ def owner_and_names():
     with owner.connect() as connection:
         connection.execute(f"DROP SCHEMA IF EXISTS {names['mart']} CASCADE")
         connection.execute(f"DROP SCHEMA IF EXISTS {names['gold']} CASCADE")
-        connection.execute(f"DROP OWNED BY {names['reader']}")    # 계정에 준 권한 · 기본 권한까지 지움
+        connection.execute(f"DROP OWNED BY {names['reader']}")    # 계정에 준 권한, 기본 권한까지 지움
         connection.execute(f"DROP ROLE IF EXISTS {names['reader']}")
 
 

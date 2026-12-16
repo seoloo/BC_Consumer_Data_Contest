@@ -1,13 +1,13 @@
-"""데이터 웨어하우스 데이터 사전 · 계보 · ERD를 자동으로 만듭니다. (Phase 3-4)
+"""데이터 웨어하우스 데이터 사전, 계보, ERD를 자동으로 만듭니다. (Phase 3-4)
 
 왜 자동으로 만드나요?
-    표 · 열 설명을 손으로 쓴 문서는 표가 바뀌면 곧 틀려집니다. 설명은 dbt schema.yml 한 곳에만 쓰고
+    표, 열 설명을 손으로 쓴 문서는 표가 바뀌면 곧 틀려집니다. 설명은 dbt schema.yml 한 곳에만 쓰고
     (dbt가 PostgreSQL COMMENT로도 저장), 이 스크립트가 실제 DB와 dbt 실행 결과(manifest.json)를 읽어
     문서를 다시 만듭니다. 그래서 문서와 실제 표가 어긋나지 않습니다.
 
 무엇을 읽나요?
-    PostgreSQL       표마다 열 · 타입 · 설명(COMMENT) · 행 수
-    dbt manifest     표 사이 계보(어느 표가 어느 표로 만들어지나), 테스트(열쇠 · 연결)
+    PostgreSQL       표마다 열, 타입, 설명(COMMENT), 행 수
+    dbt manifest     표 사이 계보(어느 표가 어느 표로 만들어지나), 테스트(열쇠, 연결)
                      - unique / unique_combination 테스트 → 열쇠(PK)
                      - relationships / composite_relationships 테스트 → 연결선(FK)
                      테스트가 곧 ERD의 근거라서, 그림에 있는 연결은 모두 매번 검사되는 연결입니다.
@@ -36,10 +36,10 @@ OUTPUT_PATH = config.PROJECT_ROOT / "docs" / "warehouse" / "README.md"
 SCHEMA_ORDER = ["raw", "ref", "silver", "gold", "mart"]
 SCHEMA_ROLES = {
     "raw": "원본 표기 그대로 (파이썬 warehouse.py가 넣음)",
-    "ref": "코드 · 이름 기준표 (dbt seed)",
-    "silver": "거르기 · 코드 → 이름 · 표준화 (dbt 모델)",
-    "gold": "소비구조 · 프로필 · Future Stress · 4유형 (dbt 모델)",
-    "mart": "Tableau가 읽는 사실 표 · 기준 표 · KPI 정답지 (dbt 모델)",
+    "ref": "코드, 이름 기준표 (dbt seed)",
+    "silver": "거르기, 코드 → 이름, 표준화 (dbt 모델)",
+    "gold": "소비구조, 프로필, Future Stress, 4유형 (dbt 모델)",
+    "mart": "Tableau가 읽는 사실 표, 기준 표, KPI 정답지 (dbt 모델)",
 }
 KEY_TESTS = {"unique", "unique_combination"}
 LINK_TESTS = {"relationships", "composite_relationships"}
@@ -57,7 +57,7 @@ def read_manifest(path=MANIFEST_PATH):
 
 
 def relations_from_manifest(manifest):
-    """표로 저장되는 것(source · seed · 모델) 목록. ephemeral 모델은 표가 아니라 빠집니다.
+    """표로 저장되는 것(source, seed, 모델) 목록. ephemeral 모델은 표가 아니라 빠집니다.
 
     Returns: {dbt 고유 id: {'schema', 'name', 'kind', 'description', 'depends_on'}}
     """
@@ -127,7 +127,7 @@ def test_counts(manifest):
     """표마다 붙은 테스트 수 (종류별).
 
     어느 표의 테스트인지 정하는 순서
-        1. attached_node가 있으면 그 표 (모델 · seed에 붙은 테스트)
+        1. attached_node가 있으면 그 표 (모델, seed에 붙은 테스트)
         2. 없고 depends_on이 하나면 그 표 (원본(source)에 붙은 테스트)
         3. 여러 표를 함께 보는 직접 만든 SQL 테스트(대사 등)는 MULTI_TABLE로 따로 셉니다.
     """
@@ -148,7 +148,7 @@ def test_counts(manifest):
 # ===========================================================================
 
 def describe_tables(warehouse, relations):
-    """표마다 열(이름 · 타입 · 설명)과 행 수를 DB에서 읽습니다."""
+    """표마다 열(이름, 타입, 설명)과 행 수를 DB에서 읽습니다."""
     described = {}
     with warehouse.connect() as connection, connection.cursor() as cursor:
         for unique_id, relation in relations.items():
@@ -188,7 +188,7 @@ def mermaid_id(relation):
 
 
 def table_cell_text(text):
-    """표 칸에 넣을 수 있게 줄바꿈 · | 를 정리합니다."""
+    """표 칸에 넣을 수 있게 줄바꿈, | 를 정리합니다."""
     return re.sub(r"\s+", " ", str(text or "")).replace("|", "/").strip()
 
 
@@ -198,7 +198,7 @@ def lineage_mermaid(manifest, tables):
         members = [(uid, t) for uid, t in tables.items() if t["schema"] == schema]
         if not members:
             continue
-        lines.append(f'  subgraph {schema}["{schema} · {SCHEMA_ROLES.get(schema, "")}"]')
+        lines.append(f'  subgraph {schema}["{schema}: {SCHEMA_ROLES.get(schema, "")}"]')
         for _, table in members:
             lines.append(f'    {mermaid_id(table)}["{table["name"]}<br/>{table["rows"]:,}행"]')
         lines.append("  end")
@@ -211,7 +211,7 @@ def lineage_mermaid(manifest, tables):
 
 
 def erd_mermaid(tables, keys, links):
-    """연결(FK)이 있는 표만 그립니다. 열은 열쇠 · 연결 열만 (모든 열은 아래 표마다 열 목록에)."""
+    """연결(FK)이 있는 표만 그립니다. 열은 열쇠, 연결 열만 (모든 열은 아래 표마다 열 목록에)."""
     linked = {link["child"] for link in links} | {link["parent"] for link in links}
     lines = ["```mermaid", "erDiagram"]
     for unique_id in [uid for uid in tables if uid in linked]:
@@ -226,7 +226,7 @@ def erd_mermaid(tables, keys, links):
         lines.append("  }")
     for link in links:
         if link["child"] in tables and link["parent"] in tables:
-            label = " · ".join(link["columns"])
+            label = ", ".join(link["columns"])
             # 연결 열이 부모의 열쇠 전체와 같으면 부모 쪽은 '정확히 하나'(||), 아니면 '하나 이상'(}|).
             # 예: 연령별 소비구조는 같은 지역 × 업종에 연령대마다 여러 줄이라 }|
             parent_side = "||" if set(link["parent_columns"]) == set(keys.get(link["parent"], [])) else "}|"
@@ -246,12 +246,12 @@ def build_document(manifest, tables, generated_at):
     parts = [
         "# 데이터 웨어하우스 데이터 사전",
         "",
-        f"> **자동 생성 문서입니다. 손으로 고치지 마세요.** 만든 시각 {generated_at} · "
-        "`python -m future_stress.storage.warehouse_docs` (설명은 `dbt/models/*.yml` · `dbt/models/docs.md`에서 고칩니다)",
+        f"> **자동 생성 문서입니다. 손으로 고치지 마세요.** 만든 시각 {generated_at}, "
+        "`python -m future_stress.storage.warehouse_docs` (설명은 `dbt/models/*.yml`, `dbt/models/docs.md`에서 고칩니다)",
         "",
-        "PostgreSQL `future_stress` 데이터베이스의 스키마 · 표 · 열을 정리한 문서입니다. "
+        "PostgreSQL `future_stress` 데이터베이스의 스키마, 표, 열을 정리한 문서입니다. "
         "원본이 어디서 왔는지는 [데이터 출처](../data_sources.md), 왜 이렇게 만들었는지는 "
-        "[15 PostgreSQL](../notes/15_postgresql.md) · [16 dbt](../notes/16_dbt.md)에 있습니다.",
+        "[15 PostgreSQL](../notes/15_postgresql.md), [16 dbt](../notes/16_dbt.md)에 있습니다.",
         "",
         "## 1. 한눈에",
         "",
@@ -264,14 +264,14 @@ def build_document(manifest, tables, generated_at):
         parts.append(f"| `{table['schema']}` | [`{table['name']}`](#{table['schema']}{table['name']}) | {kinds[table['kind']]} | "
                      f"{table['rows']:,} | {test_total} | {table_cell_text(table['description'])} |")
     multi_table = sum(tests.get(MULTI_TABLE, {}).values())
-    parts += ["", f"표 {len(tables)}개 · 테스트 {total_tests}개 (dbt build가 매번 모두 실행). "
+    parts += ["", f"표 {len(tables)}개, 테스트 {total_tests}개 (dbt build가 매번 모두 실행). "
                   f"이 중 {multi_table}개는 여러 표를 함께 보는 직접 만든 SQL 테스트(대사 등, `dbt/tests/`)입니다.", ""]
 
     parts += [
         "## 2. 계보 (lineage)",
         "",
         "어느 표가 어느 표로 만들어지는지입니다. 화살표 방향으로 데이터가 흐릅니다. "
-        "dbt가 SQL 안의 `ref()` · `source()`를 보고 알아낸 관계라서, 모델을 바꾸면 이 그림도 저절로 바뀝니다.",
+        "dbt가 SQL 안의 `ref()`, `source()`를 보고 알아낸 관계라서, 모델을 바꾸면 이 그림도 저절로 바뀝니다.",
         "",
         lineage_mermaid(manifest, tables),
         "",
@@ -279,7 +279,7 @@ def build_document(manifest, tables, generated_at):
         "",
         "선 하나 = 'dbt 테스트로 매번 확인하는 연결'입니다. "
         "`PK`는 겹치면 안 되는 열쇠(unique 테스트), `FK`는 다른 표에 반드시 있어야 하는 값(relationships 테스트)입니다. "
-        "여러 열을 합친 열쇠(시도 · 시군구 · 업종코드 · 업종명)는 직접 만든 `composite_relationships` 테스트로 확인합니다.",
+        "여러 열을 합친 열쇠(시도, 시군구, 업종코드, 업종명)는 직접 만든 `composite_relationships` 테스트로 확인합니다.",
         "",
         erd_mermaid(tables, keys, links),
         "",
@@ -291,7 +291,7 @@ def build_document(manifest, tables, generated_at):
         key_text = ", ".join(f"`{c}`" for c in keys.get(unique_id, []))
         test_text = ", ".join(f"{name} {count}" for name, count in sorted(tests.get(unique_id, {}).items()))
         meta = [f"행 {table['rows']:,}"] + ([f"열쇠 {key_text}"] if key_text else []) + ([f"테스트: {test_text}"] if test_text else [])
-        parts += [" · ".join(meta), "", "| 열 | 타입 | 설명 |", "|---|---|---|"]
+        parts += [". ".join(meta), "", "| 열 | 타입 | 설명 |", "|---|---|---|"]
         parts += [f"| `{name}` | {kind} | {table_cell_text(comment)} |" for name, kind, comment in table["columns"]]
         parts.append("")
     return "\n".join(parts).rstrip() + "\n"
@@ -312,7 +312,7 @@ def generate(warehouse=None, manifest_path=MANIFEST_PATH, output_path=OUTPUT_PAT
 
 
 def main():
-    argparse.ArgumentParser(description="데이터 웨어하우스 데이터 사전 · 계보 · ERD 자동 생성").parse_args()
+    argparse.ArgumentParser(description="데이터 웨어하우스 데이터 사전, 계보, ERD 자동 생성").parse_args()
     try:
         path, count = generate()
         print(f"{path} 에 표 {count}개 문서를 만들었습니다.")

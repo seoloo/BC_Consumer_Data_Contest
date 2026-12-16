@@ -1,26 +1,26 @@
 """메달리온 아키텍처: Bronze → Silver → Gold 세 계층으로 데이터를 쌓습니다.
 
 왜 계층을 나누나요?
-    원래 노트북은 원본을 읽자마자 정제 · 집계 · 분석을 한 번에 하고, 중간 결과를
+    원래 노트북은 원본을 읽자마자 정제, 집계, 분석을 한 번에 하고, 중간 결과를
     data/processed에 이름만 다른 CSV 30여 개로 남겼습니다. 어떤 CSV가 어느 단계의
     결과인지, 원본이 바뀌면 무엇을 다시 만들어야 하는지 알기 어려웠습니다.
 
     계층을 나누면
     - 각 계층은 '바로 앞 계층만' 읽습니다 → 문제가 생긴 계층을 바로 찾고 그 계층부터 다시 만듭니다.
     - Bronze에 원본을 그대로 남깁니다 → 정제 규칙이 바뀌어도 원본에서 다시 시작할 수 있습니다.
-    - 계층 사이에서 건수 · 금액을 대사합니다 → "정제하다가 데이터가 사라지지 않았나"를 숫자로 확인합니다.
+    - 계층 사이에서 건수, 금액을 대사합니다 → "정제하다가 데이터가 사라지지 않았나"를 숫자로 확인합니다.
 
     계층    저장 위치        형식      담는 것
-    Bronze  data/bronze/    원본 그대로  원본 파일 + 적재 영수증(_manifest.json: 크기 · 지문 · 행 수 · 적재 시각)
-    Silver  data/silver/    Parquet    정제 · 표준화된 데이터 (원본과 같은 단위, 집계 전)
+    Bronze  data/bronze/    원본 그대로  원본 파일 + 적재 영수증(_manifest.json: 크기, 지문, 행 수, 적재 시각)
+    Silver  data/silver/    Parquet    정제, 표준화된 데이터 (원본과 같은 단위, 집계 전)
     Gold    data/gold/      Parquet    분석 결과 (Stress, 4유형, 검증, 전략)
 
-    Parquet을 쓰는 이유: 열 단위로 압축해 CSV보다 작고 빠르며, 숫자 · 문자 같은 데이터 타입이
+    Parquet을 쓰는 이유: 열 단위로 압축해 CSV보다 작고 빠르며, 숫자, 문자 같은 데이터 타입이
     함께 저장되어 다시 읽을 때 '업종코드가 숫자로 바뀌는' 식의 문제가 생기지 않습니다.
 
 앞으로의 계획 (docs/diagrams/07_medallion.png)
     Bronze는 SeaweedFS(S3 호환 저장소)로 옮겼습니다 (object_store.py, pipeline --object-store).
-    Silver · Gold는 Phase 3에 PostgreSQL 스키마 + dbt 모델로 옮깁니다.
+    Silver, Gold는 Phase 3에 PostgreSQL 스키마 + dbt 모델로 옮깁니다.
 """
 
 import hashlib
@@ -92,7 +92,7 @@ RAW_SOURCES = {
 REGION_LABELS = {"서울특별시": "서울", "부산광역시": "부산", "경기도": "경기"}
 REGION_CASE_KEYS = ["시군구", "업종코드", "업종명"]
 
-# 공모전 결과표(contest/results/)와 같은 이름 · 형식으로 output/에 내보낼 Gold 표
+# 공모전 결과표(contest/results/)와 같은 이름, 형식으로 output/에 내보낼 Gold 표
 PUBLISHED_TABLES = [
     "growth_vs_nongrowth_validation",
     "statistical_validation",
@@ -108,7 +108,7 @@ class DataQualityError(RuntimeError):
 
 
 # ===========================================================================
-# Bronze · 원본을 그대로 보관
+# Bronze, 원본을 그대로 보관
 # ===========================================================================
 
 def find_raw_files(raw_dir, name):
@@ -208,15 +208,15 @@ def bronze_path(bronze_dir, source_key):
 
 
 # ===========================================================================
-# Silver · 정제 · 표준화 (집계 전)
+# Silver, 정제, 표준화 (집계 전)
 # ===========================================================================
 
 def build_silver(bronze_dir=None, silver_dir=None):
-    """[Silver] Bronze 원본을 정제 · 표준화해 Parquet으로 저장합니다.
+    """[Silver] Bronze 원본을 정제, 표준화해 Parquet으로 저장합니다.
 
     Silver 표의 원칙
         - 원본과 같은 단위(행 하나 = 원본 행 하나 또는 시군구 × 연령대)로 둡니다. 분석용 집계는 Gold에서.
-        - 연령대 · 지역 · 업종 이름은 표준 기준표(age_groups, regions)를 따릅니다.
+        - 연령대, 지역, 업종 이름은 표준 기준표(age_groups, regions)를 따릅니다.
         - 지역마다 형식이 달랐던 원본도 같은 열 구조로 맞춥니다.
 
     Returns:
@@ -257,11 +257,11 @@ def read_silver(silver_dir=None):
 
 
 # ===========================================================================
-# Gold · 분석 결과
+# Gold, 분석 결과
 # ===========================================================================
 
 def analysis_window_table(months, silver_card):
-    """분석 기간 한 줄 (Gold). 화면 · 비교 · 대사가 '몇 월부터 몇 월까지로 계산했는지'를 같은 값으로 보게 합니다."""
+    """분석 기간 한 줄 (Gold). 화면, 비교, 대사가 '몇 월부터 몇 월까지로 계산했는지'를 같은 값으로 보게 합니다."""
     available = sorted(int(month) for month in silver_card["기준년월"].unique())
     return pd.DataFrame([{
         "시작월": months[0], "끝월": months[-1], "개월수": len(months),
@@ -286,13 +286,13 @@ def build_gold(silver_dir=None, gold_dir=None):
     """
     silver = read_silver(silver_dir)
     gold_dir = Path(gold_dir or config.GOLD_DIR)
-    # [분석 기간] Silver의 마지막 달에서 거꾸로 6개월. 소비구조 · 성장 · Stress는 모두 이 기간의 결제로만 계산합니다.
+    # [분석 기간] Silver의 마지막 달에서 거꾸로 6개월. 소비구조, 성장, Stress는 모두 이 기간의 결제로만 계산합니다.
     months = analysis_months(silver["card_spending"])
     card = silver["card_spending"][silver["card_spending"]["기준년월"].isin(months)]
     gold = {"analysis_window": analysis_window_table(months, silver["card_spending"])}
 
-    # [STEP 1] 연령별 소비구조 · 프로필
-    # 전국(시군구 단위): 서울 · 부산 분석과 '전국 상위 25%' 기준에 사용
+    # [STEP 1] 연령별 소비구조, 프로필
+    # 전국(시군구 단위): 서울, 부산 분석과 '전국 상위 25%' 기준에 사용
     national_structure = build_age_spending_structure(card)
     national_profile = build_region_industry_profile(card, national_structure, months)
     # 경기는 장래인구가 시 단위라서 일반구를 시로 합친 뒤 따로 만듭니다.
@@ -317,7 +317,7 @@ def build_gold(silver_dir=None, gold_dir=None):
     gold["future_stress"] = pd.concat(region_results.values(), ignore_index=True)
     gold["age_stress"] = pd.concat(region_age_stress.values(), ignore_index=True)
 
-    # [STEP 2 · 3] 중간 분석 기준 검증: 서울 + 전국 상위 25% → 성장군 vs 비성장군
+    # [STEP 2, 3] 중간 분석 기준 검증: 서울 + 전국 상위 25% → 성장군 vs 비성장군
     seoul_targets = select_analysis_targets(region_results["서울특별시"], size_cutoff(national_profile))
     seoul_growth, seoul_non_growth = split_by_growth(seoul_targets)
     gold["growth_vs_nongrowth_validation"] = build_growth_comparison_table(seoul_growth, seoul_non_growth)
@@ -347,7 +347,7 @@ def build_gold(silver_dir=None, gold_dir=None):
         pick_representative_cases(seoul_growth), defense_strategy
     )
 
-    # [검증] 외부유입 보정 (서울 생활인구 · 부산 생활인구 · 경기 유동인구)
+    # [검증] 외부유입 보정 (서울 생활인구, 부산 생활인구, 경기 유동인구)
     resident = silver["resident_population"]
     all_months = [str(month) for month in months]   # 주민등록인구는 분석 기간 중 있는 달만 평균
     robustness_rows = []
@@ -415,7 +415,7 @@ def check_row(check, layer, expected, actual, passed, note, blocking=True):
 
 
 def run_quality_checks(bronze_dir=None, silver=None, gold=None):
-    """Bronze → Silver → Gold 사이에서 건수 · 금액이 맞는지 대사합니다.
+    """Bronze → Silver → Gold 사이에서 건수, 금액이 맞는지 대사합니다.
 
     왜 대사를 하나요?
         정제 단계에서 '개인 결제만 남기기' 같은 필터를 쓰면 행과 금액이 줄어듭니다.
@@ -442,7 +442,7 @@ def run_quality_checks(bronze_dir=None, silver=None, gold=None):
         "카드 행 수 대사", "Bronze → Silver",
         f"{len(raw_card):,} - 제외 {excluded_rows:,} = {len(raw_card) - excluded_rows:,}", f"{len(silver_card):,}",
         len(raw_card) - excluded_rows == len(silver_card),
-        "원본 행 = Silver 행 + 개인이 아닌 코드(성별 3 · x 등)로 제외한 행",
+        "원본 행 = Silver 행 + 개인이 아닌 코드(성별 3과 x 등)로 제외한 행",
     ))
     raw_amount, excluded_amount = int(raw_card["amt"].sum()), int(raw_card.loc[~is_personal, "amt"].sum())
     silver_amount = int(silver_card["이용금액"].sum())
@@ -490,7 +490,7 @@ def run_quality_checks(bronze_dir=None, silver=None, gold=None):
         rows.append(check_row(
             f"{label} 장래인구 매칭", "Gold", "증감률 결측 0행", f"{unmatched:,} / {len(province_rows):,}행",
             unmatched == 0,
-            "BC카드 시군구 · 연령대에 맞는 장래인구가 없으면 그 연령대는 Stress에서 빠짐",
+            "BC카드 시군구, 연령대에 맞는 장래인구가 없으면 그 연령대는 Stress에서 빠짐",
             blocking=False,
         ))
 

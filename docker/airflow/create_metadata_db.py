@@ -1,7 +1,7 @@
 """Airflow 기록용 데이터베이스(airflow)가 없으면 만듭니다. Airflow를 띄우기 직전에 한 번 실행됩니다.
 
 왜 따로 만드나요?
-    Airflow는 실행 기록 · 상태를 자기 데이터베이스에 저장합니다. 분석 데이터(future_stress)와 섞이지 않도록
+    Airflow는 실행 기록, 상태를 자기 데이터베이스에 저장합니다. 분석 데이터(future_stress)와 섞이지 않도록
     같은 PostgreSQL 서버 안에 데이터베이스를 하나 더 둡니다. PostgreSQL 컨테이너를 하나 더 띄우는 것보다 가볍습니다.
 """
 

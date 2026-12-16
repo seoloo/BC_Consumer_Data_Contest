@@ -2,7 +2,7 @@
 
 왜 DAG 파일에 코드를 다 쓰지 않나요?
     Airflow DAG 파일은 '무엇을 어떤 순서로'만 적고, 실제 일은 여기 있는 평범한 파이썬 함수가 합니다.
-    그래야 Airflow 없이도 함수를 테스트할 수 있고, 같은 함수를 명령줄 · 테스트 · Airflow에서 함께 씁니다.
+    그래야 Airflow 없이도 함수를 테스트할 수 있고, 같은 함수를 명령줄, 테스트, Airflow에서 함께 씁니다.
     (DAG: airflow/dags/future_stress_monthly.py, 기록: docs/notes/18_airflow.md)
 
 배치 월이란?
@@ -11,7 +11,7 @@
     공모전 데이터는 2026.01 ~ 06이 한 번에 온 묶음 하나라서 배치 월은 202606 하나뿐입니다.
     그래서 2 ~ 6월 1일 실행(배치 202601 ~ 202605)은 '새 원본 없음'으로 건너뛰고, 7월 1일 실행만 실제로 처리합니다.
     다음 달 원본(예: bc_card_202607_202607.csv)이 오면 8월 1일 실행이 그 달을 처리합니다. 앞의 파일과 합쳐
-    분석 기간이 최근 6개월(2 ~ 7월)로 옮겨 갑니다 (card_spending.load_card_files · analysis_months, 2026-10-22부터).
+    분석 기간이 최근 6개월(2 ~ 7월)로 옮겨 갑니다 (card_spending.load_card_files, analysis_months, 2026-10-22부터).
 
 모든 단계는 다시 돌려도 결과가 같습니다 (지문이 같으면 '변경 없음', 05 멱등성).
 각 함수는 Airflow 화면에서 보기 좋은 작은 dict를 돌려줍니다 (XCom에 저장되므로 큰 표를 돌려주지 않음).
@@ -99,23 +99,23 @@ def step_download(batch_month):
 def step_load_raw():
     """[4] 저장소에서 받은 Bronze → PostgreSQL raw 스키마 (대사가 틀리면 되돌리고 멈춤)."""
     report = load_raw(layer_paths()["bronze_cache"], Warehouse.from_environment())
-    return {row["표"]: f"{row['상태']} · {row['행 수']:,}행" for row in report.to_dict("records")}
+    return {row["표"]: f"{row['상태']}, {row['행 수']:,}행" for row in report.to_dict("records")}
 
 
 def step_python_layers(batch_month, upload_summary=None, raw_summary=None):
-    """[5] 파이썬 Silver · Gold · 대사 · 발표 형식 결과 내보내기 (통계 검정 · 보정 검증은 여기서만 함)."""
+    """[5] 파이썬 Silver, Gold, 대사, 발표 형식 결과 내보내기 (통계 검정, 보정 검증은 여기서만 함)."""
     paths = layer_paths()
     extra_checks = []
     if upload_summary:
         extra_checks.append(check_row("객체 저장소 왕복 지문", "Bronze → 저장소 → Silver", "영수증과 같음",
                                       f"{upload_summary.get('올림', 0):,}개", True, f"배치 {batch_month}"))
     for table, result in (raw_summary or {}).items():
-        extra_checks.append(check_row(f"raw 적재 대사 ({table})", "Bronze → PostgreSQL", "원본과 행 수 · 합계 같음",
+        extra_checks.append(check_row(f"raw 적재 대사 ({table})", "Bronze → PostgreSQL", "원본과 행 수, 합계 같음",
                                       result, True, f"배치 {batch_month}"))
     tables = build_layers_and_export(paths["bronze_cache"], paths["silver"], paths["gold"], paths["output"],
                                      extra_checks)
     report = tables["quality_report"]
-    return {"대사": f"통과 {int((report['결과'] == '통과').sum())} · 경고 {int((report['결과'] == '경고').sum())}",
+    return {"대사": f"통과 {int((report['결과'] == '통과').sum())}, 경고 {int((report['결과'] == '경고').sum())}",
             "내보낸 표": len(list(Path(paths["output"]).glob("*.csv")))}
 
 
@@ -134,10 +134,10 @@ def step_dbt_build(dbt_executable, project_dir=None):
 
 
 def step_compare():
-    """[7] dbt Silver · Gold = 파이썬 Silver · Gold? 하나라도 다르면 실패."""
+    """[7] dbt Silver, Gold = 파이썬 Silver, Gold? 하나라도 다르면 실패."""
     warehouse = Warehouse.from_environment()
     reports = {"silver": compare_silver(warehouse), "gold": compare_gold(warehouse)}
     mismatched = {layer: report.loc[report["결과"] != "일치", "표"].tolist() for layer, report in reports.items()}
     if any(mismatched.values()):
         raise DataQualityError(f"dbt 결과와 파이썬 결과가 다릅니다: {mismatched}")
-    return {layer: f"{len(report)}개 표 · {int(report['비교한 칸'].sum()):,}칸 일치" for layer, report in reports.items()}
+    return {layer: f"{len(report)}개 표, {int(report['비교한 칸'].sum()):,}칸 일치" for layer, report in reports.items()}

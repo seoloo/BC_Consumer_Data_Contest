@@ -1,6 +1,6 @@
 """데이터 사전 자동 생성 테스트 (DB 없이, 작은 가짜 dbt manifest로).
 
-dbt manifest에서 열쇠(PK) · 연결(FK) · 계보를 제대로 읽는지, 문서에 그 결과가 들어가는지 확인합니다.
+dbt manifest에서 열쇠(PK), 연결(FK), 계보를 제대로 읽는지, 문서에 그 결과가 들어가는지 확인합니다.
 """
 
 from future_stress.storage.warehouse_docs import (

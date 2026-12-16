@@ -1,7 +1,7 @@
 """KOSIS(국가통계포털) OpenAPI로 장래인구를 받아 오는 수집기.
 
 왜 필요한가요?
-    공모전 때는 장래인구를 KOSIS 사이트에서 엑셀 · CSV로 직접 내려받았습니다.
+    공모전 때는 장래인구를 KOSIS 사이트에서 엑셀, CSV로 직접 내려받았습니다.
     매번 손으로 받으면 어떤 파일을 언제 받았는지 기록이 남지 않고, 다시 받을 때 같은 조건으로 받았는지도 알 수 없습니다.
     이 모듈은 같은 통계표를 API로 받아서, 받은 응답을 손대지 않고 저장하고 언제 받았는지 기록합니다.
 
@@ -76,7 +76,7 @@ FUTURE_POPULATION_TABLES = {
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 # KOSIS는 오류도 HTTP 200에 {"err": "코드", "errMsg": "설명"}으로 보냅니다.
-# 그중 서버 쪽 일시적인 오류(50)만 다시 시도하고, 나머지(인증키 · 요청변수 · 조회 결과 없음 · 호출 한도)는 바로 멈춥니다.
+# 그중 서버 쪽 일시적인 오류(50)만 다시 시도하고, 나머지(인증키, 요청변수, 조회 결과 없음, 호출 한도)는 바로 멈춥니다.
 # 호출 한도는 하루 단위라 몇 초 뒤에 다시 보내도 풀리지 않기 때문입니다.
 RETRYABLE_KOSIS_ERRORS = {"50"}
 
@@ -151,7 +151,7 @@ class KosisClient:
     def fetch_year(self, table, year):
         """통계표 한 개의 한 해치 값을 모두 받습니다.
 
-        분류(지역 · 성별 · 연령)와 항목은 모두 'ALL'로 받습니다. 어떤 값을 쓸지는 받은 뒤에 고르는 편이,
+        분류(지역, 성별, 연령)와 항목은 모두 'ALL'로 받습니다. 어떤 값을 쓸지는 받은 뒤에 고르는 편이,
         나중에 기준이 바뀌어도 다시 받지 않아도 되기 때문입니다.
         """
         return self._get({
@@ -194,7 +194,7 @@ def write_if_changed(path, content):
 
 
 def collect_future_population(client, output_dir=None, tables=None, years=None):
-    """서울 · 경기 장래인구를 연도별로 받아 저장하고, 받은 기록을 _collect_log.jsonl에 한 줄씩 덧붙입니다.
+    """서울, 경기 장래인구를 연도별로 받아 저장하고, 받은 기록을 _collect_log.jsonl에 한 줄씩 덧붙입니다.
 
     Returns:
         이번 실행 기록 DataFrame (통계표 | 연도 | 행 수 | 상태 | 파일 | sha256)
@@ -241,11 +241,11 @@ def is_five_year_label(label):
 
 
 def find_dimension_columns(api_rows):
-    """응답에서 지역 · 성별 · 연령이 각각 몇 번째 분류(C1_NM, C2_NM, ...)인지 찾습니다.
+    """응답에서 지역, 성별, 연령이 각각 몇 번째 분류(C1_NM, C2_NM, ...)인지 찾습니다.
 
     분류 순서는 통계표마다 다를 수 있어서, 순서를 가정하지 않고 값의 모양으로 판단합니다.
         연령: 값 대부분에 '세'가 들어 있음
-        성별: 값이 계 · 남자 · 여자뿐
+        성별: 값이 계, 남자, 여자뿐
         지역: 나머지
     """
     frame = pd.DataFrame(api_rows)
@@ -260,17 +260,17 @@ def find_dimension_columns(api_rows):
         else:
             found["지역"] = column
     if set(found) != {"지역", "성별", "연령"}:
-        raise ValueError(f"지역 · 성별 · 연령 분류를 찾지 못했습니다: {found}, 분류 열 {name_columns}")
+        raise ValueError(f"지역, 성별, 연령 분류를 찾지 못했습니다: {found}, 분류 열 {name_columns}")
     return found
 
 
-# 시도 합계 행은 원본마다 이름이 달라서(API '서울' · '경기', 서울 CSV '합계', 경기 엑셀 '경기도') 한 이름으로 맞춥니다.
+# 시도 합계 행은 원본마다 이름이 달라서(API '서울', '경기', 서울 CSV '합계', 경기 엑셀 '경기도') 한 이름으로 맞춥니다.
 # 빼지 않고 맞추는 이유: 시도 합계 값까지 API와 파일이 같은지 비교하기 위해서입니다.
 PROVINCE_TOTAL = "(시도 합계)"
 
 
 def label_province_total(regions, province):
-    """지역 이름 중 시도 합계 행(예: 서울특별시 · 서울 · 합계)을 PROVINCE_TOTAL로 바꿉니다."""
+    """지역 이름 중 시도 합계 행(예: 서울특별시, 서울, 합계)을 PROVINCE_TOTAL로 바꿉니다."""
     names = regions.astype(str).str.strip()
     total_names = {province, REGION_LABELS.get(province, province), "합계", "계"}
     return names.where(~names.isin(total_names), PROVINCE_TOTAL)
@@ -356,7 +356,7 @@ def read_landing_rows(kosis_dir, table, years):
 
 
 def compare_with_files(kosis_dir=None, raw_dir=None, years=None):
-    """API로 받은 서울 · 경기 장래인구가 예전에 내려받은 파일과 같은지 확인합니다.
+    """API로 받은 서울, 경기 장래인구가 예전에 내려받은 파일과 같은지 확인합니다.
 
     같다면 파일 대신 API를 원본으로 써도 분석 결과가 바뀌지 않는다는 뜻입니다.
     """
@@ -379,7 +379,7 @@ def compare_with_files(kosis_dir=None, raw_dir=None, years=None):
 def main():
     parser = argparse.ArgumentParser(description="KOSIS 장래인구 수집기")
     commands = parser.add_subparsers(dest="command", required=True)
-    collect = commands.add_parser("collect", help="서울 · 경기 장래인구를 API로 받아 저장")
+    collect = commands.add_parser("collect", help="서울, 경기 장래인구를 API로 받아 저장")
     collect.add_argument("--output-dir", default=config.KOSIS_RAW_DIR, help="저장 폴더 (기본: data/raw/kosis)")
     collect.add_argument("--env-file", default=None,
                          help="KOSIS_API_KEY가 든 .env 파일 (기본: 이 저장소의 .env). 다른 프로젝트와 키를 함께 쓸 때 사용")
@@ -396,7 +396,7 @@ def main():
         else:
             print(compare_with_files(arguments.kosis_dir, arguments.raw_dir).to_string(index=False))
     except (ValueError, FileNotFoundError, KosisApiError) as error:
-        # 인증키 없음 · 받은 파일 없음 · KOSIS 오류는 사용자가 고칠 수 있는 문제라, 긴 오류 대신 안내만 보여 줍니다.
+        # 인증키 없음, 받은 파일 없음, KOSIS 오류는 사용자가 고칠 수 있는 문제라, 긴 오류 대신 안내만 보여 줍니다.
         raise SystemExit(f"[중단] {error}")
 
 
