@@ -645,8 +645,8 @@ BC카드 GENDER_CD → 성별. 이 표에 없는 코드(3, x)는 개인이 아�
 |---|---|---|
 | `region_key` | text | 시도 + 시군구 (예 '서울특별시 성동구'). 결제 사실 표와 잇는 열쇠 |
 | `province` | text | 시도 이름 (서울특별시, 부산광역시, 경기도 …) |
-| `district` | text | 시군구 이름 (경기는 일반구 단위 |
-| `analysis_area` | text | 분석 지역. 경기는 일반구를 합친 시 |
+| `district` | text | 시군구 이름 (경기는 일반구 단위, 예 '수원시 장안구') |
+| `analysis_area` | text | 분석 지역. 경기는 일반구를 합친 시, 나머지는 시군구 그대로 |
 | `analysis_area_key` | text | 시도 + 분석 지역. dim_analysis_area와 잇는 열쇠 |
 | `has_future_stress` | boolean | 장래인구를 붙여 Future Stress를 계산하는 시도(서울, 부산, 경기)인지 |
 

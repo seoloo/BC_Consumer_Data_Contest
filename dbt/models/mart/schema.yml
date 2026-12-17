@@ -25,8 +25,8 @@ models:
         description: 시도 + 시군구 (예 '서울특별시 성동구'). 결제 사실 표와 잇는 열쇠
         data_tests: [unique, not_null]
       - {name: province, description: "{{ doc('col_province') }}"}
-      - {name: district, description: 시군구 이름 (경기는 일반구 단위, 예 '수원시 장안구')}
-      - {name: analysis_area, description: 분석 지역. 경기는 일반구를 합친 시, 나머지는 시군구 그대로}
+      - {name: district, description: "시군구 이름 (경기는 일반구 단위, 예 '수원시 장안구')"}
+      - {name: analysis_area, description: "분석 지역. 경기는 일반구를 합친 시, 나머지는 시군구 그대로"}
       - name: analysis_area_key
         description: 시도 + 분석 지역. dim_analysis_area와 잇는 열쇠
         data_tests:
