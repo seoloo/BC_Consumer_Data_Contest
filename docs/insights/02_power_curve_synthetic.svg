@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="302.4pt" viewBox="0 0 518.4 302.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T20:38:02.325014</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 302.4 
+L 518.4 302.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.121953 259.958047 
+L 507.6 259.958047 
+L 507.6 26.16 
+L 46.121953 26.16 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m05d7f65448" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m05d7f65448" x="64.282621" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="64.282621" y="274.956094" transform="rotate(-0 64.282621 274.956094)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m05d7f65448" x="120.594768" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="120.594768" y="274.956094" transform="rotate(-0 120.594768 274.956094)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m05d7f65448" x="176.906915" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="176.906915" y="274.956094" transform="rotate(-0 176.906915 274.956094)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m05d7f65448" x="233.219062" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="233.219062" y="274.956094" transform="rotate(-0 233.219062 274.956094)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m05d7f65448" x="289.53121" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="289.53121" y="274.956094" transform="rotate(-0 289.53121 274.956094)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m05d7f65448" x="345.843357" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="345.843357" y="274.956094" transform="rotate(-0 345.843357 274.956094)">10</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m05d7f65448" x="402.155504" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="402.155504" y="274.956094" transform="rotate(-0 402.155504 274.956094)">12</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m05d7f65448" x="458.467652" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="458.467652" y="274.956094" transform="rotate(-0 458.467652 274.956094)">14</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="276.860977" y="289.498672" transform="rotate(-0 276.860977 289.498672)">진짜 효과 (이용금액 증가 %)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <defs>
+       <path id="m712a8cdf19" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m712a8cdf19" x="46.121953" y="259.958047" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end" x="39.121953" y="263.95707" transform="rotate(-0 39.121953 263.95707)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m712a8cdf19" x="46.121953" y="214.115293" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end" x="39.121953" y="218.114316" transform="rotate(-0 39.121953 218.114316)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m712a8cdf19" x="46.121953" y="168.272538" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end" x="39.121953" y="172.271562" transform="rotate(-0 39.121953 172.271562)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m712a8cdf19" x="46.121953" y="122.429784" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end" x="39.121953" y="126.428807" transform="rotate(-0 39.121953 126.428807)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m712a8cdf19" x="46.121953" y="76.58703" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end" x="39.121953" y="80.586053" transform="rotate(-0 39.121953 80.586053)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m712a8cdf19" x="46.121953" y="30.744275" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end" x="39.121953" y="34.743299" transform="rotate(-0 39.121953 34.743299)">1.0</text>
+     </g>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 10px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: middle" x="19.916875" y="143.059023" transform="rotate(-90 19.916875 143.059023)">찾아낼 확률</text>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 67.098228 248.451612 
+L 72.729443 248.086084 
+L 78.360657 247.35513 
+L 83.991872 246.257125 
+L 89.623087 244.788939 
+L 95.254302 242.946383 
+L 100.885516 240.72474 
+L 106.516731 238.11938 
+L 112.147946 235.126416 
+L 117.779161 231.743385 
+L 123.410375 227.969914 
+L 129.04159 223.808356 
+L 134.672805 219.264358 
+L 140.304019 214.347334 
+L 145.935234 209.070843 
+L 151.566449 203.452823 
+L 157.197664 197.515693 
+L 162.828878 191.286313 
+L 168.460093 184.795786 
+L 176.906915 174.647899 
+L 185.353737 164.124111 
+L 199.431774 146.145861 
+L 213.509811 128.230735 
+L 221.956633 117.797687 
+L 230.403455 107.766032 
+L 236.03467 101.358876 
+L 241.665885 95.210697 
+L 247.297099 89.346075 
+L 252.928314 83.784932 
+L 258.559529 78.542459 
+L 264.190743 73.62915 
+L 269.821958 69.05095 
+L 275.453173 64.80949 
+L 281.084388 60.902405 
+L 286.715602 57.323716 
+L 292.346817 54.064262 
+L 297.978032 51.112153 
+L 303.609247 48.453249 
+L 309.240461 46.071634 
+L 314.871676 43.950074 
+L 320.502891 42.070456 
+L 326.134105 40.41419 
+L 331.76532 38.962571 
+L 337.396535 37.6971 
+L 343.02775 36.599752 
+L 351.474572 35.231293 
+L 359.921394 34.147682 
+L 368.368216 33.29957 
+L 376.815038 32.643397 
+L 388.077467 32.002796 
+L 402.155504 31.478043 
+L 419.049148 31.114513 
+L 441.574007 30.884126 
+L 478.176903 30.769085 
+L 486.623725 30.760503 
+L 486.623725 30.760503 
+" clip-path="url(#pc32b400394)" style="fill: none; stroke: #e34948; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 67.098228 248.304665 
+L 69.913835 247.726184 
+L 72.729443 246.759662 
+L 75.54505 245.400886 
+L 78.360657 243.644123 
+L 81.176265 241.482702 
+L 83.991872 238.909699 
+L 86.80748 235.918715 
+L 89.623087 232.504696 
+L 92.438694 228.664779 
+L 95.254302 224.399101 
+L 98.069909 219.711563 
+L 100.885516 214.610489 
+L 103.701124 209.109168 
+L 106.516731 203.226233 
+L 109.332338 196.985871 
+L 112.147946 190.417842 
+L 117.779161 176.444407 
+L 123.410375 161.643818 
+L 140.304019 116.357012 
+L 145.935234 102.338475 
+L 148.750842 95.73204 
+L 151.566449 89.438619 
+L 154.382056 83.484352 
+L 157.197664 77.889342 
+L 160.013271 72.667619 
+L 162.828878 67.827277 
+L 165.644486 63.370751 
+L 168.460093 59.295221 
+L 171.2757 55.593128 
+L 174.091308 52.252753 
+L 176.906915 49.258861 
+L 179.722523 46.59336 
+L 182.53813 44.235968 
+L 185.353737 42.164856 
+L 188.169345 40.357255 
+L 190.984952 38.790009 
+L 193.800559 37.440063 
+L 196.616167 36.284889 
+L 199.431774 35.302825 
+L 202.247381 34.473354 
+L 205.062989 33.777304 
+L 210.694204 32.716279 
+L 216.325418 31.997091 
+L 221.956633 31.521939 
+L 230.403455 31.108382 
+L 241.665885 30.866307 
+L 261.375136 30.758685 
+L 348.658964 30.744275 
+L 486.623725 30.744275 
+L 486.623725 30.744275 
+" clip-path="url(#pc32b400394)" style="fill: none; stroke: #d98a1c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 67.098228 247.883172 
+L 69.913835 246.031523 
+L 72.729443 242.914369 
+L 75.54505 238.491682 
+L 78.360657 232.723715 
+L 81.176265 225.585739 
+L 83.991872 217.083223 
+L 86.80748 207.265348 
+L 89.623087 196.234792 
+L 92.438694 184.152184 
+L 95.254302 171.234227 
+L 109.332338 104.151231 
+L 112.147946 92.285927 
+L 114.963553 81.480744 
+L 117.779161 71.85935 
+L 120.594768 63.481604 
+L 123.410375 56.347661 
+L 126.225983 50.406459 
+L 129.04159 45.567076 
+L 131.857197 41.711357 
+L 134.672805 38.70633 
+L 137.488412 36.415212 
+L 140.304019 34.706259 
+L 143.119627 33.459091 
+L 145.935234 32.568539 
+L 148.750842 31.946294 
+L 151.566449 31.520836 
+L 157.197664 31.049701 
+L 162.828878 30.855216 
+L 174.091308 30.755794 
+L 238.850277 30.744275 
+L 486.623725 30.744275 
+L 486.623725 30.744275 
+" clip-path="url(#pc32b400394)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 67.098228 247.235272 
+L 69.913835 243.407537 
+L 72.729443 236.905979 
+L 75.54505 227.617659 
+L 78.360657 215.512343 
+L 81.176265 200.728788 
+L 83.991872 183.63431 
+L 86.80748 164.837515 
+L 92.438694 125.474289 
+L 95.254302 106.726807 
+L 98.069909 89.677062 
+L 100.885516 74.877555 
+L 103.701124 62.614431 
+L 106.516731 52.912832 
+L 109.332338 45.583999 
+L 112.147946 40.296682 
+L 114.963553 36.653309 
+L 117.779161 34.255037 
+L 120.594768 32.746772 
+L 123.410375 31.840415 
+L 126.225983 31.319914 
+L 129.04159 31.03422 
+L 134.672805 30.809132 
+L 145.935234 30.74623 
+L 404.971112 30.744275 
+L 486.623725 30.744275 
+L 486.623725 30.744275 
+" clip-path="url(#pc32b400394)" style="fill: none; stroke: #2e9e6b; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 67.098228 244.123663 
+L 69.913835 230.579913 
+L 72.729443 207.384032 
+L 75.54505 175.699862 
+L 81.176265 103.940394 
+L 83.991872 74.596803 
+L 86.80748 53.883371 
+L 89.623087 41.42315 
+L 92.438694 35.032633 
+L 95.254302 32.237031 
+L 98.069909 31.193435 
+L 100.885516 30.860858 
+L 106.516731 30.749289 
+L 182.53813 30.744275 
+L 486.623725 30.744275 
+L 486.623725 30.744275 
+" clip-path="url(#pc32b400394)" style="fill: none; stroke: #6b6a64; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 46.121953 76.58703 
+L 507.6 76.58703 
+" clip-path="url(#pc32b400394)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #8a8984"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.121953 259.958047 
+L 46.121953 26.16 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 46.121953 259.958047 
+L 507.6 259.958047 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: end; fill: #6b6a64" x="480.99251" y="73.148823" transform="rotate(-0 480.99251 73.148823)">검정력 80%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: start" x="46.121953" y="20.16" transform="rotate(-0 46.121953 20.16)">합성 데이터: 상권 수별 검정력 (CUPED, α = 0.05)</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_21">
+     <path d="M 422.339062 190.953008 
+L 431.339062 190.953008 
+L 440.339062 190.953008 
+" style="fill: none; stroke: #e34948; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 9px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: start" x="447.539062" y="194.103008" transform="rotate(-0 447.539062 194.103008)">상권 17개</text>
+    </g>
+    <g id="line2d_22">
+     <path d="M 422.339062 204.941328 
+L 431.339062 204.941328 
+L 440.339062 204.941328 
+" style="fill: none; stroke: #d98a1c; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 9px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: start" x="447.539062" y="208.091328" transform="rotate(-0 447.539062 208.091328)">상권 63개</text>
+    </g>
+    <g id="line2d_23">
+     <path d="M 422.339062 218.929648 
+L 431.339062 218.929648 
+L 440.339062 218.929648 
+" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 9px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: start" x="447.539062" y="222.079648" transform="rotate(-0 447.539062 222.079648)">상권 196개</text>
+    </g>
+    <g id="line2d_24">
+     <path d="M 422.339062 232.917969 
+L 431.339062 232.917969 
+L 440.339062 232.917969 
+" style="fill: none; stroke: #2e9e6b; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 9px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: start" x="447.539062" y="236.067969" transform="rotate(-0 447.539062 236.067969)">상권 400개</text>
+    </g>
+    <g id="line2d_25">
+     <path d="M 422.339062 246.906289 
+L 431.339062 246.906289 
+L 440.339062 246.906289 
+" style="fill: none; stroke: #6b6a64; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 9px; font-family: 'Malgun Gothic', 'NanumGothic', 'DejaVu Sans'; text-anchor: start" x="447.539062" y="250.056289" transform="rotate(-0 447.539062 250.056289)">상권 1,371개</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc32b400394">
+   <rect x="46.121953" y="26.16" width="461.478047" height="233.798047"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -71,6 +71,10 @@ jobs:
       - name: 변화 분해 합 = 전월 대비 변화 (합성 mart)
         run: python -m pytest -q tests/test_change_decomposition.py -m integration
 
+      - name: 실험 설계 (합성 mart)
+        # -rs: 건너뛴 테스트의 이유를 보여 줌. 건너뛰면 통과처럼 보이므로 로그에서 'passed'인지 확인
+        run: python -m pytest -q -rs tests/test_experiment_design.py -m integration
+
       - name: 운영 상태 점검 (합성)
         # 저장소, raw, gold가 모두 있는지 마지막으로 한 번에 확인. 실패가 있으면 종료 코드 1 (docs/operations.md)
         run: python -m future_stress.ops.health --synthetic
